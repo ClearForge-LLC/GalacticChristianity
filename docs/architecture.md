@@ -20,8 +20,8 @@ All measurements below were run on Precision (`review/GalacticChristianity/site`
 |---|---|
 | `WordsOfJesus` primary & enrichment parity | `python tools/enrich.py validate` → `OK: 329/329` bound 1:1 to `passages.jsonl` |
 | Clean `spoken_text` coverage | `329/329` (100% — `122` hand-verified, `207` draft; `0` remaining narrator-framing gaps) |
-| Linked analytical enrichments | `12/12` misunderstandings, `84` OT echoes, `91` ClearView v4.0 passage links |
-| Static site + chapbook + ClearView booklet + recording-kit build | `python build.py` → `ok: true` in `0.12s` (`data_sha256: 2cd649c17bdd...`) |
+| Linked analytical enrichments | `12/12` misunderstandings, `105` OT echoes, `91` ClearView v4.0 passage links |
+| Static site + chapbook + ClearView booklet + recording-kit build | `python build.py` → `ok: true` in `0.12s` (`data_sha256: e7531f500693...`) |
 | ClearView parsed structure | `19` labelled sections (§1–§19), `10` §20 summary rows, `9` §21 retractions, `11` Appendix B glossary terms |
 | Guided entry (`one-thing.md`) | `9` sections parsed into `site-data.json` |
 | Frontend JS syntax | `node --check src/app.js` and `node --check src/sw.js` → exit `0` |
@@ -101,7 +101,7 @@ All measurements below were run on Precision (`review/GalacticChristianity/site`
 |---|---|---|---|
 | 1 | Public domain name and static hosting target (Cloudflare Pages, GitHub Pages, or self-hosted) | Owner (Scotty) | Phase P3 (Public Release) |
 | 2 | Who records the human narration audio (Scotty, volunteer narrator, or per-act release schedule) | Owner (Scotty) | Phase P3 audio milestone |
-| 3 | Whether `site/dist/` should be `.gitignore`d and built in CI, or committed for zero-build GitHub Pages hosting | Owner (Scotty) | PR merge / P3 |
+| 3 | Whether `site/dist/` should later be `.gitignore`d and built in CI (default for initial `main` merge: kept committed as-is for zero-build hosting) | Owner (Scotty) | P3 |
 | 4 | Whether the interactive site remains inside `GalacticChristianity/site/` or moves to its own `ClearView-site` repo later | Owner (Scotty) | Post-P3 |
 
 ## 7. Amendments

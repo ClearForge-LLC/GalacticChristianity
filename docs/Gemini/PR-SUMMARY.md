@@ -34,8 +34,9 @@ python3 tools/enrich.py stats
 ## PR 2: `ClearForge-LLC/GalacticChristianity` — *What Corruption Costs a Craft* + Zero-Dependency Interactive Reading Experience & Print Exporters
 
 ### Summary of Changes
-- **Thread #6 Drafted:**
+- **Thread #6 & Companion Essays Drafted:**
   - Added `docs/WhatCorruptionCostsACraft_v1_0.md` (linked from `README.md`) following ClearView v4.0's `[E]` / `[I]` / `[S]` discipline across four crafts (cooking/hospitality, engineering, medicine, teaching/formation), with a steelman distinguishing created finitude from corruption/futility.
+  - Added three companion essays following the same `[E]` / `[I]` / `[S]` + steelman discipline (all wired into `site/build.py`): `docs/WhatCorruptionCostsARelationship_v1_0.md`, `docs/WhatCorruptionCostsAttention_v1_0.md`, and `docs/WhatCorruptionCostsJustice_v1_0.md`.
 - **Zero-Dependency, Fail-Closed Static Site (`site/`):**
   - **`site/build.py`:** Compiles `WordsOfJesus` + `ClearView_v4_0.md` + companion docs into a deterministic, byte-identical static bundle under `site/dist/` with a SHA-256 provenance manifest (`dist/manifest.json`). Refuses unlabeled ClearView sections, broken §20 links, dropped §21 retractions, reference drift, unlinked misunderstandings, or invalid `audio-manifest.json` UUIDs/acts.
   - **`site/src/` (`index.html`, `styles.css`, `app.js`, `audio-manifest.json`):** Six cohesive surfaces with Warm Paper / Dark Slate themes, zero tracking, and zero external dependencies:
