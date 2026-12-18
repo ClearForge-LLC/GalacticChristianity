@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "notes": "Hook for human-recorded audio narration. Map passage UUIDs under 'passages' (e.g. {\"<uuid>\": {\"url\": \"audio/matthew-5-3-12.mp3\", \"narrator\": \"Name\", \"duration_s\": 42}}) or whole emotional acts under 'acts' ('invitation'|'urgency'|'grief'|'tenderness'|'ascended'). When a recording is present, the Continuous Listening player uses it automatically instead of browser speech preview.",
+  "acts": {},
+  "passages": {}
+}
