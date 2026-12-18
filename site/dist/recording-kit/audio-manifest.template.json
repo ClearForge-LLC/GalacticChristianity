@@ -1,0 +1,3004 @@
+{
+  "acts": {
+    "ascended": {
+      "est_duration_s": 495,
+      "narrator": "",
+      "passages": 15,
+      "url": "audio/act-ascended.mp3",
+      "words": 1177
+    },
+    "grief": {
+      "est_duration_s": 2977,
+      "narrator": "",
+      "passages": 95,
+      "url": "audio/act-grief.mp3",
+      "words": 7079
+    },
+    "invitation": {
+      "est_duration_s": 2034,
+      "narrator": "",
+      "passages": 81,
+      "url": "audio/act-invitation.mp3",
+      "words": 4815
+    },
+    "tenderness": {
+      "est_duration_s": 212,
+      "narrator": "",
+      "passages": 9,
+      "url": "audio/act-tenderness.mp3",
+      "words": 505
+    },
+    "urgency": {
+      "est_duration_s": 4031,
+      "narrator": "",
+      "passages": 129,
+      "url": "audio/act-urgency.mp3",
+      "words": 9587
+    }
+  },
+  "notes": "Generated studio template for human narration. Copy completed entries into site/src/audio-manifest.json and place the matching MP3/OGG files under site/dist/audio/ (or a CDN URL). Only include passages/acts that have actually been recorded.",
+  "passages": {
+    "00caa1b7-2eed-42cd-847c-162060cff32f": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Matthew 4:17",
+      "sequence": 1,
+      "url": "audio/001-matthew-4-17.mp3",
+      "words": 18
+    },
+    "023d6dd5-4776-4004-9306-3305455fb259": {
+      "act": "ascended",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Acts 22:10",
+      "sequence": 1,
+      "url": "audio/001-acts-22-10.mp3",
+      "words": 20
+    },
+    "02a5bc3d-5e3d-40d2-a774-f3e214752ec5": {
+      "act": "invitation",
+      "est_duration_s": 58,
+      "narrator": "",
+      "reference": "Matthew 5:43–48",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-43-48.mp3",
+      "words": 139
+    },
+    "02c76f31-04f3-4f17-a90a-7b97d5985082": {
+      "act": "urgency",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Luke 11:2–4",
+      "sequence": 1,
+      "url": "audio/001-luke-11-2-4.mp3",
+      "words": 53
+    },
+    "02fca055-0b13-41dd-b84d-1c770afeba91": {
+      "act": "tenderness",
+      "est_duration_s": 28,
+      "narrator": "",
+      "reference": "Matthew 28:18–20",
+      "sequence": 1,
+      "url": "audio/001-matthew-28-18-20.mp3",
+      "words": 67
+    },
+    "04ef42e1-dca6-4473-915e-1e5322a87ab1": {
+      "act": "grief",
+      "est_duration_s": 54,
+      "narrator": "",
+      "reference": "Matthew 24:45–51",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-45-51.mp3",
+      "words": 130
+    },
+    "073de09a-895a-4b65-83c1-5819c24c869c": {
+      "act": "grief",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "Luke 23:34",
+      "sequence": 1,
+      "url": "audio/001-luke-23-34.mp3",
+      "words": 11
+    },
+    "07c90e75-8f8a-4acb-82f8-1ddc1bccd883": {
+      "act": "ascended",
+      "est_duration_s": 72,
+      "narrator": "",
+      "reference": "Revelation 3:7–13",
+      "sequence": 1,
+      "url": "audio/001-revelation-3-7-13.mp3",
+      "words": 173
+    },
+    "08652b8d-0226-4c94-a1a5-b29a9e1875e4": {
+      "act": "invitation",
+      "est_duration_s": 14,
+      "narrator": "",
+      "reference": "Mark 3:33–35",
+      "sequence": 1,
+      "url": "audio/001-mark-3-33-35.mp3",
+      "words": 32
+    },
+    "094a2aa1-cbc9-480b-a66c-fa0f67233df1": {
+      "act": "urgency",
+      "est_duration_s": 29,
+      "narrator": "",
+      "reference": "Matthew 18:18–20",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-18-20.mp3",
+      "words": 69
+    },
+    "09a04fc2-5b0b-44b2-8a70-b7a71e8f2574": {
+      "act": "grief",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Mark 12:35–37",
+      "sequence": 1,
+      "url": "audio/001-mark-12-35-37.mp3",
+      "words": 51
+    },
+    "09caf23a-b0a5-4086-8b5d-97f40caed3c7": {
+      "act": "urgency",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Matthew 17:25–27",
+      "sequence": 1,
+      "url": "audio/001-matthew-17-25-27.mp3",
+      "words": 72
+    },
+    "0a74901b-9ee1-4109-af62-61ea42ac20e6": {
+      "act": "grief",
+      "est_duration_s": 72,
+      "narrator": "",
+      "reference": "Matthew 22:2–14",
+      "sequence": 1,
+      "url": "audio/001-matthew-22-2-14.mp3",
+      "words": 172
+    },
+    "0aecf44b-7d49-4dda-af08-8975516e7252": {
+      "act": "invitation",
+      "est_duration_s": 45,
+      "narrator": "",
+      "reference": "John 6:35–51",
+      "sequence": 1,
+      "url": "audio/001-john-6-35-51.mp3",
+      "words": 108
+    },
+    "0b167504-399e-46ce-935c-40024f48f684": {
+      "act": "urgency",
+      "est_duration_s": 105,
+      "narrator": "",
+      "reference": "Matthew 18:23–35",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-23-35.mp3",
+      "words": 252
+    },
+    "0b57da4f-e747-4a48-a138-bd88002ec71f": {
+      "act": "urgency",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Matthew 11:16–19",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-16-19.mp3",
+      "words": 86
+    },
+    "0c72a2d7-ef33-499b-81e7-a9b062210382": {
+      "act": "urgency",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Matthew 11:28–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-28-30.mp3",
+      "words": 57
+    },
+    "0caa4ade-9d17-4831-ae5d-ab2323a098d0": {
+      "act": "grief",
+      "est_duration_s": 79,
+      "narrator": "",
+      "reference": "Mark 12:1–11",
+      "sequence": 1,
+      "url": "audio/001-mark-12-1-11.mp3",
+      "words": 190
+    },
+    "0d0b8d67-6aed-40f2-9cf7-46120f884366": {
+      "act": "ascended",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Revelation 2:18–29",
+      "sequence": 1,
+      "url": "audio/001-revelation-2-18-29.mp3",
+      "words": 115
+    },
+    "0d21bdd7-2770-4d9d-8254-36336d3861ff": {
+      "act": "urgency",
+      "est_duration_s": 29,
+      "narrator": "",
+      "reference": "Mark 4:30–32",
+      "sequence": 1,
+      "url": "audio/001-mark-4-30-32.mp3",
+      "words": 69
+    },
+    "0d41f3eb-b396-4278-be55-5cfa8f286211": {
+      "act": "grief",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 26:64",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-64.mp3",
+      "words": 34
+    },
+    "0d68c914-61db-4a50-b112-4e23d65c990d": {
+      "act": "invitation",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "Luke 7:13–14",
+      "sequence": 1,
+      "url": "audio/001-luke-7-13-14.mp3",
+      "words": 11
+    },
+    "0e2bb8ee-3d87-450d-8c42-972a5c2e70ad": {
+      "act": "tenderness",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "John 21:15–19",
+      "sequence": 1,
+      "url": "audio/001-john-21-15-19.mp3",
+      "words": 88
+    },
+    "0fe013b4-d24b-4141-a285-1c436b824d20": {
+      "act": "urgency",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 7:34",
+      "sequence": 1,
+      "url": "audio/001-mark-7-34.mp3",
+      "words": 17
+    },
+    "1092a0de-c416-4e37-90a7-583851bc90fc": {
+      "act": "urgency",
+      "est_duration_s": 93,
+      "narrator": "",
+      "reference": "Matthew 20:1–16",
+      "sequence": 1,
+      "url": "audio/001-matthew-20-1-16.mp3",
+      "words": 223
+    },
+    "10cb6cd0-6d14-4560-a62a-ad3d09c45531": {
+      "act": "invitation",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "Matthew 9:9",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-9.mp3",
+      "words": 2
+    },
+    "1145f7d8-6aa3-4a87-a018-411b20122f8a": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Mark 6:37–38",
+      "sequence": 1,
+      "url": "audio/001-mark-6-37-38.mp3",
+      "words": 16
+    },
+    "12123d73-46e9-43f0-b832-1e10ddcfe5c0": {
+      "act": "urgency",
+      "est_duration_s": 35,
+      "narrator": "",
+      "reference": "Matthew 19:17–21",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-17-21.mp3",
+      "words": 83
+    },
+    "133fb5ba-5653-4461-bd0b-7919132bd382": {
+      "act": "grief",
+      "est_duration_s": 89,
+      "narrator": "",
+      "reference": "Matthew 25:1–13",
+      "sequence": 1,
+      "url": "audio/001-matthew-25-1-13.mp3",
+      "words": 214
+    },
+    "134e4ddd-6a06-4294-9f90-af6301587cd0": {
+      "act": "ascended",
+      "est_duration_s": 47,
+      "narrator": "",
+      "reference": "Revelation 3:15–22",
+      "sequence": 1,
+      "url": "audio/001-revelation-3-15-22.mp3",
+      "words": 112
+    },
+    "13d219aa-19a3-484b-b6c1-adce4f02b1cc": {
+      "act": "grief",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "Mark 11:22–25",
+      "sequence": 1,
+      "url": "audio/001-mark-11-22-25.mp3",
+      "words": 88
+    },
+    "1490a15d-ce0d-411a-a4ea-b41911ed2e59": {
+      "act": "invitation",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "Matthew 8:32",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-32.mp3",
+      "words": 1
+    },
+    "14d86140-686e-42e0-9747-ddabde398164": {
+      "act": "invitation",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 7:1–5",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-1-5.mp3",
+      "words": 106
+    },
+    "156062da-326e-4fd4-8453-8cceb3997c8b": {
+      "act": "invitation",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "Matthew 8:22",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-22.mp3",
+      "words": 10
+    },
+    "15914ef6-04d8-4ac8-9267-6bb3beafb2d6": {
+      "act": "urgency",
+      "est_duration_s": 42,
+      "narrator": "",
+      "reference": "Matthew 13:3–9",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-3-9.mp3",
+      "words": 101
+    },
+    "17ed70fe-1775-4fe4-96d9-e95a2e108f94": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 1:15",
+      "sequence": 1,
+      "url": "audio/001-mark-1-15.mp3",
+      "words": 18
+    },
+    "1878ff58-1195-4953-97ac-5441b7d1ddbb": {
+      "act": "grief",
+      "est_duration_s": 23,
+      "narrator": "",
+      "reference": "Matthew 22:42–45",
+      "sequence": 1,
+      "url": "audio/001-matthew-22-42-45.mp3",
+      "words": 54
+    },
+    "18adfc0c-5dd7-4ee0-a122-40413940767a": {
+      "act": "invitation",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "Matthew 5:33–37",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-33-37.mp3",
+      "words": 95
+    },
+    "19306b7f-bc1f-46c9-8d30-98616d221b5e": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Matthew 14:16–18",
+      "sequence": 1,
+      "url": "audio/001-matthew-14-16-18.mp3",
+      "words": 16
+    },
+    "19f24274-253f-482d-aa5f-302a42eb78d1": {
+      "act": "grief",
+      "est_duration_s": 52,
+      "narrator": "",
+      "reference": "Matthew 21:28–32",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-28-32.mp3",
+      "words": 124
+    },
+    "1a1c7d5c-22e1-4289-98cc-e37ef5903354": {
+      "act": "invitation",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Mark 2:17",
+      "sequence": 1,
+      "url": "audio/001-mark-2-17.mp3",
+      "words": 21
+    },
+    "1a2f6d24-b9e4-4b4a-860b-a07bb83572c8": {
+      "act": "urgency",
+      "est_duration_s": 27,
+      "narrator": "",
+      "reference": "Luke 14:26–33",
+      "sequence": 1,
+      "url": "audio/001-luke-14-26-33.mp3",
+      "words": 63
+    },
+    "1b5d8f87-40d3-41fe-ada4-1c26a0c2f11c": {
+      "act": "invitation",
+      "est_duration_s": 14,
+      "narrator": "",
+      "reference": "Mark 1:41–44",
+      "sequence": 1,
+      "url": "audio/001-mark-1-41-44.mp3",
+      "words": 32
+    },
+    "1c20c88d-d7ad-40a7-bcec-4b07f69b6263": {
+      "act": "urgency",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "Mark 9:35–41",
+      "sequence": 1,
+      "url": "audio/001-mark-9-35-41.mp3",
+      "words": 96
+    },
+    "1c4d917f-27c2-44e2-94f2-949c6c1716a4": {
+      "act": "grief",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Mark 15:34",
+      "sequence": 1,
+      "url": "audio/001-mark-15-34.mp3",
+      "words": 28
+    },
+    "1c8f3ea9-3a51-40e3-8d59-e45f049aa527": {
+      "act": "grief",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Luke 19:5–10",
+      "sequence": 1,
+      "url": "audio/001-luke-19-5-10.mp3",
+      "words": 41
+    },
+    "1e97bb4e-8da7-4a47-a0e7-0a64bf1b4e2e": {
+      "act": "invitation",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Mark 2:25–28",
+      "sequence": 1,
+      "url": "audio/001-mark-2-25-28.mp3",
+      "words": 79
+    },
+    "1eade225-eb72-487e-96e0-d4f63319dc54": {
+      "act": "grief",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "John 15:1–8",
+      "sequence": 1,
+      "url": "audio/001-john-15-1-8.mp3",
+      "words": 114
+    },
+    "1eb890bd-e871-4a40-9585-56c77f6a4ce7": {
+      "act": "ascended",
+      "est_duration_s": 35,
+      "narrator": "",
+      "reference": "Revelation 2:1–7",
+      "sequence": 1,
+      "url": "audio/001-revelation-2-1-7.mp3",
+      "words": 84
+    },
+    "1f999d6f-1b46-48a5-a9b4-4d0cf5f5fd0f": {
+      "act": "urgency",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Luke 9:58–62",
+      "sequence": 1,
+      "url": "audio/001-luke-9-58-62.mp3",
+      "words": 58
+    },
+    "1fc4f39b-ab8a-4d92-b642-81d1dc810f57": {
+      "act": "grief",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 21:13",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-13.mp3",
+      "words": 21
+    },
+    "1fc79287-d724-433d-a91f-664072f657be": {
+      "act": "urgency",
+      "est_duration_s": 23,
+      "narrator": "",
+      "reference": "Matthew 11:4–6",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-4-6.mp3",
+      "words": 54
+    },
+    "20484173-d0cc-4423-b3ae-3e7001ff0b7f": {
+      "act": "urgency",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Matthew 10:24–25",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-24-25.mp3",
+      "words": 51
+    },
+    "204bbdbe-b653-4259-8d6e-ce91a6e40afa": {
+      "act": "urgency",
+      "est_duration_s": 51,
+      "narrator": "",
+      "reference": "Matthew 20:22–28",
+      "sequence": 1,
+      "url": "audio/001-matthew-20-22-28.mp3",
+      "words": 121
+    },
+    "211022af-4e60-45db-959a-84ddf64d1f5f": {
+      "act": "grief",
+      "est_duration_s": 67,
+      "narrator": "",
+      "reference": "Matthew 23:2–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-2-12.mp3",
+      "words": 160
+    },
+    "211df33e-3fd9-483e-bae0-68ebed638334": {
+      "act": "urgency",
+      "est_duration_s": 65,
+      "narrator": "",
+      "reference": "Mark 7:6–13",
+      "sequence": 1,
+      "url": "audio/001-mark-7-6-13.mp3",
+      "words": 156
+    },
+    "21d4ba9c-c33e-4bd9-9727-892e3e75c167": {
+      "act": "urgency",
+      "est_duration_s": 51,
+      "narrator": "",
+      "reference": "Matthew 10:34–39",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-34-39.mp3",
+      "words": 123
+    },
+    "22c54249-79eb-47d5-8458-602761c469d5": {
+      "act": "grief",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Mark 13:2",
+      "sequence": 1,
+      "url": "audio/001-mark-13-2.mp3",
+      "words": 21
+    },
+    "236e5a23-b9bc-44a7-a79d-1eba83699c6b": {
+      "act": "urgency",
+      "est_duration_s": 52,
+      "narrator": "",
+      "reference": "Matthew 18:10–14",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-10-14.mp3",
+      "words": 124
+    },
+    "24ec38be-0074-43d2-9ab3-518148b4dc2a": {
+      "act": "tenderness",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "Luke 24:44–49",
+      "sequence": 1,
+      "url": "audio/001-luke-24-44-49.mp3",
+      "words": 96
+    },
+    "2518312c-84b9-4d59-a993-bab16a6a8b1c": {
+      "act": "urgency",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Mark 5:19",
+      "sequence": 1,
+      "url": "audio/001-mark-5-19.mp3",
+      "words": 23
+    },
+    "258ae92f-8238-4c76-a66d-41312ea53cee": {
+      "act": "invitation",
+      "est_duration_s": 64,
+      "narrator": "",
+      "reference": "John 5:19–29",
+      "sequence": 1,
+      "url": "audio/001-john-5-19-29.mp3",
+      "words": 153
+    },
+    "270fb7a6-a3d2-4f28-ace2-af4f462d1989": {
+      "act": "grief",
+      "est_duration_s": 57,
+      "narrator": "",
+      "reference": "Matthew 23:16–22",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-16-22.mp3",
+      "words": 137
+    },
+    "289cd1b1-1c67-4c3f-bda1-3d92dc137f59": {
+      "act": "urgency",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Mark 6:31",
+      "sequence": 1,
+      "url": "audio/001-mark-6-31.mp3",
+      "words": 13
+    },
+    "28cbbef0-680b-4b5f-a6d7-f4fde54e6749": {
+      "act": "urgency",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Matthew 10:32–33",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-32-33.mp3",
+      "words": 39
+    },
+    "298451be-112d-4a7d-b61f-974ad0bab738": {
+      "act": "tenderness",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "John 20:21–23",
+      "sequence": 1,
+      "url": "audio/001-john-20-21-23.mp3",
+      "words": 36
+    },
+    "2a935108-08d3-48a6-8675-1f02acd199d4": {
+      "act": "invitation",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Matthew 9:15–17",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-15-17.mp3",
+      "words": 85
+    },
+    "2aaba7b4-2675-4522-a2f1-98940b545a2c": {
+      "act": "urgency",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 11:20–24",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-20-24.mp3",
+      "words": 106
+    },
+    "2b7c9721-4f7f-4f8b-99a4-3b57086deb50": {
+      "act": "urgency",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "Matthew 12:11–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-11-12.mp3",
+      "words": 45
+    },
+    "2c4904de-445c-4e9b-84c9-8508a951c0b2": {
+      "act": "grief",
+      "est_duration_s": 43,
+      "narrator": "",
+      "reference": "John 14:15–26",
+      "sequence": 1,
+      "url": "audio/001-john-14-15-26.mp3",
+      "words": 102
+    },
+    "2d155b2b-9164-49e0-96f3-a1a27a5c4443": {
+      "act": "urgency",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Mark 6:7–11",
+      "sequence": 1,
+      "url": "audio/001-mark-6-7-11.mp3",
+      "words": 58
+    },
+    "2d1ed500-ad23-49d6-9fc5-b443193a4f61": {
+      "act": "urgency",
+      "est_duration_s": 70,
+      "narrator": "",
+      "reference": "Luke 10:30–37",
+      "sequence": 1,
+      "url": "audio/001-luke-10-30-37.mp3",
+      "words": 167
+    },
+    "2e66e632-1bfa-4b7c-880f-4bfa2a0fe67a": {
+      "act": "urgency",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Mark 8:33–38",
+      "sequence": 1,
+      "url": "audio/001-mark-8-33-38.mp3",
+      "words": 114
+    },
+    "3004694f-4dc4-41e8-8233-1b7e2d2c4005": {
+      "act": "ascended",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Acts 1:4–8",
+      "sequence": 1,
+      "url": "audio/001-acts-1-4-8.mp3",
+      "words": 87
+    },
+    "302a8557-1430-4a16-b388-974c82e52a8c": {
+      "act": "tenderness",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "John 20:15–17",
+      "sequence": 1,
+      "url": "audio/001-john-20-15-17.mp3",
+      "words": 49
+    },
+    "30b10316-09cc-49c2-ae82-25de938f929e": {
+      "act": "grief",
+      "est_duration_s": 34,
+      "narrator": "",
+      "reference": "Mark 14:6–9",
+      "sequence": 1,
+      "url": "audio/001-mark-14-6-9.mp3",
+      "words": 81
+    },
+    "31a93f25-b080-4b97-9d42-6f856fc492c4": {
+      "act": "urgency",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Luke 10:41–42",
+      "sequence": 1,
+      "url": "audio/001-luke-10-41-42.mp3",
+      "words": 34
+    },
+    "3278f777-ad08-40c4-b0b1-6cc66d5bc5dc": {
+      "act": "urgency",
+      "est_duration_s": 4,
+      "narrator": "",
+      "reference": "Matthew 20:32",
+      "sequence": 1,
+      "url": "audio/001-matthew-20-32.mp3",
+      "words": 9
+    },
+    "32ca230b-3498-41f0-9268-cf8f974cf1ec": {
+      "act": "urgency",
+      "est_duration_s": 35,
+      "narrator": "",
+      "reference": "Matthew 18:15–17",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-15-17.mp3",
+      "words": 84
+    },
+    "32eebe0b-f315-4e93-9700-7737c93b743f": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 1:38",
+      "sequence": 1,
+      "url": "audio/001-mark-1-38.mp3",
+      "words": 18
+    },
+    "33dec990-4303-431b-a95a-a9d22dc3e150": {
+      "act": "urgency",
+      "est_duration_s": 77,
+      "narrator": "",
+      "reference": "Matthew 11:7–15",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-7-15.mp3",
+      "words": 184
+    },
+    "34adae05-21ca-417b-a275-3b90df4e16b9": {
+      "act": "urgency",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Luke 16:19–31",
+      "sequence": 1,
+      "url": "audio/001-luke-16-19-31.mp3",
+      "words": 105
+    },
+    "352e25d4-6666-4d2b-a87d-62ebdbd6a3fe": {
+      "act": "urgency",
+      "est_duration_s": 83,
+      "narrator": "",
+      "reference": "Mark 9:42–50",
+      "sequence": 1,
+      "url": "audio/001-mark-9-42-50.mp3",
+      "words": 200
+    },
+    "355f516c-c4aa-4f4b-9c80-72c584c6d23b": {
+      "act": "invitation",
+      "est_duration_s": 4,
+      "narrator": "",
+      "reference": "Matthew 9:24",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-24.mp3",
+      "words": 9
+    },
+    "360b71f4-0739-4ebb-81f8-abcb028bae17": {
+      "act": "grief",
+      "est_duration_s": 41,
+      "narrator": "",
+      "reference": "John 15:12–17",
+      "sequence": 1,
+      "url": "audio/001-john-15-12-17.mp3",
+      "words": 97
+    },
+    "38ce671c-c055-453b-a888-bfb26eac9c1b": {
+      "act": "grief",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "John 16:7–15",
+      "sequence": 1,
+      "url": "audio/001-john-16-7-15.mp3",
+      "words": 104
+    },
+    "3a980697-d88b-4683-8e22-05447d2406d8": {
+      "act": "urgency",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 13:51–52",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-51-52.mp3",
+      "words": 36
+    },
+    "3d264e14-e2bd-4223-b13b-1070cee01b9f": {
+      "act": "grief",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Luke 23:43",
+      "sequence": 1,
+      "url": "audio/001-luke-23-43.mp3",
+      "words": 14
+    },
+    "3dcee7c3-e767-4dcf-8ac3-0712f45f5ba2": {
+      "act": "urgency",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "Matthew 19:8–9",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-8-9.mp3",
+      "words": 49
+    },
+    "3e9cd45a-4708-4c39-8083-c44d933bd9ca": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Mark 5:34",
+      "sequence": 1,
+      "url": "audio/001-mark-5-34.mp3",
+      "words": 15
+    },
+    "3f352d22-5901-461b-9d0d-d848c359aa71": {
+      "act": "invitation",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "John 1:50–51",
+      "sequence": 1,
+      "url": "audio/001-john-1-50-51.mp3",
+      "words": 45
+    },
+    "4140246d-5c9e-4b2f-b5eb-ecda984dbdf9": {
+      "act": "urgency",
+      "est_duration_s": 47,
+      "narrator": "",
+      "reference": "Luke 18:10–14",
+      "sequence": 1,
+      "url": "audio/001-luke-18-10-14.mp3",
+      "words": 113
+    },
+    "42d1d0b0-a2db-46b3-ab55-ebfb1aa9f2f6": {
+      "act": "grief",
+      "est_duration_s": 66,
+      "narrator": "",
+      "reference": "Matthew 25:24–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-25-24-30.mp3",
+      "words": 158
+    },
+    "431e54e8-0b97-470e-b00c-4a4c477bf5dd": {
+      "act": "grief",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "John 19:26–28",
+      "sequence": 1,
+      "url": "audio/001-john-19-26-28.mp3",
+      "words": 14
+    },
+    "43577657-f61f-4571-9a40-9d47e5e6786a": {
+      "act": "grief",
+      "est_duration_s": 38,
+      "narrator": "",
+      "reference": "John 14:1–6",
+      "sequence": 1,
+      "url": "audio/001-john-14-1-6.mp3",
+      "words": 90
+    },
+    "43b12ea7-2193-4615-918d-baf383fa4130": {
+      "act": "urgency",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Mark 10:23–27",
+      "sequence": 1,
+      "url": "audio/001-mark-10-23-27.mp3",
+      "words": 72
+    },
+    "44cc812a-d295-41ea-98be-cd76d3bffb70": {
+      "act": "grief",
+      "est_duration_s": 67,
+      "narrator": "",
+      "reference": "John 17:1–26",
+      "sequence": 1,
+      "url": "audio/001-john-17-1-26.mp3",
+      "words": 161
+    },
+    "45347306-57d4-4f24-b465-b3b67cdcb7c6": {
+      "act": "invitation",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Matthew 6:16–18",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-16-18.mp3",
+      "words": 79
+    },
+    "45e3917f-a909-444a-a689-9a4ebf91a846": {
+      "act": "urgency",
+      "est_duration_s": 31,
+      "narrator": "",
+      "reference": "Matthew 11:25–27",
+      "sequence": 1,
+      "url": "audio/001-matthew-11-25-27.mp3",
+      "words": 74
+    },
+    "46ce7595-1718-4697-90b0-5a617507b2eb": {
+      "act": "ascended",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Acts 9:4–6",
+      "sequence": 1,
+      "url": "audio/001-acts-9-4-6.mp3",
+      "words": 25
+    },
+    "470c0892-d139-416a-b374-a9e8e5c7bcf7": {
+      "act": "invitation",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Matthew 6:22–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-22-23.mp3",
+      "words": 51
+    },
+    "47301caf-a9b1-45b4-96e5-21f81afec36e": {
+      "act": "grief",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Matthew 26:26–29",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-26-29.mp3",
+      "words": 94
+    },
+    "4a0717ef-b421-463b-b521-e28f296ba9d7": {
+      "act": "urgency",
+      "est_duration_s": 46,
+      "narrator": "",
+      "reference": "Matthew 15:3–9",
+      "sequence": 1,
+      "url": "audio/001-matthew-15-3-9.mp3",
+      "words": 109
+    },
+    "4a893756-cf93-4f38-8245-ad642f5c5077": {
+      "act": "invitation",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "John 2:4",
+      "sequence": 1,
+      "url": "audio/001-john-2-4.mp3",
+      "words": 15
+    },
+    "4ae88140-8fd2-4554-afbf-a2e4c7e71b14": {
+      "act": "grief",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Matthew 21:16",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-16.mp3",
+      "words": 19
+    },
+    "4b20ca43-7bc5-4731-8a0d-0aeddb3cedcb": {
+      "act": "grief",
+      "est_duration_s": 31,
+      "narrator": "",
+      "reference": "Matthew 26:10–13",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-10-13.mp3",
+      "words": 74
+    },
+    "4ceb4f39-9183-4e0e-898f-3bd068552d2f": {
+      "act": "invitation",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "John 2:19",
+      "sequence": 1,
+      "url": "audio/001-john-2-19.mp3",
+      "words": 12
+    },
+    "4d13c5df-2a0f-40b6-9f8f-956ef73aad43": {
+      "act": "urgency",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "John 11:43–44",
+      "sequence": 1,
+      "url": "audio/001-john-11-43-44.mp3",
+      "words": 10
+    },
+    "4dab6088-94e6-471a-a077-8d44f72ba4ee": {
+      "act": "urgency",
+      "est_duration_s": 76,
+      "narrator": "",
+      "reference": "Matthew 12:25–32",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-25-32.mp3",
+      "words": 183
+    },
+    "4dd01286-474d-4e91-ba4e-dd0d77973743": {
+      "act": "invitation",
+      "est_duration_s": 38,
+      "narrator": "",
+      "reference": "Luke 4:18–21",
+      "sequence": 1,
+      "url": "audio/001-luke-4-18-21.mp3",
+      "words": 90
+    },
+    "4f4392a6-ffb9-4dba-b27e-8267b01ca4bc": {
+      "act": "urgency",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "Mark 9:29",
+      "sequence": 1,
+      "url": "audio/001-mark-9-29.mp3",
+      "words": 11
+    },
+    "4f553b3b-0f84-4096-954d-cce29fdd1930": {
+      "act": "invitation",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "Mark 1:17",
+      "sequence": 1,
+      "url": "audio/001-mark-1-17.mp3",
+      "words": 12
+    },
+    "4fa2b3b6-f05e-4c2e-96c8-5aafae92d328": {
+      "act": "urgency",
+      "est_duration_s": 56,
+      "narrator": "",
+      "reference": "Matthew 12:39–42",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-39-42.mp3",
+      "words": 133
+    },
+    "4fac9b66-c65d-4fb9-8f9e-0a258854a5b9": {
+      "act": "grief",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Matthew 23:14",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-14.mp3",
+      "words": 29
+    },
+    "5006d540-be60-44e6-b3b6-cfbac303bfad": {
+      "act": "urgency",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Mark 9:23–25",
+      "sequence": 1,
+      "url": "audio/001-mark-9-23-25.mp3",
+      "words": 29
+    },
+    "500d06e5-a091-42af-8fa8-d9b85bafaa89": {
+      "act": "urgency",
+      "est_duration_s": 56,
+      "narrator": "",
+      "reference": "Matthew 13:24–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-24-30.mp3",
+      "words": 135
+    },
+    "518a5711-54a3-40f2-919b-f4d164eb418f": {
+      "act": "grief",
+      "est_duration_s": 20,
+      "narrator": "",
+      "reference": "Mark 14:22–25",
+      "sequence": 1,
+      "url": "audio/001-mark-14-22-25.mp3",
+      "words": 48
+    },
+    "5191dae4-de4b-47f5-9f62-fee8eaef034f": {
+      "act": "ascended",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Revelation 1:17–19",
+      "sequence": 1,
+      "url": "audio/001-revelation-1-17-19.mp3",
+      "words": 56
+    },
+    "5250a0db-a0e1-4d3c-ac22-a559da7da8f7": {
+      "act": "grief",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Mark 11:2–3",
+      "sequence": 1,
+      "url": "audio/001-mark-11-2-3.mp3",
+      "words": 52
+    },
+    "52f544bd-7f19-41bf-b4ab-0594e7a3e53b": {
+      "act": "invitation",
+      "est_duration_s": 55,
+      "narrator": "",
+      "reference": "Matthew 5:17–20",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-17-20.mp3",
+      "words": 131
+    },
+    "530a96c8-d5d8-4aa3-99a5-a6300c2fbb06": {
+      "act": "urgency",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "John 11:25–26",
+      "sequence": 1,
+      "url": "audio/001-john-11-25-26.mp3",
+      "words": 34
+    },
+    "53279f6f-1000-4c24-b49d-303c1d85e63f": {
+      "act": "urgency",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Mark 6:50",
+      "sequence": 1,
+      "url": "audio/001-mark-6-50.mp3",
+      "words": 24
+    },
+    "54475e29-d30a-4264-bc2a-0f2363f0e290": {
+      "act": "urgency",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Luke 17:20–21",
+      "sequence": 1,
+      "url": "audio/001-luke-17-20-21.mp3",
+      "words": 30
+    },
+    "549b5b8a-6c86-453f-ba60-a65953c85ed2": {
+      "act": "urgency",
+      "est_duration_s": 14,
+      "narrator": "",
+      "reference": "Mark 7:27–29",
+      "sequence": 1,
+      "url": "audio/001-mark-7-27-29.mp3",
+      "words": 33
+    },
+    "5534c2ea-3097-4fab-85b8-052841ec50e8": {
+      "act": "urgency",
+      "est_duration_s": 27,
+      "narrator": "",
+      "reference": "Matthew 19:23–26",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-23-26.mp3",
+      "words": 63
+    },
+    "5628c8a2-0c07-4e49-b72d-e87948bfcf1a": {
+      "act": "grief",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Luke 19:41–44",
+      "sequence": 1,
+      "url": "audio/001-luke-19-41-44.mp3",
+      "words": 92
+    },
+    "56d46f39-ff8f-4972-8f59-52bfc0fd728d": {
+      "act": "invitation",
+      "est_duration_s": 28,
+      "narrator": "",
+      "reference": "Matthew 9:2–6",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-2-6.mp3",
+      "words": 67
+    },
+    "57341f0f-2238-4a5a-9033-3d4de8bd0f01": {
+      "act": "urgency",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Matthew 17:7–9",
+      "sequence": 1,
+      "url": "audio/001-matthew-17-7-9.mp3",
+      "words": 22
+    },
+    "57b96b3a-713e-4912-8aca-4fc71b3fa38a": {
+      "act": "invitation",
+      "est_duration_s": 31,
+      "narrator": "",
+      "reference": "Matthew 5:14–16",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-14-16.mp3",
+      "words": 73
+    },
+    "57f0f9a5-0ad7-4c2e-a1fb-6c70ef636bc3": {
+      "act": "urgency",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 16:13–19",
+      "sequence": 1,
+      "url": "audio/001-matthew-16-13-19.mp3",
+      "words": 105
+    },
+    "584be257-b064-42f3-8779-713dd53d9a8b": {
+      "act": "urgency",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 5:36",
+      "sequence": 1,
+      "url": "audio/001-mark-5-36.mp3",
+      "words": 19
+    },
+    "592e605c-a448-4817-a127-6fb476971d40": {
+      "act": "invitation",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Luke 4:12",
+      "sequence": 1,
+      "url": "audio/001-luke-4-12.mp3",
+      "words": 14
+    },
+    "5a9a8452-a0fc-48a2-8ef9-1a0604cad421": {
+      "act": "grief",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Mark 11:15–17",
+      "sequence": 1,
+      "url": "audio/001-mark-11-15-17.mp3",
+      "words": 31
+    },
+    "5af4378c-739e-41f8-bfaf-f5eaccdddfaa": {
+      "act": "grief",
+      "est_duration_s": 75,
+      "narrator": "",
+      "reference": "Matthew 24:4–14",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-4-14.mp3",
+      "words": 180
+    },
+    "5b3d3582-ac8c-4584-b567-b7af4811b134": {
+      "act": "urgency",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "Luke 16:10–13",
+      "sequence": 1,
+      "url": "audio/001-luke-16-10-13.mp3",
+      "words": 95
+    },
+    "5b8b367e-cd04-462a-a435-ebe98a6dc2bd": {
+      "act": "grief",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "John 16:33",
+      "sequence": 1,
+      "url": "audio/001-john-16-33.mp3",
+      "words": 30
+    },
+    "5c4d51a4-154f-420a-abbc-9367a5e09204": {
+      "act": "urgency",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "John 8:12",
+      "sequence": 1,
+      "url": "audio/001-john-8-12.mp3",
+      "words": 27
+    },
+    "5cee3dac-1c76-4479-ac7b-f0b51a709f79": {
+      "act": "invitation",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Matthew 7:6",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-6.mp3",
+      "words": 30
+    },
+    "5cf4470c-1ac3-4b43-af10-e22b83e0ea09": {
+      "act": "urgency",
+      "est_duration_s": 20,
+      "narrator": "",
+      "reference": "Mark 4:11–12",
+      "sequence": 1,
+      "url": "audio/001-mark-4-11-12.mp3",
+      "words": 47
+    },
+    "5e2c653e-52af-4790-bfa2-389d3eedd68e": {
+      "act": "invitation",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Matthew 9:12–13",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-12-13.mp3",
+      "words": 37
+    },
+    "5ef70b21-94a5-451e-b15f-4c2cfbef3fe9": {
+      "act": "invitation",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "Luke 4:24–27",
+      "sequence": 1,
+      "url": "audio/001-luke-4-24-27.mp3",
+      "words": 88
+    },
+    "5f04dc5c-1977-4b2f-8ed0-c09cc96ed9e1": {
+      "act": "invitation",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Luke 4:43",
+      "sequence": 1,
+      "url": "audio/001-luke-4-43.mp3",
+      "words": 23
+    },
+    "5fe27c25-cd8e-4e0f-8ab0-3518d2206704": {
+      "act": "invitation",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Luke 7:44–48",
+      "sequence": 1,
+      "url": "audio/001-luke-7-44-48.mp3",
+      "words": 93
+    },
+    "603789b1-1b80-436d-bae9-3416402748da": {
+      "act": "grief",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Matthew 23:37–39",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-37-39.mp3",
+      "words": 72
+    },
+    "6293b34a-b127-4e41-813c-3127f0822cd2": {
+      "act": "urgency",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 18:21–22",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-21-22.mp3",
+      "words": 35
+    },
+    "62ddf6c0-e052-4ca4-ae2f-f5c01f5f6b95": {
+      "act": "grief",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Luke 23:28–31",
+      "sequence": 1,
+      "url": "audio/001-luke-23-28-31.mp3",
+      "words": 79
+    },
+    "62fc5b2a-c81d-4f28-a861-8f34741a9605": {
+      "act": "grief",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Matthew 26:34",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-34.mp3",
+      "words": 17
+    },
+    "631c93e6-b6ee-49ff-89b3-4c68e11382ae": {
+      "act": "urgency",
+      "est_duration_s": 26,
+      "narrator": "",
+      "reference": "Luke 18:1–8",
+      "sequence": 1,
+      "url": "audio/001-luke-18-1-8.mp3",
+      "words": 62
+    },
+    "64359b9a-cf90-4626-b206-e3b99e938e46": {
+      "act": "invitation",
+      "est_duration_s": 38,
+      "narrator": "",
+      "reference": "Matthew 7:15–20",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-15-20.mp3",
+      "words": 90
+    },
+    "65f8974b-2ffc-4146-b030-d62f38b03adc": {
+      "act": "grief",
+      "est_duration_s": 34,
+      "narrator": "",
+      "reference": "Matthew 26:21–25",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-21-25.mp3",
+      "words": 81
+    },
+    "66117b93-0171-4d1d-9d17-a37d75b83def": {
+      "act": "invitation",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Mark 2:5–11",
+      "sequence": 1,
+      "url": "audio/001-mark-2-5-11.mp3",
+      "words": 71
+    },
+    "666cd531-b9d0-4e72-93cf-37eb36844d84": {
+      "act": "ascended",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Revelation 2:12–17",
+      "sequence": 1,
+      "url": "audio/001-revelation-2-12-17.mp3",
+      "words": 114
+    },
+    "6826eefc-8f11-4a03-a376-ac7c95a84144": {
+      "act": "grief",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Mark 14:41–42",
+      "sequence": 1,
+      "url": "audio/001-mark-14-41-42.mp3",
+      "words": 41
+    },
+    "68cef295-f8e0-4e0c-bbe0-55c433689f16": {
+      "act": "urgency",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "John 8:7–11",
+      "sequence": 1,
+      "url": "audio/001-john-8-7-11.mp3",
+      "words": 29
+    },
+    "68d2b8d5-d9ee-4dff-8e03-c18c062973cc": {
+      "act": "invitation",
+      "est_duration_s": 3,
+      "narrator": "",
+      "reference": "Matthew 8:26",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-26.mp3",
+      "words": 7
+    },
+    "68f4a897-b2ac-4108-ad27-cb41648df49d": {
+      "act": "invitation",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Matthew 8:3–4",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-3-4.mp3",
+      "words": 30
+    },
+    "693f512e-de7b-4335-a23b-fa0de309605c": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Luke 4:8",
+      "sequence": 1,
+      "url": "audio/001-luke-4-8.mp3",
+      "words": 19
+    },
+    "6a116d76-1063-4881-afa9-6cf55cc1725f": {
+      "act": "invitation",
+      "est_duration_s": 46,
+      "narrator": "",
+      "reference": "Mark 3:23–29",
+      "sequence": 1,
+      "url": "audio/001-mark-3-23-29.mp3",
+      "words": 109
+    },
+    "6a4dadaf-5df9-4dac-ab11-3daf30f6e3e6": {
+      "act": "grief",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "John 18:36–37",
+      "sequence": 1,
+      "url": "audio/001-john-18-36-37.mp3",
+      "words": 75
+    },
+    "6aaba65b-95d1-4011-8c7a-950946512b69": {
+      "act": "grief",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "Matthew 21:2–3",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-2-3.mp3",
+      "words": 44
+    },
+    "6adf335e-28f5-4e5e-bcf6-6f8e0ae49366": {
+      "act": "invitation",
+      "est_duration_s": 78,
+      "narrator": "",
+      "reference": "Matthew 5:21–26",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-21-26.mp3",
+      "words": 187
+    },
+    "6b3b80e7-9fb6-4b7b-aaca-66822d794c56": {
+      "act": "invitation",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "John 2:16",
+      "sequence": 1,
+      "url": "audio/001-john-2-16.mp3",
+      "words": 12
+    },
+    "6bdecac1-1814-48b8-b61c-46312f0e7573": {
+      "act": "urgency",
+      "est_duration_s": 57,
+      "narrator": "",
+      "reference": "Luke 12:15–21",
+      "sequence": 1,
+      "url": "audio/001-luke-12-15-21.mp3",
+      "words": 136
+    },
+    "6c721567-def2-4ba5-892b-442de17e1433": {
+      "act": "invitation",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Matthew 4:19",
+      "sequence": 1,
+      "url": "audio/001-matthew-4-19.mp3",
+      "words": 16
+    },
+    "6c7e9574-6f73-46e3-932c-a7da97caf0cd": {
+      "act": "grief",
+      "est_duration_s": 31,
+      "narrator": "",
+      "reference": "Matthew 24:32–35",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-32-35.mp3",
+      "words": 74
+    },
+    "6cad7858-379b-4847-9e0f-c320d7712060": {
+      "act": "grief",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "Matthew 27:11",
+      "sequence": 1,
+      "url": "audio/001-matthew-27-11.mp3",
+      "words": 3
+    },
+    "6ce0a746-6e78-4b34-8f36-f6d56ccc3570": {
+      "act": "grief",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Mark 14:36",
+      "sequence": 1,
+      "url": "audio/001-mark-14-36.mp3",
+      "words": 22
+    },
+    "6d03cbe7-ed02-447f-a51e-5155bb3a2427": {
+      "act": "grief",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "Mark 15:2",
+      "sequence": 1,
+      "url": "audio/001-mark-15-2.mp3",
+      "words": 3
+    },
+    "6e57afa2-476f-4aea-8f9c-5df04d8b1d34": {
+      "act": "grief",
+      "est_duration_s": 84,
+      "narrator": "",
+      "reference": "Matthew 21:33–44",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-33-44.mp3",
+      "words": 203
+    },
+    "6ef3fa2f-dd0d-4faf-b79c-7e726cad9373": {
+      "act": "urgency",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Matthew 19:11–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-11-12.mp3",
+      "words": 52
+    },
+    "6f3af28c-609c-4fce-ad74-8252b485fcf5": {
+      "act": "grief",
+      "est_duration_s": 69,
+      "narrator": "",
+      "reference": "Matthew 23:29–36",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-29-36.mp3",
+      "words": 166
+    },
+    "6f69a313-14e0-4f58-8e5d-937047fb8c7d": {
+      "act": "ascended",
+      "est_duration_s": 52,
+      "narrator": "",
+      "reference": "Revelation 3:1–6",
+      "sequence": 1,
+      "url": "audio/001-revelation-3-1-6.mp3",
+      "words": 125
+    },
+    "7138af87-902a-4d35-b5af-7db8e23d4ec4": {
+      "act": "urgency",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Matthew 13:31–33",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-31-33.mp3",
+      "words": 79
+    },
+    "73acb0e0-307f-4455-8344-ff542cfd2cc0": {
+      "act": "grief",
+      "est_duration_s": 20,
+      "narrator": "",
+      "reference": "Matthew 26:55–56",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-55-56.mp3",
+      "words": 46
+    },
+    "73fe2f71-8fc0-4e63-9453-d4984f762b2b": {
+      "act": "urgency",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "Matthew 20:18–19",
+      "sequence": 1,
+      "url": "audio/001-matthew-20-18-19.mp3",
+      "words": 49
+    },
+    "7413dde4-cde8-4259-94b6-0c7c15fefc67": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Mark 4:39–40",
+      "sequence": 1,
+      "url": "audio/001-mark-4-39-40.mp3",
+      "words": 15
+    },
+    "7476fcdb-dda2-4d90-9813-0a503f8a9797": {
+      "act": "urgency",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "John 7:37–38",
+      "sequence": 1,
+      "url": "audio/001-john-7-37-38.mp3",
+      "words": 43
+    },
+    "7c27857c-1f09-4ce6-994d-6a36e236d1ad": {
+      "act": "urgency",
+      "est_duration_s": 27,
+      "narrator": "",
+      "reference": "Matthew 19:4–6",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-4-6.mp3",
+      "words": 65
+    },
+    "7c37f81a-0580-4cd2-a94f-bcec88be339b": {
+      "act": "grief",
+      "est_duration_s": 96,
+      "narrator": "",
+      "reference": "Matthew 25:31–40",
+      "sequence": 1,
+      "url": "audio/001-matthew-25-31-40.mp3",
+      "words": 232
+    },
+    "7c4a2661-1d82-4672-8673-904c3bb56ccb": {
+      "act": "grief",
+      "est_duration_s": 56,
+      "narrator": "",
+      "reference": "Matthew 24:15–22",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-15-22.mp3",
+      "words": 133
+    },
+    "7c6de68c-0952-400d-848c-53ecbcb98777": {
+      "act": "grief",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "Mark 12:43–44",
+      "sequence": 1,
+      "url": "audio/001-mark-12-43-44.mp3",
+      "words": 42
+    },
+    "7c995c16-0d7c-4517-9a94-213bb17b63ed": {
+      "act": "ascended",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Revelation 22:20",
+      "sequence": 1,
+      "url": "audio/001-revelation-22-20.mp3",
+      "words": 13
+    },
+    "7d11fd4a-5ed5-4b56-ba16-f6b2b785b5c3": {
+      "act": "ascended",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Acts 18:9–10",
+      "sequence": 1,
+      "url": "audio/001-acts-18-9-10.mp3",
+      "words": 30
+    },
+    "7dc8b0c0-1bd3-4209-a05e-d0493f539d19": {
+      "act": "ascended",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Revelation 2:8–11",
+      "sequence": 1,
+      "url": "audio/001-revelation-2-8-11.mp3",
+      "words": 85
+    },
+    "7ff0add9-92d1-405d-8d6a-b743fa25c434": {
+      "act": "urgency",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "Matthew 13:47–50",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-47-50.mp3",
+      "words": 88
+    },
+    "81052181-8da6-4da7-8d81-836167af8a9c": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Matthew 3:15",
+      "sequence": 1,
+      "url": "audio/001-matthew-3-15.mp3",
+      "words": 18
+    },
+    "82ad2765-0d84-4e87-a9a8-c9f31de24ac9": {
+      "act": "urgency",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Matthew 16:6–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-16-6-12.mp3",
+      "words": 79
+    },
+    "8467caff-6f44-41bf-8363-f9f6418cdd9e": {
+      "act": "urgency",
+      "est_duration_s": 61,
+      "narrator": "",
+      "reference": "Matthew 13:18–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-18-23.mp3",
+      "words": 146
+    },
+    "87db1301-0dab-449b-ab7c-0b1d55757068": {
+      "act": "urgency",
+      "est_duration_s": 35,
+      "narrator": "",
+      "reference": "Matthew 19:28–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-28-30.mp3",
+      "words": 83
+    },
+    "88640ff1-bd47-4b62-804b-076805245d48": {
+      "act": "invitation",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Matthew 5:13",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-13.mp3",
+      "words": 37
+    },
+    "888821d7-e09d-4b15-bd32-f7032ebe3b65": {
+      "act": "grief",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 23:15",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-15.mp3",
+      "words": 34
+    },
+    "89be027a-4fc8-4a1a-971a-b8382ed680a1": {
+      "act": "urgency",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Luke 15:3–10",
+      "sequence": 1,
+      "url": "audio/001-luke-15-3-10.mp3",
+      "words": 116
+    },
+    "8abfe70e-acf6-457c-86ac-8572f1fecc31": {
+      "act": "grief",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Mark 12:15–17",
+      "sequence": 1,
+      "url": "audio/001-mark-12-15-17.mp3",
+      "words": 38
+    },
+    "8b0a6a07-6a17-47b3-95c8-f75ea4791d9f": {
+      "act": "grief",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Mark 12:29–31",
+      "sequence": 1,
+      "url": "audio/001-mark-12-29-31.mp3",
+      "words": 58
+    },
+    "8bfa10fd-7b49-4fb7-acf4-02f7758497c2": {
+      "act": "urgency",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Matthew 17:17–21",
+      "sequence": 1,
+      "url": "audio/001-matthew-17-17-21.mp3",
+      "words": 76
+    },
+    "8d02b054-b0b4-4fdd-8520-6a8509c765ab": {
+      "act": "urgency",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Matthew 17:22–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-17-22-23.mp3",
+      "words": 26
+    },
+    "8d242d72-d9b0-4cad-b7f9-abcb32d00854": {
+      "act": "urgency",
+      "est_duration_s": 28,
+      "narrator": "",
+      "reference": "Luke 12:49–53",
+      "sequence": 1,
+      "url": "audio/001-luke-12-49-53.mp3",
+      "words": 66
+    },
+    "8e7a10eb-1c3b-4557-89cb-ed862baf9628": {
+      "act": "grief",
+      "est_duration_s": 4,
+      "narrator": "",
+      "reference": "Mark 12:34",
+      "sequence": 1,
+      "url": "audio/001-mark-12-34.mp3",
+      "words": 9
+    },
+    "8ecf275f-228f-4642-92d1-919927bda949": {
+      "act": "urgency",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Mark 10:42–45",
+      "sequence": 1,
+      "url": "audio/001-mark-10-42-45.mp3",
+      "words": 87
+    },
+    "8f070eae-fbc9-4899-923a-54c421f5a63e": {
+      "act": "invitation",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "Matthew 7:13–14",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-13-14.mp3",
+      "words": 49
+    },
+    "8f2d8277-5aa7-4660-9627-7374f06ed4fd": {
+      "act": "invitation",
+      "est_duration_s": 79,
+      "narrator": "",
+      "reference": "John 3:3–21",
+      "sequence": 1,
+      "url": "audio/001-john-3-3-21.mp3",
+      "words": 189
+    },
+    "9201c3e5-5ebf-419b-aa65-102b6eb6d916": {
+      "act": "invitation",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Matthew 4:7",
+      "sequence": 1,
+      "url": "audio/001-matthew-4-7.mp3",
+      "words": 15
+    },
+    "927541f6-03dc-4179-a604-21ce60e97c08": {
+      "act": "invitation",
+      "est_duration_s": 3,
+      "narrator": "",
+      "reference": "Mark 1:25",
+      "sequence": 1,
+      "url": "audio/001-mark-1-25.mp3",
+      "words": 7
+    },
+    "93f58892-6b41-44a9-81e2-35034d18b0e2": {
+      "act": "urgency",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Mark 8:29–30",
+      "sequence": 1,
+      "url": "audio/001-mark-8-29-30.mp3",
+      "words": 29
+    },
+    "95c13e29-b9a3-4650-886b-dc5404083e56": {
+      "act": "urgency",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Matthew 10:40–42",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-40-42.mp3",
+      "words": 75
+    },
+    "95f258fb-4ecb-41ed-a22b-b09c56648ad1": {
+      "act": "urgency",
+      "est_duration_s": 60,
+      "narrator": "",
+      "reference": "Matthew 13:37–43",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-37-43.mp3",
+      "words": 144
+    },
+    "961cb28a-1537-4058-9c1f-42dfa789845e": {
+      "act": "urgency",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 6:4",
+      "sequence": 1,
+      "url": "audio/001-mark-6-4.mp3",
+      "words": 18
+    },
+    "9673e23e-31df-4271-a34e-6046e8797e5a": {
+      "act": "invitation",
+      "est_duration_s": 82,
+      "narrator": "",
+      "reference": "Matthew 5:3–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-3-12.mp3",
+      "words": 196
+    },
+    "977d7c9c-7e57-45ea-93c9-651daec55513": {
+      "act": "urgency",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "John 10:7–9",
+      "sequence": 1,
+      "url": "audio/001-john-10-7-9.mp3",
+      "words": 50
+    },
+    "978c73b7-eb56-4841-86f3-6da35216a791": {
+      "act": "grief",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "Matthew 22:37–40",
+      "sequence": 1,
+      "url": "audio/001-matthew-22-37-40.mp3",
+      "words": 44
+    },
+    "9862f25d-2118-4af6-ad6a-f1916c1b7487": {
+      "act": "grief",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Mark 14:62",
+      "sequence": 1,
+      "url": "audio/001-mark-14-62.mp3",
+      "words": 24
+    },
+    "98a7dd7c-0e9b-4a9a-a139-bb68941cacf7": {
+      "act": "grief",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Luke 23:46",
+      "sequence": 1,
+      "url": "audio/001-luke-23-46.mp3",
+      "words": 23
+    },
+    "9b26b604-1f6b-4c12-b95a-f10133bb4a45": {
+      "act": "urgency",
+      "est_duration_s": 49,
+      "narrator": "",
+      "reference": "Matthew 10:26–31",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-26-31.mp3",
+      "words": 117
+    },
+    "9d0692b2-223f-4690-b269-7f71a6991af3": {
+      "act": "grief",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 24:29–31",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-29-31.mp3",
+      "words": 106
+    },
+    "9e17dd3a-03c2-4f59-ac3a-bd83af7dd208": {
+      "act": "tenderness",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "John 20:27–29",
+      "sequence": 1,
+      "url": "audio/001-john-20-27-29.mp3",
+      "words": 43
+    },
+    "a07aa89d-8a47-4319-aa4e-86d3889eb0eb": {
+      "act": "urgency",
+      "est_duration_s": 42,
+      "narrator": "",
+      "reference": "Mark 8:15–21",
+      "sequence": 1,
+      "url": "audio/001-mark-8-15-21.mp3",
+      "words": 101
+    },
+    "a17009a4-5da1-441e-ae57-2ccda6ebd7cf": {
+      "act": "grief",
+      "est_duration_s": 76,
+      "narrator": "",
+      "reference": "Matthew 24:36–44",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-36-44.mp3",
+      "words": 183
+    },
+    "a1f63a76-1af8-4994-8c39-412d08aab307": {
+      "act": "urgency",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "Matthew 12:48–50",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-48-50.mp3",
+      "words": 43
+    },
+    "a299bf5e-588a-4e07-b253-f669420eb66b": {
+      "act": "grief",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Luke 22:31–32",
+      "sequence": 1,
+      "url": "audio/001-luke-22-31-32.mp3",
+      "words": 35
+    },
+    "a2c82856-dda0-4923-b55d-8536588b3f86": {
+      "act": "invitation",
+      "est_duration_s": 34,
+      "narrator": "",
+      "reference": "Matthew 7:21–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-21-23.mp3",
+      "words": 80
+    },
+    "a509117c-f83f-4bd1-b8c0-445aef7e24eb": {
+      "act": "urgency",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "Matthew 18:3–6",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-3-6.mp3",
+      "words": 89
+    },
+    "a540d76f-847e-41f5-a373-beb3167a642a": {
+      "act": "tenderness",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Luke 24:25–27",
+      "sequence": 1,
+      "url": "audio/001-luke-24-25-27.mp3",
+      "words": 31
+    },
+    "a57f6761-1461-4d5b-b37c-848ac1179a1b": {
+      "act": "grief",
+      "est_duration_s": 45,
+      "narrator": "",
+      "reference": "Matthew 24:23–28",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-23-28.mp3",
+      "words": 108
+    },
+    "a603f09d-91f6-411d-a679-4a30e3fbd0d2": {
+      "act": "urgency",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Mark 10:14–15",
+      "sequence": 1,
+      "url": "audio/001-mark-10-14-15.mp3",
+      "words": 39
+    },
+    "a63b82c1-8772-429a-afee-e10e5753734e": {
+      "act": "tenderness",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Matthew 28:9–10",
+      "sequence": 1,
+      "url": "audio/001-matthew-28-9-10.mp3",
+      "words": 19
+    },
+    "a6acdbbd-c8c8-441b-96ad-df87f03d0c25": {
+      "act": "urgency",
+      "est_duration_s": 5,
+      "narrator": "",
+      "reference": "John 8:58",
+      "sequence": 1,
+      "url": "audio/001-john-8-58.mp3",
+      "words": 12
+    },
+    "a7cab093-91a3-4021-a7aa-a96d7a40b487": {
+      "act": "invitation",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Matthew 9:28–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-28-30.mp3",
+      "words": 24
+    },
+    "a9bd0e14-fede-4f85-a751-a340860ef3e6": {
+      "act": "invitation",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Mark 2:19–22",
+      "sequence": 1,
+      "url": "audio/001-mark-2-19-22.mp3",
+      "words": 104
+    },
+    "a9e39368-8f0c-46e2-a3d8-7b357e2ce9b8": {
+      "act": "urgency",
+      "est_duration_s": 66,
+      "narrator": "",
+      "reference": "Luke 15:11–32",
+      "sequence": 1,
+      "url": "audio/001-luke-15-11-32.mp3",
+      "words": 158
+    },
+    "aaa17d39-f634-4848-ad7f-38a1734d3707": {
+      "act": "urgency",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Mark 4:21–25",
+      "sequence": 1,
+      "url": "audio/001-mark-4-21-25.mp3",
+      "words": 92
+    },
+    "aaa79613-7eea-4cab-98a4-c37581ad0401": {
+      "act": "invitation",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Matthew 6:9–13",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-9-13.mp3",
+      "words": 87
+    },
+    "ac6b77ed-2b4d-4b21-943f-46ac17c88711": {
+      "act": "ascended",
+      "est_duration_s": 42,
+      "narrator": "",
+      "reference": "Acts 26:15–18",
+      "sequence": 1,
+      "url": "audio/001-acts-26-15-18.mp3",
+      "words": 100
+    },
+    "acd43d8f-98a1-4498-a75a-4eb0b0348576": {
+      "act": "urgency",
+      "est_duration_s": 49,
+      "narrator": "",
+      "reference": "Matthew 16:24–28",
+      "sequence": 1,
+      "url": "audio/001-matthew-16-24-28.mp3",
+      "words": 118
+    },
+    "adf7c4c4-cf8f-4426-9bd3-39670b2195a5": {
+      "act": "urgency",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Mark 9:1",
+      "sequence": 1,
+      "url": "audio/001-mark-9-1.mp3",
+      "words": 25
+    },
+    "ae324171-28d0-47dd-ae78-cc2cb1bb1a2f": {
+      "act": "urgency",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 16:23",
+      "sequence": 1,
+      "url": "audio/001-matthew-16-23.mp3",
+      "words": 21
+    },
+    "af20a765-ee31-47a3-a221-e902c639e745": {
+      "act": "invitation",
+      "est_duration_s": 4,
+      "narrator": "",
+      "reference": "Matthew 9:22",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-22.mp3",
+      "words": 9
+    },
+    "af74095e-a475-47c3-ae25-692c5a2e3173": {
+      "act": "invitation",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Matthew 4:10",
+      "sequence": 1,
+      "url": "audio/001-matthew-4-10.mp3",
+      "words": 24
+    },
+    "b04a0321-0f37-4048-9844-52da6909e3dc": {
+      "act": "invitation",
+      "est_duration_s": 14,
+      "narrator": "",
+      "reference": "Mark 3:3–5",
+      "sequence": 1,
+      "url": "audio/001-mark-3-3-5.mp3",
+      "words": 33
+    },
+    "b06d1944-f260-4dd7-80d6-c693b7936f2a": {
+      "act": "grief",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 23:13",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-13.mp3",
+      "words": 35
+    },
+    "b3bbddc2-af4f-40ff-a5a0-7f06c6fd59b9": {
+      "act": "urgency",
+      "est_duration_s": 76,
+      "narrator": "",
+      "reference": "Matthew 10:16–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-16-23.mp3",
+      "words": 183
+    },
+    "b3cd8ad9-4b2f-457b-8d85-316a212a88de": {
+      "act": "urgency",
+      "est_duration_s": 75,
+      "narrator": "",
+      "reference": "Matthew 10:5–15",
+      "sequence": 1,
+      "url": "audio/001-matthew-10-5-15.mp3",
+      "words": 181
+    },
+    "b67a9c17-5fd0-404d-97c4-cfef421e9d58": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Matthew 14:27–31",
+      "sequence": 1,
+      "url": "audio/001-matthew-14-27-31.mp3",
+      "words": 15
+    },
+    "b804d235-4e16-418f-8a88-cfa740d98153": {
+      "act": "invitation",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Luke 2:49",
+      "sequence": 1,
+      "url": "audio/001-luke-2-49.mp3",
+      "words": 18
+    },
+    "b9f89bf5-64b4-4f45-8b93-29ca2267dd7c": {
+      "act": "invitation",
+      "est_duration_s": 45,
+      "narrator": "",
+      "reference": "Matthew 7:7–11",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-7-11.mp3",
+      "words": 108
+    },
+    "bb39905d-9e0e-4bf4-ad92-cebd94ecebfc": {
+      "act": "grief",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Matthew 22:29–32",
+      "sequence": 1,
+      "url": "audio/001-matthew-22-29-32.mp3",
+      "words": 78
+    },
+    "bb8e0150-3b63-48d5-bdf3-15b9697058fe": {
+      "act": "urgency",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Matthew 13:57",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-57.mp3",
+      "words": 14
+    },
+    "bd9c7738-2a3f-42ae-b79f-3432296d2312": {
+      "act": "invitation",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Luke 5:4–10",
+      "sequence": 1,
+      "url": "audio/001-luke-5-4-10.mp3",
+      "words": 26
+    },
+    "be1069ee-4e38-486d-a5bb-9cd9ecd4eed8": {
+      "act": "urgency",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Mark 10:5–12",
+      "sequence": 1,
+      "url": "audio/001-mark-10-5-12.mp3",
+      "words": 94
+    },
+    "be82d4c4-82c6-4dae-af49-81f61e04f9ab": {
+      "act": "urgency",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "Matthew 15:24–28",
+      "sequence": 1,
+      "url": "audio/001-matthew-15-24-28.mp3",
+      "words": 43
+    },
+    "becf079a-3712-406c-ab72-b0920f45e28f": {
+      "act": "urgency",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Luke 17:3–4",
+      "sequence": 1,
+      "url": "audio/001-luke-17-3-4.mp3",
+      "words": 40
+    },
+    "bef5cbab-4fb5-42d1-87d6-4ed7ffd127a5": {
+      "act": "invitation",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Matthew 9:37–38",
+      "sequence": 1,
+      "url": "audio/001-matthew-9-37-38.mp3",
+      "words": 24
+    },
+    "bf72737f-9d56-4972-a649-679ef4c2b69d": {
+      "act": "invitation",
+      "est_duration_s": 49,
+      "narrator": "",
+      "reference": "Matthew 5:27–30",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-27-30.mp3",
+      "words": 118
+    },
+    "bfde59bf-19e6-4b39-a415-3c240fc4a71f": {
+      "act": "urgency",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Matthew 12:33–37",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-33-37.mp3",
+      "words": 114
+    },
+    "c029b736-2c17-4d19-8e5a-d6de887bf7bd": {
+      "act": "invitation",
+      "est_duration_s": 38,
+      "narrator": "",
+      "reference": "John 4:10–26",
+      "sequence": 1,
+      "url": "audio/001-john-4-10-26.mp3",
+      "words": 90
+    },
+    "c25e05d8-418d-4822-956b-1d184c45d36c": {
+      "act": "grief",
+      "est_duration_s": 62,
+      "narrator": "",
+      "reference": "Matthew 25:41–46",
+      "sequence": 1,
+      "url": "audio/001-matthew-25-41-46.mp3",
+      "words": 148
+    },
+    "c380a3ab-0e42-44cc-ab99-b1f397d9953f": {
+      "act": "invitation",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 4:4",
+      "sequence": 1,
+      "url": "audio/001-matthew-4-4.mp3",
+      "words": 21
+    },
+    "c39f0893-a8cf-4e6e-8202-5c3c489b85ff": {
+      "act": "invitation",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Matthew 6:24",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-24.mp3",
+      "words": 38
+    },
+    "c3c06162-781b-4e43-9e07-d62eb8b7e02f": {
+      "act": "invitation",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Luke 4:4",
+      "sequence": 1,
+      "url": "audio/001-luke-4-4.mp3",
+      "words": 16
+    },
+    "c4285e8f-a78f-4211-b057-92b7fe9bba0e": {
+      "act": "grief",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "Mark 11:29–33",
+      "sequence": 1,
+      "url": "audio/001-mark-11-29-33.mp3",
+      "words": 42
+    },
+    "c4dfefd9-0345-4a3b-a6bb-eb7011aa9d52": {
+      "act": "grief",
+      "est_duration_s": 27,
+      "narrator": "",
+      "reference": "Matthew 26:50–54",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-50-54.mp3",
+      "words": 63
+    },
+    "c52fd0a3-84f0-4951-9ba2-4a40a31b2c10": {
+      "act": "urgency",
+      "est_duration_s": 51,
+      "narrator": "",
+      "reference": "Mark 7:14–23",
+      "sequence": 1,
+      "url": "audio/001-mark-7-14-23.mp3",
+      "words": 121
+    },
+    "c570f7b1-e9a5-40e8-83f3-d54240fe9d6d": {
+      "act": "grief",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 26:2",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-2.mp3",
+      "words": 21
+    },
+    "c9bfbda0-449c-4cee-970c-e1c1979eee13": {
+      "act": "grief",
+      "est_duration_s": 25,
+      "narrator": "",
+      "reference": "Matthew 23:23–24",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-23-24.mp3",
+      "words": 60
+    },
+    "cb266310-c16b-437d-9e49-78902473e3c0": {
+      "act": "tenderness",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Mark 16:15–18",
+      "sequence": 1,
+      "url": "audio/001-mark-16-15-18.mp3",
+      "words": 76
+    },
+    "ccee6c60-8c4a-4e9e-a386-fc659ead43db": {
+      "act": "urgency",
+      "est_duration_s": 31,
+      "narrator": "",
+      "reference": "Luke 13:34–35",
+      "sequence": 1,
+      "url": "audio/001-luke-13-34-35.mp3",
+      "words": 74
+    },
+    "cd08157c-6108-4ce7-85b7-408d772d9603": {
+      "act": "invitation",
+      "est_duration_s": 21,
+      "narrator": "",
+      "reference": "Matthew 5:31–32",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-31-32.mp3",
+      "words": 49
+    },
+    "cd67427d-a1ed-403d-89ca-52557dd2b4a0": {
+      "act": "invitation",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Matthew 7:12",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-12.mp3",
+      "words": 25
+    },
+    "cdd4f3c5-b3de-4093-b925-fa59c36bd596": {
+      "act": "grief",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "John 12:23–28",
+      "sequence": 1,
+      "url": "audio/001-john-12-23-28.mp3",
+      "words": 95
+    },
+    "cef1d399-404a-4713-9f20-9fe9d0208adc": {
+      "act": "grief",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "John 19:30",
+      "sequence": 1,
+      "url": "audio/001-john-19-30.mp3",
+      "words": 3
+    },
+    "d006b530-adb6-460f-9133-f8f347f01873": {
+      "act": "urgency",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 19:14",
+      "sequence": 1,
+      "url": "audio/001-matthew-19-14.mp3",
+      "words": 20
+    },
+    "d1c2ab2e-a929-46aa-8ce4-e0567d98054f": {
+      "act": "urgency",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Mark 10:51–52",
+      "sequence": 1,
+      "url": "audio/001-mark-10-51-52.mp3",
+      "words": 17
+    },
+    "d288b436-523c-45a4-b0b2-5a0d0d300ca9": {
+      "act": "invitation",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Matthew 8:10–13",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-10-13.mp3",
+      "words": 77
+    },
+    "d41d16cf-bc42-487d-b9ad-50991ae617d6": {
+      "act": "urgency",
+      "est_duration_s": 37,
+      "narrator": "",
+      "reference": "Matthew 12:43–45",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-43-45.mp3",
+      "words": 88
+    },
+    "d42598bf-951e-459f-9800-f749db87ce11": {
+      "act": "grief",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "Matthew 26:42–46",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-42-46.mp3",
+      "words": 96
+    },
+    "d43973fb-070d-4ee2-8a9a-25040843bb23": {
+      "act": "grief",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Matthew 27:46",
+      "sequence": 1,
+      "url": "audio/001-matthew-27-46.mp3",
+      "words": 28
+    },
+    "d46a02f4-b1f3-4c9c-a9bf-cdcb3c83c4c4": {
+      "act": "grief",
+      "est_duration_s": 25,
+      "narrator": "",
+      "reference": "Luke 22:36–38",
+      "sequence": 1,
+      "url": "audio/001-luke-22-36-38.mp3",
+      "words": 60
+    },
+    "d5b4be64-3685-44bb-8ac2-b23954c58669": {
+      "act": "urgency",
+      "est_duration_s": 35,
+      "narrator": "",
+      "reference": "Luke 13:6–9",
+      "sequence": 1,
+      "url": "audio/001-luke-13-6-9.mp3",
+      "words": 84
+    },
+    "d78eac56-5503-4275-86cc-5b18d9beeced": {
+      "act": "grief",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Matthew 22:18–21",
+      "sequence": 1,
+      "url": "audio/001-matthew-22-18-21.mp3",
+      "words": 37
+    },
+    "d828cefa-f794-474b-a226-a85f1f2a5707": {
+      "act": "invitation",
+      "est_duration_s": 2,
+      "narrator": "",
+      "reference": "Mark 2:14",
+      "sequence": 1,
+      "url": "audio/001-mark-2-14.mp3",
+      "words": 2
+    },
+    "d829a7b7-650c-427b-a73f-bff9f4fa518f": {
+      "act": "invitation",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Matthew 6:1–4",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-1-4.mp3",
+      "words": 115
+    },
+    "d8ac874f-d949-40bb-bb43-7598f6cf32c3": {
+      "act": "grief",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "Luke 22:42",
+      "sequence": 1,
+      "url": "audio/001-luke-22-42.mp3",
+      "words": 18
+    },
+    "dac7e911-c72e-4802-8322-2f13c5421715": {
+      "act": "invitation",
+      "est_duration_s": 103,
+      "narrator": "",
+      "reference": "Matthew 6:25–34",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-25-34.mp3",
+      "words": 248
+    },
+    "db0fd7fa-19b3-4bd1-a9b4-9646c176ab2b": {
+      "act": "urgency",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 18:7–9",
+      "sequence": 1,
+      "url": "audio/001-matthew-18-7-9.mp3",
+      "words": 105
+    },
+    "db8a3bb4-d68b-4c34-bc6c-d3aaee1d1d8a": {
+      "act": "urgency",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Matthew 15:16–20",
+      "sequence": 1,
+      "url": "audio/001-matthew-15-16-20.mp3",
+      "words": 75
+    },
+    "dc407039-0377-46c0-a501-0fdb9ca1f5dd": {
+      "act": "grief",
+      "est_duration_s": 78,
+      "narrator": "",
+      "reference": "Mark 13:28–37",
+      "sequence": 1,
+      "url": "audio/001-mark-13-28-37.mp3",
+      "words": 187
+    },
+    "dce8b172-0273-48a4-9adb-cbb63ac029b7": {
+      "act": "urgency",
+      "est_duration_s": 32,
+      "narrator": "",
+      "reference": "Mark 4:26–29",
+      "sequence": 1,
+      "url": "audio/001-mark-4-26-29.mp3",
+      "words": 75
+    },
+    "e0688d59-2a60-4534-a3da-09b350ad6377": {
+      "act": "grief",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "Mark 14:48–49",
+      "sequence": 1,
+      "url": "audio/001-mark-14-48-49.mp3",
+      "words": 39
+    },
+    "e0d94ca1-213c-4002-b21f-503d0e944b81": {
+      "act": "urgency",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Mark 8:12",
+      "sequence": 1,
+      "url": "audio/001-mark-8-12.mp3",
+      "words": 21
+    },
+    "e2e3ba9d-dd7b-46bb-a2c2-1abb459773d2": {
+      "act": "ascended",
+      "est_duration_s": 16,
+      "narrator": "",
+      "reference": "Revelation 22:12–13",
+      "sequence": 1,
+      "url": "audio/001-revelation-22-12-13.mp3",
+      "words": 38
+    },
+    "e2f7e6fb-964c-4a0a-9cf1-191c38118a7c": {
+      "act": "grief",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Matthew 26:18",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-18.mp3",
+      "words": 31
+    },
+    "e31056db-36f7-48c6-894a-01e98753efbd": {
+      "act": "urgency",
+      "est_duration_s": 43,
+      "narrator": "",
+      "reference": "Matthew 12:3–8",
+      "sequence": 1,
+      "url": "audio/001-matthew-12-3-8.mp3",
+      "words": 103
+    },
+    "e3dcbcbb-8a0b-4be9-895d-6d31f78481fa": {
+      "act": "grief",
+      "est_duration_s": 8,
+      "narrator": "",
+      "reference": "John 18:11",
+      "sequence": 1,
+      "url": "audio/001-john-18-11.mp3",
+      "words": 18
+    },
+    "e4c0e0d2-1e4a-439c-b789-83b2be7072a5": {
+      "act": "urgency",
+      "est_duration_s": 6,
+      "narrator": "",
+      "reference": "Mark 5:8–9",
+      "sequence": 1,
+      "url": "audio/001-mark-5-8-9.mp3",
+      "words": 13
+    },
+    "e5735a6d-2f13-4c81-88c2-d1009d10f20d": {
+      "act": "urgency",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Mark 10:29–31",
+      "sequence": 1,
+      "url": "audio/001-mark-10-29-31.mp3",
+      "words": 71
+    },
+    "e91d3f7b-f674-4cdf-8ec9-f40f41e50628": {
+      "act": "grief",
+      "est_duration_s": 17,
+      "narrator": "",
+      "reference": "John 13:34–35",
+      "sequence": 1,
+      "url": "audio/001-john-13-34-35.mp3",
+      "words": 39
+    },
+    "e9362715-b425-40dc-b1b1-2a0a0d8225d5": {
+      "act": "grief",
+      "est_duration_s": 23,
+      "narrator": "",
+      "reference": "Matthew 21:21–22",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-21-22.mp3",
+      "words": 54
+    },
+    "e9abd9db-d905-4cc0-8960-1c23f43defe1": {
+      "act": "grief",
+      "est_duration_s": 18,
+      "narrator": "",
+      "reference": "Matthew 26:31–32",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-31-32.mp3",
+      "words": 42
+    },
+    "eab20e0d-cf13-4d8e-bbfd-126a4106335c": {
+      "act": "grief",
+      "est_duration_s": 80,
+      "narrator": "",
+      "reference": "Mark 13:5–13",
+      "sequence": 1,
+      "url": "audio/001-mark-13-5-13.mp3",
+      "words": 193
+    },
+    "eb7f2162-de38-4891-92d2-279e4a6cf43d": {
+      "act": "invitation",
+      "est_duration_s": 39,
+      "narrator": "",
+      "reference": "Matthew 5:38–42",
+      "sequence": 1,
+      "url": "audio/001-matthew-5-38-42.mp3",
+      "words": 94
+    },
+    "eb9f4b39-ba98-46d8-ab97-f874cea3abce": {
+      "act": "invitation",
+      "est_duration_s": 9,
+      "narrator": "",
+      "reference": "Matthew 8:20",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-20.mp3",
+      "words": 20
+    },
+    "edbfeb05-21d3-4e11-b4c2-8b2923dd6d8b": {
+      "act": "urgency",
+      "est_duration_s": 11,
+      "narrator": "",
+      "reference": "Mark 5:39–41",
+      "sequence": 1,
+      "url": "audio/001-mark-5-39-41.mp3",
+      "words": 25
+    },
+    "ee6d86e7-442e-42d1-9627-ab088bf2c8b5": {
+      "act": "urgency",
+      "est_duration_s": 30,
+      "narrator": "",
+      "reference": "Mark 10:18–22",
+      "sequence": 1,
+      "url": "audio/001-mark-10-18-22.mp3",
+      "words": 71
+    },
+    "eeee0d77-9316-4821-8cb5-8bd9521ff80a": {
+      "act": "invitation",
+      "est_duration_s": 3,
+      "narrator": "",
+      "reference": "Matthew 8:7",
+      "sequence": 1,
+      "url": "audio/001-matthew-8-7.mp3",
+      "words": 6
+    },
+    "f00aeb1a-9c4e-4c13-928f-eca9eb07695d": {
+      "act": "urgency",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "Matthew 17:11–12",
+      "sequence": 1,
+      "url": "audio/001-matthew-17-11-12.mp3",
+      "words": 44
+    },
+    "f14b6303-5b66-43c2-b67a-529635d21a5c": {
+      "act": "invitation",
+      "est_duration_s": 36,
+      "narrator": "",
+      "reference": "Luke 6:27–36",
+      "sequence": 1,
+      "url": "audio/001-luke-6-27-36.mp3",
+      "words": 86
+    },
+    "f2770b9b-02c7-4497-bb4c-ec5421dbf8bb": {
+      "act": "urgency",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Matthew 15:10–11",
+      "sequence": 1,
+      "url": "audio/001-matthew-15-10-11.mp3",
+      "words": 29
+    },
+    "f277d6c7-d5c3-48bc-b100-b407d6741676": {
+      "act": "grief",
+      "est_duration_s": 13,
+      "narrator": "",
+      "reference": "Matthew 24:2",
+      "sequence": 1,
+      "url": "audio/001-matthew-24-2.mp3",
+      "words": 30
+    },
+    "f51288cf-116b-4a40-b910-b1badd902956": {
+      "act": "urgency",
+      "est_duration_s": 51,
+      "narrator": "",
+      "reference": "John 10:11–18",
+      "sequence": 1,
+      "url": "audio/001-john-10-11-18.mp3",
+      "words": 123
+    },
+    "f531b0fb-518a-45bb-bbd6-01b75625b499": {
+      "act": "urgency",
+      "est_duration_s": 33,
+      "narrator": "",
+      "reference": "Luke 13:1–5",
+      "sequence": 1,
+      "url": "audio/001-luke-13-1-5.mp3",
+      "words": 78
+    },
+    "f542c5a6-577a-4e33-bc8c-2c104e36e8f4": {
+      "act": "invitation",
+      "est_duration_s": 44,
+      "narrator": "",
+      "reference": "Matthew 7:24–27",
+      "sequence": 1,
+      "url": "audio/001-matthew-7-24-27.mp3",
+      "words": 105
+    },
+    "f8125b5d-4789-459e-b22d-1c0242c4a440": {
+      "act": "grief",
+      "est_duration_s": 34,
+      "narrator": "",
+      "reference": "Matthew 26:36–41",
+      "sequence": 1,
+      "url": "audio/001-matthew-26-36-41.mp3",
+      "words": 81
+    },
+    "f85ac313-e1ed-4fda-a4f7-cbaf86eadf32": {
+      "act": "invitation",
+      "est_duration_s": 50,
+      "narrator": "",
+      "reference": "Matthew 6:5–8",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-5-8.mp3",
+      "words": 120
+    },
+    "f9b39eb1-232a-4925-9568-0b4f28ad6a2d": {
+      "act": "urgency",
+      "est_duration_s": 46,
+      "narrator": "",
+      "reference": "Mark 4:3–9",
+      "sequence": 1,
+      "url": "audio/001-mark-4-3-9.mp3",
+      "words": 110
+    },
+    "f9cea949-80e7-4d9a-8b9e-752d0db6f429": {
+      "act": "grief",
+      "est_duration_s": 89,
+      "narrator": "",
+      "reference": "Matthew 25:14–23",
+      "sequence": 1,
+      "url": "audio/001-matthew-25-14-23.mp3",
+      "words": 214
+    },
+    "f9dc8157-e8d4-41b0-ad0d-541722b8fe01": {
+      "act": "urgency",
+      "est_duration_s": 10,
+      "narrator": "",
+      "reference": "Mark 9:19",
+      "sequence": 1,
+      "url": "audio/001-mark-9-19.mp3",
+      "words": 22
+    },
+    "fa03bf03-52e2-4b48-bdd2-1aadaae4d7cc": {
+      "act": "urgency",
+      "est_duration_s": 79,
+      "narrator": "",
+      "reference": "Matthew 13:11–17",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-11-17.mp3",
+      "words": 190
+    },
+    "fa378f98-4c17-495f-84e2-d3359c7f1daf": {
+      "act": "grief",
+      "est_duration_s": 40,
+      "narrator": "",
+      "reference": "John 13:12–17",
+      "sequence": 1,
+      "url": "audio/001-john-13-12-17.mp3",
+      "words": 95
+    },
+    "fa609192-4164-4d74-ad98-857a0b8e4779": {
+      "act": "invitation",
+      "est_duration_s": 48,
+      "narrator": "",
+      "reference": "Luke 6:20–26",
+      "sequence": 1,
+      "url": "audio/001-luke-6-20-26.mp3",
+      "words": 114
+    },
+    "fa896a42-dff8-4ebc-89ab-82a03266ff7d": {
+      "act": "urgency",
+      "est_duration_s": 29,
+      "narrator": "",
+      "reference": "Matthew 13:44–46",
+      "sequence": 1,
+      "url": "audio/001-matthew-13-44-46.mp3",
+      "words": 68
+    },
+    "fb16adbb-d40e-4090-9c37-bf31def08954": {
+      "act": "urgency",
+      "est_duration_s": 64,
+      "narrator": "",
+      "reference": "Mark 4:13–20",
+      "sequence": 1,
+      "url": "audio/001-mark-4-13-20.mp3",
+      "words": 153
+    },
+    "fb1c3d2b-21d3-4bdd-bbed-c5e0d6829cca": {
+      "act": "grief",
+      "est_duration_s": 19,
+      "narrator": "",
+      "reference": "Matthew 23:25–26",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-25-26.mp3",
+      "words": 44
+    },
+    "fc36144d-7bf5-40f3-aaca-0a9ac2fef8af": {
+      "act": "urgency",
+      "est_duration_s": 15,
+      "narrator": "",
+      "reference": "Matthew 15:13–14",
+      "sequence": 1,
+      "url": "audio/001-matthew-15-13-14.mp3",
+      "words": 35
+    },
+    "fc44c8ff-a6e5-44b5-912a-88aac6002030": {
+      "act": "urgency",
+      "est_duration_s": 7,
+      "narrator": "",
+      "reference": "Luke 12:32",
+      "sequence": 1,
+      "url": "audio/001-luke-12-32.mp3",
+      "words": 16
+    },
+    "fc6c5a26-1cb4-4e99-a975-912a76e43a5a": {
+      "act": "grief",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Matthew 23:27–28",
+      "sequence": 1,
+      "url": "audio/001-matthew-23-27-28.mp3",
+      "words": 53
+    },
+    "fd531c1e-05a9-4c75-841d-55da55ad2567": {
+      "act": "invitation",
+      "est_duration_s": 24,
+      "narrator": "",
+      "reference": "Matthew 6:19–21",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-19-21.mp3",
+      "words": 56
+    },
+    "fe152d70-e701-4f1c-bdd7-870db0a14b38": {
+      "act": "grief",
+      "est_duration_s": 25,
+      "narrator": "",
+      "reference": "Luke 22:15–20",
+      "sequence": 1,
+      "url": "audio/001-luke-22-15-20.mp3",
+      "words": 60
+    },
+    "fe1dd76c-3bc1-4d72-ac9b-6fdae32001e9": {
+      "act": "grief",
+      "est_duration_s": 4,
+      "narrator": "",
+      "reference": "Matthew 21:19",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-19.mp3",
+      "words": 8
+    },
+    "ff3f64e5-8751-4b58-9da1-4d7ccb5cf606": {
+      "act": "invitation",
+      "est_duration_s": 12,
+      "narrator": "",
+      "reference": "Matthew 6:14–15",
+      "sequence": 1,
+      "url": "audio/001-matthew-6-14-15.mp3",
+      "words": 29
+    },
+    "ff8c94bf-ae76-4ca5-895a-5753094d8105": {
+      "act": "grief",
+      "est_duration_s": 22,
+      "narrator": "",
+      "reference": "Matthew 21:24–27",
+      "sequence": 1,
+      "url": "audio/001-matthew-21-24-27.mp3",
+      "words": 52
+    }
+  },
+  "schema_version": 1
+}

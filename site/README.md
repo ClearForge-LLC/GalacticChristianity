@@ -1,0 +1,44 @@
+# ClearView & Words of Jesus — Static Reading Experience & Chapbook
+
+Zero-dependency, fail-closed static web application and print-ready chapbook generator compiling directly from the audited primary repositories (`WordsOfJesus` and `GalacticChristianity`).
+
+## Build & Verify
+
+```bash
+# Build deterministic static site + chapbook edition into dist/
+python3 build.py
+
+# Export standalone chapbook HTML, ClearView booklet, or studio recording kit directly (optional)
+python3 export_book.py --out dist/chapbook.html
+python3 export_clearview_booklet.py --out dist/clearview-booklet.html
+python3 export_recording_kit.py --out dist/recording-kit
+
+# Check frontend JavaScript syntax
+node --check src/app.js
+
+# Run fail-closed & determinism test suite
+pytest -q tests/test_build.py
+
+# Preview locally
+python3 -m http.server 8080 -d dist
+```
+
+## Surfaces Built
+- **Heard vs. Page:** 12 misquoted sayings of Jesus + 10 popular teachings from ClearView §20 with one-click zoom-out to context, Greek terms, and 3-layer verification.
+- **The Voice, Uninterrupted (329 Passages):**
+  - **Continuous Read / Listen Mode:** distraction-free 68ch serif sheet grouped by the five emotional/canonical acts, with a sticky dual-backend audio bar (uses human recordings from `src/audio-manifest.json` automatically when present; falls back to browser speech preview with `0.85×`–`1.25×` speed control).
+  - **Study Cards Mode:** full audience filters, book selector, OT echoes, ClearView cross-links, and slide-out **3-Layer Verify Drawer** (Modern English · KJV 1769 · Textus Receptus Greek · Context · Variant Notes).
+- **ClearView v4.0 — Marked by Certainty:** Interactive `[E]` / `[I]` / `[S]` / `Steelman` honesty filter pills across all 19 sections.
+- **Craft & Horizon:** *What Corruption Costs a Craft* alongside *Galactic Christianity* (explicitly badged `[S]`).
+- **Retractions & Provenance (§21):** All 9 public retractions plus live SHA-256 hashes of every input artifact.
+- **Print Chapbook (`dist/chapbook.html`):** Two-column editorial spread (context/Greek/OT echo in the left margin, uninterrupted `spoken_text` in the right column) ready for browser Print-to-PDF.
+
+## What `build.py` Enforces (Fail-Closed)
+- 1:1 `passage_id` and `reference` parity between `WordsOfJesus/data/passages.jsonl` and `data/enrichments.jsonl`.
+- 100% curated `spoken_text` coverage (329/329) before chapbook export succeeds.
+- All 12 misunderstandings in `misunderstandings-and-hidden-themes.md` resolve to real passage UUIDs.
+- Every ClearView v4.0 section (§1–§19) carries an explicit `[E]`, `[I]`, or `[S]` label.
+- Every ClearView §20 summary table row points to a real section number.
+- All 9 ClearView §21 retractions are present and emitted.
+- `src/audio-manifest.json` references only valid act names and real passage UUIDs.
+- Byte-identical deterministic builds recorded in `dist/manifest.json` with SHA-256 hashes of every input and output.

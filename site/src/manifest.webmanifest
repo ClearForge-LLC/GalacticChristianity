@@ -1,0 +1,60 @@
+{
+  "id": "./",
+  "name": "ClearView & Words of Jesus",
+  "short_name": "ClearView",
+  "description": "Primary-source reading experience for the 329 recorded statements of Jesus and ClearView v4.0 — marked by certainty, with steelmen and public retractions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "The Voice (329)",
+      "short_name": "The Voice",
+      "description": "Read or listen straight through all 329 recorded statements of Jesus",
+      "url": "./#voice",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ClearView v4.0",
+      "short_name": "ClearView",
+      "description": "Read ClearView v4.0 with [E]/[I]/[S] and Steelman filters",
+      "url": "./#clearview",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Search Both Repos",
+      "short_name": "Search",
+      "description": "Search passages, ClearView sections, glossary, and retractions",
+      "url": "./#search",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
