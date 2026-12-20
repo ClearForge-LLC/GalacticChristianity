@@ -35,15 +35,6 @@
         <span class="brand-sub">Words of Jesus</span>
       </div>
 
-      <nav class="main-nav" id="main-nav" aria-label="Primary surfaces">
-        <button class="nav-btn active" data-route="front-door">Heard vs. Page</button>
-        <button class="nav-btn" data-route="one-thing">One Thing</button>
-        <button class="nav-btn" data-route="voice">The Voice (329)</button>
-        <button class="nav-btn" data-route="clearview">ClearView v4.0</button>
-        <button class="nav-btn" data-route="craft">Craft &amp; Horizon</button>
-        <button class="nav-btn" data-route="retractions">Retractions</button>
-      </nav>
-
       <div class="topbar-actions">
         <button id="global-search-open" class="icon-btn" title="Search across all passages, ClearView sections, glossary, and retractions (/)" aria-label="Search site">
           <span aria-hidden="true">&#128269;</span><span class="btn-label-text"> Search</span>
@@ -54,9 +45,17 @@
           <button id="font-inc" class="stepper-btn" title="Increase text size" aria-label="Increase text size">A+</button>
         </div>
         <button id="theme-toggle" class="icon-btn" title="Switch between Dark and Light theme" aria-label="Toggle color theme">
-          <span id="theme-label">&#9728; Light</span>
+          <span id="theme-label" aria-hidden="true">&#9728;</span><span id="theme-text" class="btn-label-text"> Light</span>
         </button>
       </div>
+      <nav class="main-nav" id="main-nav" aria-label="Primary surfaces">
+        <button class="nav-btn active" data-route="front-door">Heard vs. Page</button>
+        <button class="nav-btn" data-route="one-thing">One Thing</button>
+        <button class="nav-btn" data-route="voice">The Voice (329)</button>
+        <button class="nav-btn" data-route="craft">Craft &amp; Horizon</button>
+        <button class="nav-btn" data-route="clearview">ClearView v4.0</button>
+        <button class="nav-btn" data-route="retractions">Retractions</button>
+      </nav>
     </div>
     <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   </header>

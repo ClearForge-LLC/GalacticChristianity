@@ -19,6 +19,9 @@ node --check src/app.js
 # Run fail-closed & determinism test suite
 pytest -q tests/test_build.py
 
+# Check UI rendering against the generated data (run build.py first)
+node tests/test_ui.js
+
 # Preview locally
 python3 -m http.server 8080 -d dist
 ```
