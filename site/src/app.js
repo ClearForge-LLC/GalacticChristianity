@@ -1031,7 +1031,7 @@ function renderFrontDoor() {
       <button class="pill ${state.frontFilter === "all" ? "active" : ""}" data-front-filter="all">All (${teachings.length + sayings.length})</button>
       <button class="pill ${state.frontFilter === "sayings" ? "active" : ""}" data-front-filter="sayings">Misquoted sayings (${sayings.length})</button>
       <button class="pill ${state.frontFilter === "teachings" ? "active" : ""}" data-front-filter="teachings">Popular teachings (${teachings.length})</button>
-      <button class="btn-secondary" id="expand-all-cards" style="margin-left:auto">${state.openedCards.size > 0 ? "Fold all" : "Zoom out all"}</button>
+      <button class="btn-secondary" id="expand-all-cards" style="margin-left:auto">${state.openedCards.size > 0 ? "Fold all" : "Explore all"}</button>
     </div>
 
     <section class="card-grid">${cardsHtml}</section>
@@ -1710,7 +1710,7 @@ function renderRetractions() {
       <h2 class="serif">Deterministic Build Provenance (SHA-256)</h2>
       <p style="color:var(--ink-muted);font-size:0.9rem">
         This static site is compiled directly from the audited primary repositories with zero manual edits.
-        Every input hash below matches the files in <code>WordsOfJesus</code> and <code>GalacticChristianity</code>.
+        Every input hash below matches the files in <code>Words of Jesus</code> and <code>ClearView</code>.
       </p>
       <table class="manifest-table">
         <thead><tr><th>Source Artifact</th><th>SHA-256</th></tr></thead>

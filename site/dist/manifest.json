@@ -14,7 +14,7 @@
     "WordsOfJesus/docs/one-thing.md": "6132ba0a4e479958970fdb245dce477ea6aa6e9a032d439199d63fce5d22675f"
   },
   "outputs": {
-    "app.js": "e767fdfe57c509c9fd08a6acae1bc00b4fb55f7cf31b064ae9a1f02fdc25199a",
+    "app.js": "ab257067a42a405da099e7bb284cd3b3457dd6b6bc0c16c33eb06a0e05d079f7",
     "apple-touch-icon.png": "06529f1617c6093ee899ec4f8fc91804fc3fdeb1d45b97b46bc00aa1b3247735",
     "chapbook.html": "6c92b5cea6d1da4e125f3d5f145fe56d9cf2ad9c6ee40689956a352c1162fdc2",
     "clearview-booklet.html": "4bf3f98430b52751cbe5c6fbae6db83eb599660c32e0e7c481a53e639177eb51",
@@ -24,7 +24,7 @@
     "icon-512.png": "890a6d3166c368283f4bc100a50296dded0720876b49379b2c07f0d8fd43df85",
     "icon-maskable-512.png": "e5817c2a85e085f9e6cc19d02b99897f23608a8a10a5e68b1e7ae2f615ad0e01",
     "icon.svg": "3eb98ed1f8181fb66c3898a16985e68904b3c2463f4e9471946b06632bf26c5b",
-    "index.html": "f75d74f7020c54fe5fc1e6119392315f2745a19fd47e26caf2fc0581a836e5fb",
+    "index.html": "2937a83c2c10d8bff0fa701217d5017e3c09f77cf7514189f4a4aa459cd2596a",
     "manifest.webmanifest": "a3e0bcf687f427a6c0893f4bdb381677a0cc572c30221a36afe22b464feb2f59",
     "og-card.png": "ce1daad1639f1678f86c500673e3b4e85de58a50c981b25c2797cf9da82fe280",
     "og-card.svg": "823b29b7e6d3dd7ecdfe8731db095c1d63bdd11624765f8e678c6baa56d9c998",
@@ -32,7 +32,7 @@
     "recording-kit/audio-manifest.template.json": "45bb6d45f944fd54e25b1fd861d96daf7a1ff47215451ffa1b44af212a7b5356",
     "recording-kit/cue-sheet.html": "afdcd73f293637ecdac05eb1e2c39f51042a95eec27e5790871c9b5d133d14a8",
     "styles.css": "878e57d86f47e4667daa7a7b143b68d03f6f1f57d765747284105676e5ee8788",
-    "sw.js": "7b88895018bc51b4f94fee581bf5e429a3f9a85f4ed725376759d4f13b141b2f"
+    "sw.js": "27434477d13d4274021d2c1141d508c4296418e24de5a24ad84dfb0732edb229"
   },
   "schema_version": 1,
   "stats": {
