@@ -151,6 +151,7 @@ const player = {
   audioEl: null,
   wakeLock: null,
   token: 0,
+  speechError: false,
 
   async acquireWakeLock() {
     if (!("wakeLock" in navigator) || this.wakeLock) return;
@@ -216,6 +217,7 @@ const player = {
   },
 
   stop(silent = false) {
+    this.speechError = false;
     this.token++;
     this.playing = false;
     this.paused = false;
@@ -285,8 +287,8 @@ const player = {
 
   speakBrowser(p, myToken) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      this.backend = "none";
-      this.playing = false;
+      this.stop(true);
+      this.speechError = true;
       updateListenUI();
       return;
     }
@@ -300,7 +302,8 @@ const player = {
     };
     utter.onerror = () => {
       if (this.token !== myToken) return;
-      this.playing = false;
+      this.stop(true);
+      this.speechError = true;
       updateListenUI();
     };
     window.speechSynthesis.speak(utter);
@@ -398,15 +401,15 @@ function updateListenUI(scrollToActive = false) {
       subEl.textContent =
         player.backend === "human"
           ? "Human recording (audio-manifest.json)"
-          : "Browser speech preview · drop human recordings in data/audio-manifest.json";
+          : "Browser speech preview";
     } else {
       const count = getFilteredPassages().length;
       const humanCount = Object.keys(state.audioManifest?.passages || {}).length;
-      nowEl.textContent = `Ready to listen (${count} passages in queue)`;
+      nowEl.textContent = player.speechError ? "Speech playback unavailable. Try another browser or device." : `Ready to listen (${count} passages in queue)`;
       subEl.textContent =
         humanCount > 0
           ? `${humanCount} human recording(s) linked · browser preview for remaining`
-          : "Browser speech preview · ready for human recordings via data/audio-manifest.json";
+          : "Browser speech preview · no human recordings yet";
     }
   }
 }
@@ -481,18 +484,25 @@ function annotateGlossary(html) {
     .join("");
 }
 
+let glossaryTrigger = null;
 function openGlossaryPopover(canonicalTerm) {
   const { byKey } = getGlossaryIndex();
   const entry = byKey.get(String(canonicalTerm || "").toLowerCase());
   if (!entry) return;
   document.getElementById("gloss-pop-term").textContent = entry.term;
   document.getElementById("gloss-pop-def").textContent = entry.definition;
+  glossaryTrigger = document.activeElement;
   document.getElementById("glossary-popover").hidden = false;
+  document.getElementById("gloss-pop-close").focus({ preventScroll: true });
 }
 
 function closeGlossaryPopover() {
   const pop = document.getElementById("glossary-popover");
-  if (pop) pop.hidden = true;
+  if (pop && !pop.hidden) {
+    pop.hidden = true;
+    if (pop.contains(document.activeElement) && glossaryTrigger?.isConnected) glossaryTrigger.focus({ preventScroll: true });
+    glossaryTrigger = null;
+  }
 }
 
 function renderBlockMarkdown(block) {
@@ -1100,7 +1110,7 @@ function renderContinuousSheet(filtered) {
               ${esc(p.reference)}${hasHuman ? " &middot; human audio" : ""}
             </button>
             <div class="cont-actions">
-              <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark="${esc(p.id)}" title="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark passage"}">
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark="${esc(p.id)}" title="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${isSaved}">
                 ${isSaved ? "&#9733;" : "&#9734;"}
               </button>
               <button class="cont-play-btn" data-play-from="${idx}" title="Listen starting from ${esc(p.reference)}">
@@ -1132,7 +1142,7 @@ function renderContinuousSheet(filtered) {
         </select>
       </div>
       <div class="listen-status">
-        <span id="listen-now" class="listen-now"></span>
+        <span id="listen-now" class="listen-now" role="status"></span>
         <span id="listen-sub" class="listen-sub"></span>
       </div>
       <button id="toggle-cont-context" class="pill ${showCtx ? "active" : ""}">
@@ -1195,7 +1205,7 @@ function renderVoice() {
                   ${p.arc_phase ? `<span class="badge">${esc(ARC_LABELS[p.arc_phase] || p.arc_phase)}</span>` : ""}
                   ${audHtml}
                   ${p.enrichment_status === "verified" ? '<span class="badge badge-E">Verified</span>' : ""}
-                  <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark="${esc(p.id)}" title="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark passage"}">
+                  <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark="${esc(p.id)}" title="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${isSaved}">
                     ${isSaved ? "&#9733;" : "&#9734;"}
                   </button>
                 </div>
@@ -1250,19 +1260,18 @@ function renderVoice() {
   const toolsOpen = state.voiceToolsOpen ?? (v.mode === "cards");
 
   return `
-    <section class="hero">
+    <section class="hero voice-hero">
       <div class="hero-kicker">WordsOfJesus &middot; 329 Audited Passages</div>
       <h1>The Voice, Uninterrupted</h1>
       <p>
-        Every recorded statement of Jesus read in sequence. Read or listen straight through each emotional act without card chrome,
-        or switch to Study Cards to inspect Jewish Context echoes and ClearView links. Tap any reference to open the 3-layer audit.
+        Read or listen to every recorded statement of Jesus in sequence. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
       </p>
     </section>
 
     ${renderResumeBanner()}
 
     <div class="voice-toolbar">
-      <input id="voice-search" class="search-input" type="search" placeholder="Search English, KJV, Greek, or notes&hellip;" value="${esc(v.query)}" />
+      <input id="voice-search" aria-label="Search passages" class="search-input" type="search" placeholder="Search English, KJV, Greek, or notes&hellip;" value="${esc(v.query)}" />
       <div class="mode-switch" role="group" aria-label="Reading mode">
         <button class="mode-btn ${v.mode === "continuous" ? "active" : ""}" data-voice-mode="continuous">Continuous</button>
         <button class="mode-btn ${v.mode === "cards" ? "active" : ""}" data-voice-mode="cards">Study Cards</button>
@@ -1289,6 +1298,7 @@ function renderVoice() {
         <button class="pill ${v.onlyBookmarked ? "active" : ""}" id="toggle-bookmarked">&#9733; Bookmarked (${state.bookmarks.size})</button>
         ${state.bookmarks.size ? `<button class="btn-secondary" id="export-bookmarks" title="Export bookmarks as JSON">Export &#9733;</button>` : ""}
         <button class="btn-secondary" id="import-bookmarks" title="Import bookmarks from JSON">Import &#9733;</button>
+        <span id="bookmark-import-status" role="status"></span>
         <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Chapbook PDF</a>
         <a href="recording-kit/cue-sheet.html" class="btn-secondary" style="text-decoration:none">Recording Cue Sheet</a>
         <button class="btn-secondary" onclick="window.print()">Print View</button>
@@ -1802,6 +1812,8 @@ function trapFocusIn(container, e) {
 
 function render() {
   const app = document.getElementById("app");
+  const focused = document.activeElement;
+  const focusKey = focused && app.contains(focused) ? [...focused.attributes].filter(a => a.name === "id" || a.name.startsWith("data-")).map(a => [a.name, a.value]) : [];
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     const active = btn.dataset.route === state.route;
     btn.classList.toggle("active", active);
@@ -1818,6 +1830,10 @@ function render() {
 
   closeGlossaryPopover();
   bindDynamicEvents();
+  if (focusKey.length) {
+    const replacement = [...app.querySelectorAll("button, input, select, a")].find(el => focusKey.every(([k,v]) => el.getAttribute(k) === v));
+    replacement?.focus({ preventScroll: true });
+  }
   observeClearViewSections();
   updateReadProgressAndTop();
   updateNavFade();
@@ -1828,7 +1844,8 @@ function setRoute(route, param) {
     state.route = "one-thing";
     state.oneThingTab = "paths";
     state.activePathId = param || null;
-    window.location.hash = param ? `paths/${param}` : "paths";
+    const hash = param ? `#paths/${param}` : "#paths";
+    if (location.hash !== hash) history.pushState(null, "", hash);
   } else {
     state.route = route;
     if (route === "clearview" && param) {
@@ -1840,7 +1857,8 @@ function setRoute(route, param) {
     } else if (route === "craft" && param && ["craft", "relationship", "justice", "attention", "galactic"].includes(param)) {
       state.companionTab = param;
     }
-    window.location.hash = param ? `${route}/${param}` : route;
+    const hash = param ? `#${route}/${param}` : `#${route}`;
+    if (location.hash !== hash) history.pushState(null, "", hash);
   }
   render();
   if (route === "clearview" && param) {
@@ -2362,7 +2380,7 @@ async function init() {
       state.openedCards.add(hit.dataset.searchHeard);
       setRoute("front-door");
     } else if (hit.dataset.searchGloss) {
-      setRoute("clearview");
+      e.stopPropagation();
       openGlossaryPopover(hit.dataset.searchGloss);
     } else if (hit.dataset.searchComp) {
       setRoute("craft", hit.dataset.searchComp);
@@ -2484,6 +2502,13 @@ async function init() {
     updateNavFade();
   });
   document.getElementById("main-nav")?.addEventListener("scroll", updateNavFade, { passive: true });
+  const header = document.querySelector(".topbar");
+  if (header && "ResizeObserver" in window) {
+    const updateHeader = () => document.documentElement.style.setProperty("--header-height", `${header.getBoundingClientRect().height}px`);
+    new ResizeObserver(updateHeader).observe(header);
+    updateHeader();
+  }
+  document.querySelector(".skip-link")?.addEventListener("click", e => { e.preventDefault(); document.getElementById("app").focus(); });
   document.getElementById("back-to-top")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -2532,10 +2557,14 @@ async function init() {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!file || !state.data) return;
+    const status = document.getElementById("bookmark-import-status");
     try {
+      if (file.size > 1000000) throw new Error("File too large");
       const parsed = JSON.parse(await file.text());
       const validIds = new Set(state.data.passages.map((p) => p.id));
-      const incoming = Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [];
+      if (!parsed || parsed.schema_version !== 1 || !Array.isArray(parsed.bookmarks)) throw new Error("Invalid bookmark file");
+      const incoming = parsed.bookmarks;
+      const before = state.bookmarks.size;
       incoming.forEach((id) => {
         if (validIds.has(id)) state.bookmarks.add(id);
       });
@@ -2544,8 +2573,10 @@ async function init() {
       }
       window.localStorage.setItem("cv-bookmarks", JSON.stringify([...state.bookmarks]));
       render();
+      document.getElementById("bookmark-import-status").textContent = `Imported ${state.bookmarks.size - before} new bookmarks.`;
+      document.getElementById("import-bookmarks")?.focus();
     } catch (_) {
-      // Ignore malformed JSON files silently
+      if (status) status.textContent = "Could not import. Choose a valid ClearView bookmark JSON file." ;
     }
   });
 

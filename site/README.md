@@ -45,3 +45,28 @@ python3 -m http.server 8080 -d dist
 - All 9 ClearView §21 retractions are present and emitted.
 - `src/audio-manifest.json` references only valid act names and real passage UUIDs.
 - Byte-identical deterministic builds recorded in `dist/manifest.json` with SHA-256 hashes of every input and output.
+
+## Browser regression audit
+
+Run from the repository root with Node 18+, the `ws` WebSocket package
+and a locally installed Google Chrome (or set `CHROME_BIN`):
+
+```bash
+node site/tests/test_browser.cjs
+```
+
+The test serves only `site/dist` on an ephemeral loopback port and uses
+an isolated Chrome profile. It checks all six routes at five viewport
+sizes (320, 390, 768, 1024 and 1440 CSS pixels), keyboard skip/activation
+and dialog dismissal, bookmark import and malformed-file rejection,
+print output, the service-worker offline reload and cached booklets,
+and the listening control's visible state. It does not prove physical
+audio output, screen-reader behavior, native printer output or device-
+specific browser behavior. On an already isolated test container that
+does not support the Chrome sandbox, `CV_TEST_NO_SANDBOX=1` can be used
+for local trusted fixture content only; do not use that setting for
+browsing external sites.
+
+Manual acceptance: on Android Chrome and iPad Safari, verify touch
+navigation (portrait/landscape), system text scaling, browser speech
+audibility and pause/resume/stop, and the native print/share dialogs.

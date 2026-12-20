@@ -1,7 +1,7 @@
 // ClearView & Words of Jesus — Network-First Offline Service Worker.
 // Cache name is deterministically stamped by build.py from the build's SHA-256 outputs.
 
-const CACHE_NAME = "clearview-a55b17063ce8";
+const CACHE_NAME = "clearview-e294e35bc6de";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -18,6 +18,11 @@ const PRECACHE_URLS = [
   "./data/site-data.json",
   "./data/audio-manifest.json",
   "./manifest.json",
+  "./chapbook.html",
+  "./clearview-booklet.html",
+  "./recording-kit/cue-sheet.html",
+  "./recording-kit/README.txt",
+  "./recording-kit/audio-manifest.template.json",
 ];
 
 self.addEventListener("install", (event) => {

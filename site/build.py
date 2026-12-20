@@ -809,6 +809,7 @@ def build_site(
             + output_hashes["styles.css"]
             + output_hashes["app.js"]
             + output_hashes["index.html"]
+            + sha256_file(sw_src)
         ).encode("utf-8")
     )[:12]
     sw_bytes = sw_src.read_text(encoding="utf-8").replace("__BUILD_VERSION__", build_ver).encode("utf-8")
