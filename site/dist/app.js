@@ -1710,7 +1710,7 @@ function renderRetractions() {
       <h2 class="serif">Deterministic Build Provenance (SHA-256)</h2>
       <p style="color:var(--ink-muted);font-size:0.9rem">
         This static site is compiled directly from the audited primary repositories with zero manual edits.
-        Every input hash below matches the files in <code>Words of Jesus</code> and <code>ClearView</code>.
+        Every input hash below corresponds to the audited source artifact listed in the build manifest.
       </p>
       <table class="manifest-table">
         <thead><tr><th>Source Artifact</th><th>SHA-256</th></tr></thead>

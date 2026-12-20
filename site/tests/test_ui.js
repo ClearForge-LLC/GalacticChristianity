@@ -68,7 +68,12 @@ assert.doesNotMatch(source, /GalacticChristianity/);
 run("state.openedCards.clear()");
 assert.match(run("renderFrontDoor()"), />Explore all</);
 assert.doesNotMatch(run("renderFrontDoor()"), /Zoom out all/);
+context.manifest = JSON.parse(fs.readFileSync(path.join(dir, "dist/manifest.json"), "utf8"));
+run("state.manifest = manifest");
 const retractions = run("renderRetractions()");
-assert.match(retractions, /<code>Words of Jesus<\/code> and <code>ClearView<\/code>/);
-assert.doesNotMatch(retractions, /GalacticChristianity/);
+assert.match(retractions, /Every input hash below corresponds to the audited source artifact listed in the build manifest\./);
+assert.equal(Object.keys(context.manifest.inputs).length > 0, true);
+for (const [artifact, hash] of Object.entries(context.manifest.inputs)) {
+  assert.ok(retractions.includes(`<tr><td class="mono">${artifact}</td><td class="mono">${hash}</td></tr>`), `Missing manifest row: ${artifact}`);
+}
 console.log("ClearView UI rendering checks passed (navigation, 22 cards, 329 passages, filter defaults/overrides, source audit, SEO metadata, branding).");
