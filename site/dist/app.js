@@ -563,24 +563,24 @@ function openVerifyDrawer(passageId) {
       </div>
     </div>
 
-    <div class="layer-box">
-      <div class="layer-label">Layer 3 &mdash; Modern English</div>
+    <div class="layer-box layer-translation">
+      <div class="layer-label">Layer 3 &mdash; Modern English translation</div>
       <p class="serif" style="margin:0;font-size:1.05rem">${esc(p.modern_english)}</p>
     </div>
 
-    <div class="layer-box">
+    <div class="layer-box layer-translation">
       <div class="layer-label">Layer 2 &mdash; King James Version (1769 Oxford)</div>
       <p class="serif" style="margin:0">${esc(p.kjv_text)}</p>
     </div>
 
-    <div class="layer-box">
+    <div class="layer-box layer-original">
       <div class="layer-label">Layer 1 &mdash; Textus Receptus Greek</div>
       <p class="greek-text" style="margin:0">${esc(p.tr_greek)}</p>
     </div>
 
     ${
       p.greek_notes
-        ? `<div class="layer-box"><div class="layer-label">Greek Nuance &amp; Textual Variant Notes</div><p style="margin:0;font-size:0.9rem">${esc(p.greek_notes)}</p></div>`
+        ? `<div class="layer-box layer-notes"><div class="layer-label">Greek nuance &amp; textual variant notes &middot; commentary</div><p style="margin:0;font-size:0.9rem">${esc(p.greek_notes)}</p></div>`
         : ""
     }
 
@@ -598,15 +598,15 @@ function openVerifyDrawer(passageId) {
                          <span class="badge badge-E">3-Layer Audit</span>
                        </div>
                        <p class="passage-context" style="margin:0">${esc(src.context)}</p>
-                       <div class="layer-box">
-                         <div class="layer-label">Layer 3 &mdash; Modern English (OT)</div>
+                       <div class="layer-box layer-translation">
+                         <div class="layer-label">Layer 3 &mdash; Modern English (OT translation)</div>
                          <p class="serif" style="margin:0;font-size:1rem">${esc(src.modern_english)}</p>
                        </div>
-                       <div class="layer-box">
+                       <div class="layer-box layer-translation">
                          <div class="layer-label">Layer 2 &mdash; King James Version (1769 Oxford)</div>
                          <p class="serif" style="margin:0">${esc(src.kjv_text)}</p>
                        </div>
-                       <div class="layer-box">
+                       <div class="layer-box layer-original">
                          <div class="layer-label">Layer 1 &mdash; ${esc(src.language)}</div>
                          <p class="hebrew-text">${esc(src.original_text)}</p>
                        </div>
@@ -969,7 +969,6 @@ function renderFrontDoor() {
             <div>
               <div class="heard-meta">
                 <span>Saying &middot; ${esc(item.reference)}</span>
-                <span class="badge badge-E">E</span>
               </div>
               <p class="heard-quote">&ldquo;${esc(item.heard)}&rdquo;</p>
             </div>
@@ -977,15 +976,16 @@ function renderFrontDoor() {
               isOpen
                 ? `<div class="heard-reveal">
                     <p><strong>Who was in the room:</strong> ${esc(aud)}</p>
+                    <div class="reading-note-label">Reading notes &middot; interpretation</div>
                     <p>${esc(item.body)}</p>
                     ${terms ? `<div class="term-strip">${terms}</div>` : ""}
                     <div class="heard-actions">
                       <button class="btn-primary" data-verify="${esc(item.passage_id)}">Verify 3 Layers (Greek / KJV)</button>
-                      <button class="btn-secondary" data-toggle-card="${esc(item.id)}">Fold back</button>
+                      <button class="btn-secondary" data-toggle-card="${esc(item.id)}" aria-expanded="true">Fold back</button>
                     </div>
                   </div>`
                 : `<div class="heard-actions">
-                    <button class="btn-primary" data-toggle-card="${esc(item.id)}">Zoom out to the page</button>
+                    <button class="heard-explore" data-toggle-card="${esc(item.id)}" aria-expanded="false">Explore the passage <span aria-hidden="true">&rarr;</span></button>
                   </div>`
             }
           </article>
@@ -996,21 +996,21 @@ function renderFrontDoor() {
             <div>
               <div class="heard-meta">
                 <span>Popular Teaching &middot; ClearView &sect;${item.section}</span>
-                <span class="badge badge-E">E</span>
               </div>
               <p class="heard-quote">${esc(item.heard)}</p>
             </div>
             ${
               isOpen
                 ? `<div class="heard-reveal">
-                    <p><strong>What the text actually says:</strong> ${renderInline(item.page)}</p>
+                    <div class="reading-note-label">ClearView &middot; reading notes</div>
+                    <p>${renderInline(item.page)}</p>
                     <div class="heard-actions">
                       <button class="btn-primary" data-jump-cv="${item.section}">Read &sect;${item.section} + Steelman</button>
-                      <button class="btn-secondary" data-toggle-card="${esc(item.id)}">Fold back</button>
+                      <button class="btn-secondary" data-toggle-card="${esc(item.id)}" aria-expanded="true">Fold back</button>
                     </div>
                   </div>`
                 : `<div class="heard-actions">
-                    <button class="btn-primary" data-toggle-card="${esc(item.id)}">Zoom out to the page</button>
+                    <button class="heard-explore" data-toggle-card="${esc(item.id)}" aria-expanded="false">Explore the teaching <span aria-hidden="true">&rarr;</span></button>
                   </div>`
             }
           </article>
@@ -1020,22 +1020,18 @@ function renderFrontDoor() {
     .join("");
 
   return `
-    <section class="hero">
-      <div class="hero-kicker">Primary-Source Reality Check</div>
-      <h1>What You Heard vs. What&rsquo;s Actually on the Page</h1>
-      <p>
-        Most friction around Christianity comes from cultural assumptions repeated so often people assume they are in the Bible.
-        Pick any familiar line below and zoom out to the actual sentence, the Greek or Hebrew word underneath it, and who was standing in the room.
-      </p>
+    <section class="hero front-hero">
+      <h1>What you heard.<span>What&rsquo;s actually on the page.</span></h1>
+      <p>Explore familiar sayings and popular teachings in their original context. Compare the translations, source text and reading notes for yourself.</p>
     </section>
 
     ${renderResumeBanner()}
 
     <div class="filter-bar" role="group" aria-label="Filter cards">
       <button class="pill ${state.frontFilter === "all" ? "active" : ""}" data-front-filter="all">All (${teachings.length + sayings.length})</button>
-      <button class="pill ${state.frontFilter === "sayings" ? "active" : ""}" data-front-filter="sayings">12 Misquoted Sayings of Jesus</button>
-      <button class="pill ${state.frontFilter === "teachings" ? "active" : ""}" data-front-filter="teachings">10 Popular Teachings (ClearView &sect;20)</button>
-      <button class="btn-secondary" id="expand-all-cards" style="margin-left:auto">${state.openedCards.size > 0 ? "Fold all" : "Zoom out all"}</button>
+      <button class="pill ${state.frontFilter === "sayings" ? "active" : ""}" data-front-filter="sayings">Misquoted sayings (${sayings.length})</button>
+      <button class="pill ${state.frontFilter === "teachings" ? "active" : ""}" data-front-filter="teachings">Popular teachings (${teachings.length})</button>
+      <button class="btn-secondary" id="expand-all-cards" style="margin-left:auto">${state.openedCards.size > 0 ? "Fold all" : "Explore all"}</button>
     </div>
 
     <section class="card-grid">${cardsHtml}</section>
@@ -1251,8 +1247,7 @@ function renderVoice() {
     (v.onlyVerified ? 1 : 0) +
     (v.onlyBookmarked ? 1 : 0);
 
-  const toolsOpen =
-    state.voiceToolsOpen !== null ? state.voiceToolsOpen : window.innerWidth > 820;
+  const toolsOpen = state.voiceToolsOpen ?? (v.mode === "cards");
 
   return `
     <section class="hero">
@@ -1272,7 +1267,7 @@ function renderVoice() {
         <button class="mode-btn ${v.mode === "continuous" ? "active" : ""}" data-voice-mode="continuous">Continuous</button>
         <button class="mode-btn ${v.mode === "cards" ? "active" : ""}" data-voice-mode="cards">Study Cards</button>
       </div>
-      <button id="voice-tools-toggle" class="btn-secondary" aria-expanded="${toolsOpen ? "true" : "false"}">
+      <button id="voice-tools-toggle" class="btn-secondary" aria-controls="voice-tools-panel" aria-expanded="${toolsOpen ? "true" : "false"}">
         Filters &amp; Tools${activeFilterCount ? ` (${activeFilterCount})` : ""} ${toolsOpen ? "&#9650;" : "&#9660;"}
       </button>
       ${activeFilterCount || v.query ? `<button id="voice-reset-filters" class="btn-secondary">Reset</button>` : ""}
@@ -1715,7 +1710,7 @@ function renderRetractions() {
       <h2 class="serif">Deterministic Build Provenance (SHA-256)</h2>
       <p style="color:var(--ink-muted);font-size:0.9rem">
         This static site is compiled directly from the audited primary repositories with zero manual edits.
-        Every input hash below matches the files in <code>WordsOfJesus</code> and <code>GalacticChristianity</code>.
+        Every input hash below corresponds to the audited source artifact listed in the build manifest.
       </p>
       <table class="manifest-table">
         <thead><tr><th>Source Artifact</th><th>SHA-256</th></tr></thead>
@@ -1808,7 +1803,10 @@ function trapFocusIn(container, e) {
 function render() {
   const app = document.getElementById("app");
   document.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.route === state.route);
+    const active = btn.dataset.route === state.route;
+    btn.classList.toggle("active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
 
   if (state.route === "front-door") app.innerHTML = renderFrontDoor();
@@ -1891,6 +1889,8 @@ function bindDynamicEvents() {
       if (state.openedCards.has(id)) state.openedCards.delete(id);
       else state.openedCards.add(id);
       render();
+      // The control is replaced by render(); keep keyboard focus on its counterpart.
+      [...app.querySelectorAll("[data-toggle-card]")].find((btn) => btn.dataset.toggleCard === id)?.focus({ preventScroll: true });
     })
   );
 
@@ -1971,9 +1971,10 @@ function bindDynamicEvents() {
   const toolsToggle = document.getElementById("voice-tools-toggle");
   if (toolsToggle) {
     toolsToggle.addEventListener("click", () => {
-      const cur = state.voiceToolsOpen !== null ? state.voiceToolsOpen : window.innerWidth > 820;
+      const cur = state.voiceToolsOpen ?? (state.voice.mode === "cards");
       state.voiceToolsOpen = !cur;
       render();
+      document.getElementById("voice-tools-toggle")?.focus({ preventScroll: true });
     });
   }
 
@@ -2500,7 +2501,9 @@ async function init() {
     const resolved = theme === "paper" ? "paper" : "slate";
     document.documentElement.dataset.theme = resolved;
     const lbl = document.getElementById("theme-label");
-    if (lbl) lbl.textContent = resolved === "slate" ? "☀ Light" : "☾ Dark";
+    if (lbl) lbl.textContent = resolved === "slate" ? "☀" : "☾";
+    const themeText = document.getElementById("theme-text");
+    if (themeText) themeText.textContent = resolved === "slate" ? " Light" : " Dark";
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", resolved === "slate" ? "#141311" : "#faf8f4");
     try {
