@@ -250,6 +250,8 @@ def parse_clearview(cv_path: pathlib.Path) -> dict[str, Any]:
     summary_table: list[dict[str, Any]] = []
     retractions: list[dict[str, Any]] = []
     glossary: list[dict[str, str]] = []
+    methodology: list[dict[str, Any]] = []
+    reading_lines: list[str] = []
 
     cur_num: int | None = None
     cur_heading = ""
@@ -261,7 +263,9 @@ def parse_clearview(cv_path: pathlib.Path) -> dict[str, Any]:
         nonlocal cur_num, cur_heading, cur_lines
         if cur_num is None:
             return
-        if 1 <= cur_num <= 19:
+        if cur_num == 0:
+            methodology.extend(parse_blocks(cur_lines, []))
+        elif 1 <= cur_num <= 19:
             m = LABEL_RE.search(cur_heading)
             if not m:
                 raise BuildError(
@@ -321,7 +325,11 @@ def parse_clearview(cv_path: pathlib.Path) -> dict[str, Any]:
             finalize_section()
             mode = "glossary"
             continue
-        if line.startswith("## Appendix A") or line.startswith("## Provenance"):
+        if line.startswith("## Appendix A"):
+            finalize_section()
+            mode = "reading"
+            continue
+        if line.startswith("## Provenance"):
             finalize_section()
             mode = "other"
             continue
@@ -337,6 +345,8 @@ def parse_clearview(cv_path: pathlib.Path) -> dict[str, Any]:
 
         if mode == "section" and cur_num is not None:
             cur_lines.append(line)
+        elif mode == "reading":
+            reading_lines.append(line)
         elif mode == "glossary" and line.startswith("- **"):
             gm = re.match(r"^- \*\*(.+?)\*\*\s+[—-]\s+(.+)$", line.strip())
             if gm:
@@ -356,7 +366,11 @@ def parse_clearview(cv_path: pathlib.Path) -> dict[str, Any]:
     if len(retractions) < 9:
         raise BuildError(f"ClearView §21 retractions incomplete: found {len(retractions)}, expected at least 9")
 
+    if not methodology or not reading_lines:
+        raise BuildError("Missing ClearView methodology or reading list")
     return {
+        "methodology": methodology,
+        "reading_list": parse_blocks(reading_lines, []),
         "version": "4.0",
         "sections": sections,
         "summary_table": summary_table,
@@ -672,7 +686,7 @@ def attach_ot_sources(passages: list[dict[str, Any]], ot_sources: list[dict[str,
         echo_ref = echo.get("reference", "")
         matches = [
             src for src in ot_sources
-            if src["reference"] in echo_ref or any(part.strip() == src["reference"] for part in echo_ref.split(";"))
+            if src["reference"] == echo_ref.strip() or src["reference"] in {part.strip() for part in echo_ref.split(";")}
         ]
         if matches:
             echo["sources"] = matches
@@ -702,6 +716,14 @@ def build_site(
     one_thing_path = woj_dir / "docs" / "one-thing.md"
 
     clearview = parse_clearview(cv_path)
+    corrections_path = SRC_DIR / "corrections.json"
+    corrections = json.loads(corrections_path.read_text(encoding="utf-8"))
+    if not isinstance(corrections, list) or not corrections or any(
+        not isinstance(row, dict) or not all(isinstance(row.get(key), str) and row[key].strip()
+            for key in ("date", "title", "change", "why")) for row in corrections
+    ):
+        raise BuildError("Invalid public corrections register")
+    clearview["corrections"] = corrections
     craft_doc = parse_companion_doc(craft_path, "craft", "What Corruption Costs a Craft", ["I", "S"])
     rel_doc = parse_companion_doc(rel_path, "relationship", "What Corruption Costs a Relationship", ["I", "S"])
     justice_doc = parse_companion_doc(justice_path, "justice", "What Corruption Costs Justice", ["I", "S"])
@@ -720,6 +742,7 @@ def build_site(
         "GalacticChristianity/docs/WhatCorruptionCostsAttention_v1_0.md": sha256_file(attention_path),
         "GalacticChristianity/docs/GalacticChristianity_v1_0.md": sha256_file(gc_path),
         "GalacticChristianity/site/src/audio-manifest.json": audio_hash,
+        "GalacticChristianity/site/src/corrections.json": sha256_file(corrections_path),
     }
     if ot_sources_hash:
         input_hashes["WordsOfJesus/data/ot_sources.json"] = ot_sources_hash
@@ -779,7 +802,7 @@ def build_site(
         "data/site-data.json": sha256_bytes(data_bytes),
         "data/audio-manifest.json": sha256_bytes(audio_bytes),
     }
-    for name in ("styles.css", "app.js", "manifest.webmanifest", "icon.svg", "og-card.svg"):
+    for name in ("styles.css", "app.js", "manifest.webmanifest", "icon.svg", "og-card.svg", "_headers", "print.js"):
         src = SRC_DIR / name
         if not src.exists():
             raise BuildError(f"Missing frontend asset: {src}")
@@ -792,29 +815,17 @@ def build_site(
         raise BuildError(f"Missing frontend asset: {idx_src}")
     css_v = output_hashes["styles.css"][:8]
     js_v = output_hashes["app.js"][:8]
+    print_v = output_hashes["print.js"][:8]
+    # The main app handles its own print buttons; only the standalone exports
+    # load print.js. Match their exact request URLs to the worker cache key.
+    def version_print_script(doc: str) -> bytes:
+        return doc.replace('print.js" defer', f'print.js?v={print_v}" defer').encode("utf-8")
     idx_text = idx_src.read_text(encoding="utf-8")
     idx_text = idx_text.replace('href="styles.css"', f'href="styles.css?v={css_v}"')
     idx_text = idx_text.replace('src="app.js"', f'src="app.js?v={js_v}"')
     idx_bytes = idx_text.encode("utf-8")
     (out_dir / "index.html").write_bytes(idx_bytes)
     output_hashes["index.html"] = sha256_bytes(idx_bytes)
-
-    # Emit network-first service worker stamped with deterministic build version
-    sw_src = SRC_DIR / "sw.js"
-    if not sw_src.exists():
-        raise BuildError(f"Missing frontend asset: {sw_src}")
-    build_ver = sha256_bytes(
-        (
-            output_hashes["data/site-data.json"]
-            + output_hashes["styles.css"]
-            + output_hashes["app.js"]
-            + output_hashes["index.html"]
-            + sha256_file(sw_src)
-        ).encode("utf-8")
-    )[:12]
-    sw_bytes = sw_src.read_text(encoding="utf-8").replace("__BUILD_VERSION__", build_ver).encode("utf-8")
-    (out_dir / "sw.js").write_bytes(sw_bytes)
-    output_hashes["sw.js"] = sha256_bytes(sw_bytes)
 
     # Emit deterministic PNG icons & Open Graph card (pure Python stdlib)
     import export_assets
@@ -828,14 +839,14 @@ def build_site(
     import export_clearview_booklet
     import export_recording_kit
 
-    chapbook_bytes = export_book.render_chapbook_html(passages, woj_hashes).encode("utf-8")
+    chapbook_bytes = version_print_script(export_book.render_chapbook_html(passages, woj_hashes))
     (out_dir / "chapbook.html").write_bytes(chapbook_bytes)
     output_hashes["chapbook.html"] = sha256_bytes(chapbook_bytes)
 
     # Emit print-ready ClearView v4.0 booklet into dist/clearview-booklet.html
-    cv_booklet_bytes = export_clearview_booklet.render_clearview_booklet_html(
+    cv_booklet_bytes = version_print_script(export_clearview_booklet.render_clearview_booklet_html(
         clearview, input_hashes, passages
-    ).encode("utf-8")
+    ))
     (out_dir / "clearview-booklet.html").write_bytes(cv_booklet_bytes)
     output_hashes["clearview-booklet.html"] = sha256_bytes(cv_booklet_bytes)
 
@@ -843,7 +854,7 @@ def build_site(
     cue_html, tpl_obj, kit_readme = export_recording_kit.build_recording_kit_payloads(passages, woj_hashes)
     kit_dir = out_dir / "recording-kit"
     kit_dir.mkdir(parents=True, exist_ok=True)
-    cue_bytes = cue_html.encode("utf-8")
+    cue_bytes = version_print_script(cue_html)
     tpl_bytes = (json.dumps(tpl_obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     readme_bytes = kit_readme.encode("utf-8")
     (kit_dir / "cue-sheet.html").write_bytes(cue_bytes)
@@ -852,6 +863,21 @@ def build_site(
     output_hashes["recording-kit/cue-sheet.html"] = sha256_bytes(cue_bytes)
     output_hashes["recording-kit/audio-manifest.template.json"] = sha256_bytes(tpl_bytes)
     output_hashes["recording-kit/README.txt"] = sha256_bytes(readme_bytes)
+
+    # Version the complete payload, including exports and the service worker template.
+    sw_src = SRC_DIR / "sw.js"
+    build_ver = sha256_bytes(json.dumps(
+        {**output_hashes, "sw-template": sha256_file(sw_src), "inputs": input_hashes},
+        sort_keys=True, separators=(",", ":")
+    ).encode("utf-8"))[:12]
+    sw_text = (sw_src.read_text(encoding="utf-8")
+               .replace("__BUILD_VERSION__", build_ver)
+               .replace("__CSS_VERSION__", css_v)
+               .replace("__JS_VERSION__", js_v)
+               .replace("__PRINT_VERSION__", print_v))
+    sw_bytes = sw_text.encode("utf-8")
+    (out_dir / "sw.js").write_bytes(sw_bytes)
+    output_hashes["sw.js"] = sha256_bytes(sw_bytes)
 
     manifest = {
         "schema_version": 1,

@@ -190,3 +190,39 @@ def test_cli_exits_nonzero_on_failure(tmp_path: pathlib.Path) -> None:
     assert res.returncode != 0
     payload = json.loads(res.stderr)
     assert payload["ok"] is False
+
+def test_exact_ot_source_reference():
+    sources = [{"reference": "Psalm 22:1"}, {"reference": "Psalm 22:15"},
+               {"reference": "Genesis 1:27; 2:24"}]
+    rows = [{"ot_echo": {"reference": "Psalm 22:15"}},
+            {"ot_echo": {"reference": "Psalm 22:1; Psalm 22:15"}},
+            {"ot_echo": {"reference": "Genesis 1:27; 2:24"}}]
+    assert build.attach_ot_sources(rows, sources) == 3
+    assert rows[0]["ot_echo"]["sources"] == [sources[1]]
+    assert rows[1]["ot_echo"]["sources"] == sources[:2]
+    assert rows[2]["ot_echo"]["sources"] == [sources[2]]
+
+
+def test_public_corrections_and_versioned_cache(tmp_path):
+    manifest = build.build_site(GC_DIR, WOJ_DIR, tmp_path / "dist")
+    out = tmp_path / "dist"
+    data = json.loads((out / "data/site-data.json").read_text())
+    assert len(data["clearview"]["retractions"]) == 9
+    assert data["clearview"]["methodology"] and data["clearview"]["reading_list"]
+    assert data["clearview"]["corrections"]
+    assert "GalacticChristianity/site/src/corrections.json" in manifest["inputs"]
+    for filename in ("styles.css", "app.js"):
+        versioned = filename + "?v=" + manifest["outputs"][filename][:8]
+        assert versioned in (out / "index.html").read_text()
+        assert versioned in (out / "sw.js").read_text()
+    print_versioned = "print.js?v=" + manifest["outputs"]["print.js"][:8]
+    assert f'"./{print_versioned}"' in (out / "sw.js").read_text()
+    assert '"./print.js"' not in (out / "sw.js").read_text()
+    for filename in ("chapbook.html", "clearview-booklet.html", "recording-kit/cue-sheet.html"):
+        html = (out / filename).read_text()
+        assert "onclick=" not in html
+        prefix = "../" if filename.startswith("recording-kit/") else ""
+        assert f'src="{prefix}{print_versioned}"' in html
+    assert "Words of Jesus &middot; Primary-Source Chapbook" in (out / "chapbook.html").read_text()
+    assert "WordsOfJesus &middot; Primary-Source Chapbook" not in (out / "chapbook.html").read_text()
+    assert "_headers" in manifest["outputs"]

@@ -5,8 +5,9 @@ const CACHE_NAME = "clearview-__BUILD_VERSION__";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=__CSS_VERSION__",
+  "./app.js?v=__JS_VERSION__",
+  "./print.js?v=__PRINT_VERSION__",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
@@ -63,15 +64,16 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res && res.ok && res.type === "basic") {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {}));
         }
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req, { ignoreSearch: true });
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(req);
         if (cached) return cached;
-        if (req.mode === "navigate") {
-          const shell = await caches.match("./index.html");
+        if (req.mode === "navigate" && url.pathname === new URL("./", self.location.href).pathname) {
+          const shell = await cache.match("./index.html");
           if (shell) return shell;
         }
         return new Response("Offline — this resource has not been cached yet.", {

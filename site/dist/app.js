@@ -45,7 +45,9 @@ const state = {
   pendingPassageSlug: null,
   pendingOpenSearch: false,
   openDrawerPassageId: null,
-  lastFocusedEl: null,
+  drawerFocus: null,
+  searchFocus: null,
+  renderedRoute: null,
   fontScale: 1.0,
   voice: {
     mode: "continuous",
@@ -539,8 +541,11 @@ function openVerifyDrawer(passageId) {
   const p = state.data.passages.find((x) => x.id === passageId);
   if (!p) return;
   recordLastRead(p.id);
-  state.openDrawerPassageId = p.id;
   const drawer = document.getElementById("verify-drawer");
+  if (drawer.hidden) state.drawerFocus = captureFocus(document.activeElement);
+  const refreshing = !drawer.hidden;
+  const innerFocus = refreshing ? captureFocus(document.activeElement) : null;
+  state.openDrawerPassageId = p.id;
   const backdrop = document.getElementById("drawer-backdrop");
   document.getElementById("drawer-ref").textContent = p.reference;
 
@@ -635,8 +640,7 @@ function openVerifyDrawer(passageId) {
   drawer.hidden = false;
   backdrop.hidden = false;
   syncBodyScrollLock();
-  state.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  document.getElementById("drawer-close").focus();
+  if (!refreshing || !restoreFocus(innerFocus, drawer)) document.getElementById("drawer-close").focus();
 }
 
 function syncBodyScrollLock() {
@@ -651,9 +655,9 @@ function closeVerifyDrawer() {
   document.getElementById("verify-drawer").hidden = true;
   document.getElementById("drawer-backdrop").hidden = true;
   syncBodyScrollLock();
-  if (wasOpen && state.lastFocusedEl && document.contains(state.lastFocusedEl)) {
-    state.lastFocusedEl.focus();
-    state.lastFocusedEl = null;
+  if (wasOpen) {
+    restoreFocus(state.drawerFocus) || document.getElementById("app").focus();
+    state.drawerFocus = null;
   }
 }
 
@@ -729,7 +733,7 @@ function openSearchModal() {
   const backdrop = document.getElementById("search-backdrop");
   const input = document.getElementById("global-search-input");
   if (!modal || !backdrop || !input) return;
-  state.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (modal.hidden) state.searchFocus = captureFocus(document.activeElement);
   modal.hidden = false;
   backdrop.hidden = false;
   syncBodyScrollLock();
@@ -745,9 +749,9 @@ function closeSearchModal() {
   if (modal) modal.hidden = true;
   if (backdrop) backdrop.hidden = true;
   syncBodyScrollLock();
-  if (wasOpen && state.lastFocusedEl && document.contains(state.lastFocusedEl)) {
-    state.lastFocusedEl.focus();
-    state.lastFocusedEl = null;
+  if (wasOpen) {
+    restoreFocus(state.searchFocus) || document.getElementById("global-search-open").focus();
+    state.searchFocus = null;
   }
 }
 
@@ -758,7 +762,7 @@ function renderSearchResults(rawQuery) {
   if (!q) {
     container.innerHTML = `
       <p style="margin:0;font-size:0.86rem;color:var(--ink-muted)">
-        Search across all <strong>329 WordsOfJesus passages</strong> (English, KJV, Greek &amp; notes),
+        Search across all <strong>329 Words of Jesus passages</strong> (English, KJV, Greek &amp; notes),
         <strong>ClearView v4.0 (&sect;1&ndash;&sect;19)</strong>, <strong>Heard vs. Page</strong> cards,
         <strong>Appendix B Glossary</strong>, and <strong>&sect;21 Retractions</strong>.
       </p>
@@ -1261,10 +1265,10 @@ function renderVoice() {
 
   return `
     <section class="hero voice-hero">
-      <div class="hero-kicker">WordsOfJesus &middot; 329 Audited Passages</div>
+      <div class="hero-kicker">Words of Jesus &middot; 329 Curated Passages</div>
       <h1>The Voice, Uninterrupted</h1>
       <p>
-        Read or listen to every recorded statement of Jesus in sequence. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
+        Read or listen to 329 curated passages in canonical order, with some parallel passages consolidated. The emotional arcs are editorial groupings, not a historical chronology. The continuous edition may retain some narration; enrichment status describes the source dataset’s review stage, not independent textual verification. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
       </p>
     </section>
 
@@ -1301,7 +1305,7 @@ function renderVoice() {
         <span id="bookmark-import-status" role="status"></span>
         <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Chapbook PDF</a>
         <a href="recording-kit/cue-sheet.html" class="btn-secondary" style="text-decoration:none">Recording Cue Sheet</a>
-        <button class="btn-secondary" onclick="window.print()">Print View</button>
+        <button class="btn-secondary" data-print>Print View</button>
       </div>
     </div>
 
@@ -1405,10 +1409,10 @@ function renderOneThing() {
 
   return `
     <section class="hero">
-      <div class="hero-kicker">5-Minute Guided Entry &middot; WordsOfJesus</div>
+      <div class="hero-kicker">5-Minute Guided Entry &middot; Words of Jesus</div>
       <h1>${esc(ot.title)}: ${esc(ot.subtitle)}</h1>
       <p>
-        A plain-language map of what emerges when all 329 recorded statements of Jesus are read straight through.
+        A plain-language map of what emerges when the 329 curated passages are read straight through.
         Use the live buttons inside sections 5, 6, and 9 to jump directly into the primary text.
       </p>
     </section>
@@ -1442,7 +1446,7 @@ function renderClearViewSection(sec, hf) {
   const linkedPassages = state.data.passages.filter((p) => p.clearview_sections.includes(sec.number));
   const linkedHtml = linkedPassages.length
     ? `<div style="margin-top:1.5rem;padding-top:0.95rem;border-top:1px solid var(--border)">
-        <div class="layer-label">Primary WordsOfJesus Passages Linked to &sect;${sec.number}</div>
+        <div class="layer-label">Primary Words of Jesus Passages Linked to &sect;${sec.number}</div>
         <div class="heard-actions" style="margin-top:0.5rem">
           ${linkedPassages.map((p) => `<button class="btn-secondary" data-verify="${esc(p.id)}">${esc(p.reference)}</button>`).join("")}
         </div>
@@ -1525,6 +1529,10 @@ function renderClearView() {
       </p>
     </section>
 
+    <details class="cv-reading-note">
+      <summary>§0 How to read this document</summary>
+      ${cv.methodology.map(renderBlockMarkdown).join("")}
+    </details>
     <div class="filter-bar" role="group" aria-label="Epistemic honesty filter">
       <button class="pill badge-E ${hf.E ? "active" : ""}" data-hf="E">[E] Text Says</button>
       <button class="pill badge-I ${hf.I ? "active" : ""}" data-hf="I">[I] Inference</button>
@@ -1535,7 +1543,7 @@ function renderClearView() {
         <button class="mode-btn ${!isFull ? "active" : ""}" data-cv-mode="section">Single Section</button>
       </div>
       <a href="clearview-booklet.html" class="btn-secondary" style="text-decoration:none">Full Booklet PDF</a>
-      <button class="btn-secondary" onclick="window.print()">Print</button>
+      <button class="btn-secondary" data-print>Print</button>
     </div>
 
     <p class="cv-filter-status">${esc(statusText)}</p>
@@ -1550,6 +1558,10 @@ function renderClearView() {
       </aside>
       <article class="cv-article">
         ${sectionsHtml}
+        <details class="cv-reading-note">
+          <summary>Appendix A — Reading list, by section</summary>
+          ${cv.reading_list.map(renderBlockMarkdown).join("")}
+        </details>
         ${glossaryHtml}
       </article>
     </div>
@@ -1706,7 +1718,7 @@ function renderRetractions() {
   return `
     <section class="hero">
       <div class="hero-kicker">ClearView &sect;21 &middot; Public Accountability</div>
-      <h1>What We Got Wrong &amp; Retracted</h1>
+      <h1>Retractions &amp; Corrections</h1>
       <p>
         A framework that claims truth is structural cannot exempt itself. When ClearView v3.3 was audited critically,
         nine claims failed scrutiny &mdash; including fake confidence percentages, &ldquo;frequency as the compiler,&rdquo;
@@ -1714,7 +1726,19 @@ function renderRetractions() {
       </p>
     </section>
 
-    <section style="max-width:860px;margin-bottom:2.5rem">${listHtml}</section>
+    <section style="max-width:860px;margin-bottom:2.5rem">
+      <h2 class="serif">Historical retractions from v3.3</h2>
+      ${listHtml}
+    </section>
+    <section style="max-width:860px;margin-bottom:2.5rem" aria-labelledby="corrections-heading">
+      <h2 id="corrections-heading" class="serif">Corrections and editorial history</h2>
+      <p>Changes to the public edition, with the reason for each change. These are separate from the nine historical theological and factual retractions above.</p>
+      ${state.data.clearview.corrections.map(row => `<article class="retraction-item">
+        <div class="mono" style="color:var(--ink-muted);font-size:.85rem">${esc(row.date)}</div>
+        <h3>${esc(row.title)}</h3><p>${esc(row.change)}</p><p><strong>Why:</strong> ${esc(row.why)}</p>
+      </article>`).join("")}
+      <button class="btn-secondary" data-jump-cv="0">Read ClearView with its original methodology and reading list</button>
+    </section>
 
     <section style="max-width:860px">
       <h2 class="serif">Deterministic Build Provenance (SHA-256)</h2>
@@ -1810,10 +1834,34 @@ function trapFocusIn(container, e) {
   return false;
 }
 
+function captureFocus(el) {
+  if (!(el instanceof HTMLElement) || el === document.body) return null;
+  const attrs = [...el.attributes].filter(a => a.name === "id" || a.name.startsWith("data-")).map(a => [a.name, a.value]);
+  const selection = typeof el.selectionStart === "number"
+    ? [el.selectionStart, el.selectionEnd, el.selectionDirection] : null;
+  return { el, attrs, tag: el.tagName, route: state.renderedRoute, selection };
+}
+
+function restoreFocus(saved, root = document) {
+  if (!saved || saved.route !== state.route) return false;
+  let replacement = saved.el.isConnected && root.contains(saved.el) ? saved.el : null;
+  if (!replacement && saved.attrs.length) {
+    const candidates = [...root.querySelectorAll("button, input, select, a, textarea, summary")]
+      .filter(el => el.tagName === saved.tag && saved.attrs.every(([k,v]) => el.getAttribute(k) === v));
+    if (candidates.length === 1) replacement = candidates[0];
+  }
+  if (!replacement || replacement.closest("[hidden]")) return false;
+  replacement.focus({ preventScroll: true });
+  if (saved.selection && typeof replacement.setSelectionRange === "function") {
+    replacement.setSelectionRange(...saved.selection);
+  }
+  return document.activeElement === replacement;
+}
+
 function render() {
   const app = document.getElementById("app");
   const focused = document.activeElement;
-  const focusKey = focused && app.contains(focused) ? [...focused.attributes].filter(a => a.name === "id" || a.name.startsWith("data-")).map(a => [a.name, a.value]) : [];
+  const savedFocus = app.contains(focused) ? captureFocus(focused) : null;
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     const active = btn.dataset.route === state.route;
     btn.classList.toggle("active", active);
@@ -1830,10 +1878,8 @@ function render() {
 
   closeGlossaryPopover();
   bindDynamicEvents();
-  if (focusKey.length) {
-    const replacement = [...app.querySelectorAll("button, input, select, a")].find(el => focusKey.every(([k,v]) => el.getAttribute(k) === v));
-    replacement?.focus({ preventScroll: true });
-  }
+  state.renderedRoute = state.route;
+  restoreFocus(savedFocus, app);
   observeClearViewSections();
   updateReadProgressAndTop();
   updateNavFade();
@@ -1849,7 +1895,7 @@ function setRoute(route, param) {
   } else {
     state.route = route;
     if (route === "clearview" && param) {
-      state.clearviewSection = Number(param);
+      state.clearviewSection = Number(param) || 1;
     } else if (route === "one-thing" && param === "paths") {
       state.oneThingTab = "paths";
     } else if (route === "one-thing" && param === "guide") {
@@ -2026,11 +2072,7 @@ function bindDynamicEvents() {
       state.voice.query = search.value;
       state.voice.limit = 40;
       render();
-      const next = document.getElementById("voice-search");
-      if (next) {
-        next.focus();
-        next.setSelectionRange(next.value.length, next.value.length);
-      }
+
     });
   }
 
@@ -2251,7 +2293,7 @@ function bindDynamicEvents() {
 
 function syncFromHash() {
   const raw = window.location.hash.replace(/^#/, "");
-  if (!raw) return;
+  if (!raw) { state.route = "front-door"; return; }
   const [route, param] = raw.split("/");
   if (route === "search") {
     state.pendingOpenSearch = true;
@@ -2266,7 +2308,7 @@ function syncFromHash() {
   if (["front-door", "one-thing", "voice", "clearview", "craft", "retractions"].includes(route)) {
     state.route = route;
     if (route === "clearview" && param && !Number.isNaN(Number(param))) {
-      state.clearviewSection = Number(param);
+      state.clearviewSection = Number(param) || 1;
     } else if (route === "one-thing" && param === "paths") {
       state.oneThingTab = "paths";
     } else if (route === "craft" && param && ["craft", "relationship", "justice", "attention", "galactic"].includes(param)) {
@@ -2280,7 +2322,8 @@ function syncFromHash() {
       state.voice.onlyVerified = false;
       state.voice.onlyBookmarked = false;
       state.voice.mode = "continuous";
-      state.pendingPassageSlug = decodeURIComponent(param);
+      try { state.pendingPassageSlug = decodeURIComponent(param); }
+      catch (_) { state.pendingPassageSlug = null; }
     }
   }
 }
@@ -2389,10 +2432,21 @@ async function init() {
     }
   });
 
-  document.addEventListener("selectstart", (e) => {
-    const el = e.target instanceof Element ? e.target : e.target?.parentElement;
-    if (el && el.closest("input, textarea, .layer-box, .manifest-table code")) return;
-    e.preventDefault();
+  const selectionToggle = document.getElementById("text-selection-toggle");
+  const setSelection = enabled => {
+    document.documentElement.classList.toggle("allow-touch-selection", enabled);
+    selectionToggle.setAttribute("aria-pressed", String(enabled));
+    selectionToggle.textContent = enabled ? "Selection on" : "Select text";
+  };
+  try { setSelection(localStorage.getItem("cv-touch-selection") === "true"); }
+  catch (_) { setSelection(false); }
+  selectionToggle.addEventListener("click", () => {
+    const enabled = selectionToggle.getAttribute("aria-pressed") !== "true";
+    setSelection(enabled);
+    try { localStorage.setItem("cv-touch-selection", String(enabled)); } catch (_) {}
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-print]")) window.print();
   });
 
   document.getElementById("gloss-pop-close").addEventListener("click", closeGlossaryPopover);
@@ -2557,7 +2611,7 @@ async function init() {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!file || !state.data) return;
-    const status = document.getElementById("bookmark-import-status");
+    const importRoute = state.route;
     try {
       if (file.size > 1000000) throw new Error("File too large");
       const parsed = JSON.parse(await file.text());
@@ -2573,10 +2627,15 @@ async function init() {
       }
       window.localStorage.setItem("cv-bookmarks", JSON.stringify([...state.bookmarks]));
       render();
-      document.getElementById("bookmark-import-status").textContent = `Imported ${state.bookmarks.size - before} new bookmarks.`;
-      document.getElementById("import-bookmarks")?.focus();
+      const count = state.bookmarks.size - before;
+      const status = document.getElementById("bookmark-import-status");
+      if (state.route === importRoute && status) {
+        status.textContent = `Imported ${count} new bookmark${count === 1 ? "" : "s"}.`;
+        document.getElementById("import-bookmarks")?.focus();
+      }
     } catch (_) {
-      if (status) status.textContent = "Could not import. Choose a valid ClearView bookmark JSON file." ;
+      const status = document.getElementById("bookmark-import-status");
+      if (state.route === importRoute && status) status.textContent = "Could not import. Choose a valid ClearView bookmark JSON file." ;
     }
   });
 

@@ -1,12 +1,13 @@
 // ClearView & Words of Jesus — Network-First Offline Service Worker.
 // Cache name is deterministically stamped by build.py from the build's SHA-256 outputs.
 
-const CACHE_NAME = "clearview-e294e35bc6de";
+const CACHE_NAME = "clearview-9555feda5c26";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=0cbef3c6",
+  "./app.js?v=1cbcbc55",
+  "./print.js?v=da6bd2a6",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
@@ -63,15 +64,16 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res && res.ok && res.type === "basic") {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {}));
         }
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req, { ignoreSearch: true });
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(req);
         if (cached) return cached;
-        if (req.mode === "navigate") {
-          const shell = await caches.match("./index.html");
+        if (req.mode === "navigate" && url.pathname === new URL("./", self.location.href).pathname) {
+          const shell = await cache.match("./index.html");
           if (shell) return shell;
         }
         return new Response("Offline — this resource has not been cached yet.", {

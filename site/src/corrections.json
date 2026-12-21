@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-20",
+    "title": "Source visibility and reading edition",
+    "change": "Restored the original ClearView methodology (§0) and Appendix A reading list to the interactive edition. Clarified that the 329 passages are curated in canonical order, with some parallel passages consolidated; the emotional arcs are editorial categories, not a historical chronology. Enrichment status is not an independent finding of textual accuracy.",
+    "why": "Readers need to see the interpretive method and its limits, verify the references themselves, and distinguish the reading edition from an exhaustive transcript."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Exact Old Testament references",
+    "change": "Changed the source-matching rule to require an exact reference or exact semicolon-delimited reference, rather than a substring (for example, Psalm 22:1 must not match Psalm 22:15).",
+    "why": "An incorrectly linked source undermines the verification layer even when the surrounding argument is otherwise sound."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Reading and verification controls",
+    "change": "Improved light-theme contrast, restoration of keyboard focus and text caret, bookmark-import feedback, and opt-in touch text selection while keeping navigation controls nonselectable.",
+    "why": "Reading and checking the sources should be accessible and intentional; casual touch gestures should not interrupt navigation with browser search."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Offline and publication integrity",
+    "change": "Aligned offline cache keys with the published asset versions, included the complete generated payload in cache versioning, moved print actions out of inline scripts, and added a Content Security Policy and browser regression checks.",
+    "why": "A reader should be able to trust that the offline edition is coherent and that the published site has a reproducible, security-conscious build."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Project attribution",
+    "change": "Scotty worked with four frontier AI models: Claude, Grok, Gemini, and ChatGPT. All four worked together across the project and contributed their strengths to the whole. Historical source provenance remains intact.",
+    "why": "The project is a collaborative human-led effort, not a contest between models. Claims stand or fall on the evidence and reasoning, not which model contributed to them. Model agreement is not proof, and editorial responsibility remains with Scotty."
+  }
+]
