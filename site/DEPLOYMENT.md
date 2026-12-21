@@ -1,7 +1,7 @@
 # ClearView production deployment
 
-The production site uses Cloudflare Pages Direct Upload, project
-`clearview`, branch `main`. The GitHub Actions workflow rebuilds from
+The two reading editions use Cloudflare Pages Direct Upload, projects
+`clearview` and `wordsofjesus`, both on branch `main`. The GitHub Actions workflow rebuilds from
 the reviewed revision and the pinned WordsOfJesus commit, verifies
 that the build matches the committed output, checks its exact output
 inventory and hashes, and runs the build and UI regression tests.
@@ -9,11 +9,14 @@ PR verification has no Cloudflare credentials. It checks the authenticated
 GitHub main-ref lookup used before deployment and verifies that the integrity
 gate rejects invalid payloads even with Python optimization enabled. The deployment job
 uses standard GitHub-hosted Linux runners and the pinned Wrangler CLI.
+It preflights both existing projects and their active custom domains before
+any upload; a deployment is successful only when the shared chapbook and
+release integrity checks pass on both domains. The two uploads are not atomic.
 
 ## One-time owner setup
 
 1. Create a distinct Cloudflare API token with Account / Cloudflare
-   Pages / Edit, scoped to the account that owns the Pages project.
+   Pages / Edit, scoped to the account that owns both Pages projects.
    Cloudflare documents this as an account-level permission, not a
    project-only token; review the resulting access before using it.
 2. In repository Settings → Environments, create
@@ -24,8 +27,8 @@ uses standard GitHub-hosted Linux runners and the pinned Wrangler CLI.
    repository variable `CLEARVIEW_AUTO_DEPLOY` with value `true` only
    once the environment is configured and the workflow reviewed.
 4. On main, run the workflow manually once and verify the exact Git
-   SHA in Cloudflare's production deployment record and on the live
-   site. Subsequent relevant pushes to main deploy automatically.
+   SHA in both Cloudflare production deployment records and the live
+   editions. Subsequent relevant pushes to main deploy automatically.
 
 The activation variable is deliberately off by default. To pause
 deployments, set it to false; verification continues. To roll back,

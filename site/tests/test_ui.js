@@ -81,4 +81,35 @@ assert.equal(Object.keys(context.manifest.inputs).length > 0, true);
 for (const [artifact, hash] of Object.entries(context.manifest.inputs)) {
   assert.ok(retractions.includes(`<tr><td class="mono">${artifact}</td><td class="mono">${hash}</td></tr>`), `Missing manifest row: ${artifact}`);
 }
+// Kingdom entry points, the eight curated source passages and reciprocal reading links.
+const kingdom = data.reading_paths.find(p => p.id === "king-and-kingdom");
+assert.equal(data.reading_paths[0].id, kingdom.id);
+assert.equal(kingdom.passage_ids.length, 8);
+assert.deepEqual(kingdom.passage_ids.map(id => data.passages.find(p => p.id === id).reference), kingdom.references);
+assert.match(run("renderFrontDoor()"), /data-open-path="king-and-kingdom"/);
+run('state.oneThingTab = "guide"');
+const guide = run("renderOneThing()");
+assert.match(guide, /Editorial connections/);
+assert.equal((guide.match(/<dt>/g) || []).length, 6);
+for (const [, id] of guide.matchAll(/data-jump-passage="([^"]+)"/g)) {
+  assert.ok(data.passages.some(p => p.id === id));
+}
+for (const tab of ["craft", "relationship", "justice", "attention", "galactic"]) {
+  run(`state.companionTab = "${tab}"`);
+  const essay = run("renderCraft()");
+  assert.match(essay, /data-route="one-thing" data-route-param="guide"/);
+  assert.match(essay, /data-jump-passage=/);
+}
+assert.match(retractions, /The King and His Kingdom/);
+// The primary flag and the separately curated spoken ellipses are distinct.
+run('state.voice.mode = "cards"; state.voice.query = "Matthew 26:26"');
+const supperCard = run("renderVoice()");
+assert.match(supperCard, /Spoken selection ellipsis/);
+assert.doesNotMatch(supperCard, /Primary text ellipsis/);
+run('state.voice.query = ""; state.oneThingTab = "paths"; state.activePathId = "king-and-kingdom"');
+const kingdomReader = run("renderOneThing()");
+assert.equal((kingdomReader.match(/class="path-step"/g) || []).length, 8);
+assert.match(kingdomReader, /Curated reading/);
+assert.doesNotMatch(kingdomReader, /8 passages &middot; 8 passages/);
+assert.doesNotMatch(kingdomReader, /every passage stays untouched/);
 console.log("ClearView UI rendering checks passed (navigation, 22 cards, 329 passages, filter defaults/overrides, source audit, SEO metadata, branding).");

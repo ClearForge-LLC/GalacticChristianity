@@ -476,7 +476,7 @@ def parse_one_thing(path: pathlib.Path) -> dict[str, Any]:
         nonlocal cur_num, cur_title, cur_lines
         if cur_num is None:
             return
-        blocks = parse_blocks(cur_lines, ["E"])
+        blocks = parse_blocks(cur_lines, ["I"])
         if blocks:
             sections.append({"number": cur_num, "title": cur_title, "blocks": blocks})
         cur_num = None
@@ -508,8 +508,8 @@ def parse_one_thing(path: pathlib.Path) -> dict[str, Any]:
         raise BuildError(f"One Thing parsed too few sections: {len(sections)}")
     return {
         "title": "One Thing",
-        "subtitle": "What Jesus was actually saying, read all at once",
-        "intro": parse_blocks(intro_lines, ["E"]),
+        "subtitle": "A reading of the King and His Kingdom",
+        "intro": parse_blocks(intro_lines, ["I"]),
         "sections": sections,
     }
 
@@ -563,6 +563,17 @@ def build_ot_echo_books(passages: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 CURATED_READING_PATHS: list[dict[str, Any]] = [
+    {
+        "id": "king-and-kingdom",
+        "title": "The King and His Kingdom",
+        "subtitle": "From proclamation to service, covenant, surrender and the risen King's commission.",
+        "duration": "8 passages",
+        "why": "An editorial path to test the central reading of this project against Jesus's own words. Read the Gospel contexts as well as the selections.",
+        "references": [
+            "Mark 1:15", "Luke 4:18–21", "Mark 10:42–45", "John 13:34–35",
+            "Matthew 26:26–29", "Luke 22:42", "Matthew 28:18–20", "John 20:21–23",
+        ],
+    },
     {
         "id": "same-room-different-tone",
         "title": "Same Room, Different Tone",

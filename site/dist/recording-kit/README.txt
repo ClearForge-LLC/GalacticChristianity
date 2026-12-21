@@ -1,7 +1,7 @@
 Words of Jesus — Human Narration Recording Kit
 ==============================================
 
-Passages: 329 | Total words: 23,163 | Estimated runtime (@ 145 wpm): ~2h 42m 29s
+Passages: 329 | Total words: 22,896 | Estimated runtime (@ 145 wpm): ~2h 40m 42s
 
 Recommended studio specs:
   - Format: 48 kHz mono WAV for archival masters; 128 kbps MP3 or 96 kbps Opus/OGG for web.
@@ -16,7 +16,7 @@ How to wire recordings into the web app:
      and falls back to browser speech preview for unrecorded passages.
 
 Source SHA-256 hashes:
-  - WordsOfJesus/data/enrichments.jsonl: a45a56cf37e4c459eb36d9781710e9e049a78949810c43508230ae7ca7a46575
+  - WordsOfJesus/data/enrichments.jsonl: b97e8616a15e945bcb680e7350436bd60a097c00119405289b52da83d724a5ff
   - WordsOfJesus/data/passages.jsonl: a8fe09707e7098066f9e44b82dee6b299cd68508628463f6aefd0dfc941c35cd
-  - WordsOfJesus/docs/notes/misunderstandings-and-hidden-themes.md: 44c0eb38e0c680b1ebf92ce820709fc5ae90338774062607f2426eef73763d4a
-  - WordsOfJesus/docs/one-thing.md: 6132ba0a4e479958970fdb245dce477ea6aa6e9a032d439199d63fce5d22675f
+  - WordsOfJesus/docs/notes/misunderstandings-and-hidden-themes.md: 47abe5323dbdcb2bbd3e622cd03686226d6673c3c6292fc53ac307686ac474ac
+  - WordsOfJesus/docs/one-thing.md: 9cd3740bdf5b8e19346da23d6f0f29f54d58ef68f391e65b49bc191cd95369aa

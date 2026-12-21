@@ -37,9 +37,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ClearForge-LLC/WordsOfJesus
-          ref: 350057cf1a37576679179f008c2e7ca21dae9192
+          ref: a858eb2e5ba0f06fe9e212b31a172129ab03bb0d
           path: WordsOfJesus
           persist-credentials: false
+      - name: Report release gate configuration
+        env:
+          AUTO_DEPLOY: ${{ vars.CLEARVIEW_AUTO_DEPLOY }}
+        run: |
+          if [[ "$AUTO_DEPLOY" == true ]]; then
+            echo "Production auto-deploy is armed."
+          else
+            echo "::notice::Production deployment is disabled; set CLEARVIEW_AUTO_DEPLOY=true when ready."
+          fi
       - name: Verify authenticated production ref lookup
         env:
           GH_TOKEN: ${{ github.token }}
@@ -68,7 +77,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/clearview-tests"
           "$RUNNER_TEMP/clearview-tests/bin/pip" install pytest==8.3.5
-          "$RUNNER_TEMP/clearview-tests/bin/python" -m pytest -q site/tests/test_build.py site/tests/test_verify_dist.py
+          "$RUNNER_TEMP/clearview-tests/bin/python" -m pytest -q site/tests/test_build.py site/tests/test_verify_dist.py site/tests/test_pages_targets.py
 
   deploy:
     needs: verify
@@ -78,7 +87,7 @@ jobs:
       github.event_name != 'pull_request' &&
       vars.CLEARVIEW_AUTO_DEPLOY == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     environment: clearview-production
     steps:
       - name: Check out verified commit
@@ -89,6 +98,11 @@ jobs:
         run: python3 -O site/verify_dist.py
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/clearview-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Validate both production Pages targets before uploading
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 site/check_pages_targets.py
       - name: Refuse stale production revisions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -125,4 +139,42 @@ jobs:
             sleep 10
           done
           echo "Live edition verification failed"
+          exit 1
+      - name: Publish the identical standalone chapbook
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          test "$current" = "$GITHUB_SHA" || { echo "Refusing to deploy a stale revision"; exit 1; }
+          stage="$(mktemp -d "$RUNNER_TEMP/woj-pages.XXXXXX")"
+          cp site/dist/chapbook.html "$stage/index.html"
+          cp site/dist/print.js site/dist/_headers "$stage/"
+          cmp -s "$stage/index.html" site/dist/chapbook.html
+          "$RUNNER_TEMP/clearview-wrangler/node_modules/.bin/wrangler" pages deploy "$stage" \
+            --project-name=wordsofjesus --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
+      - name: Confirm both public chapbooks match the verified release
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+              --dump-header "$RUNNER_TEMP/woj-headers" --output "$RUNNER_TEMP/woj-live" \
+              "https://woj.clearforge.dev/?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/woj-live" site/dist/chapbook.html && \
+              curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+                --output "$RUNNER_TEMP/cv-chapbook" "https://clearview.clearforge.dev/chapbook.html?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/cv-chapbook" site/dist/chapbook.html && \
+              curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+                --output "$RUNNER_TEMP/woj-print" "https://woj.clearforge.dev/print.js?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/woj-print" site/dist/print.js && \
+              grep -qi "^content-security-policy:.*script-src 'self'" "$RUNNER_TEMP/woj-headers"; then
+              echo "Both public reading editions match the verified chapbook."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Standalone chapbook parity verification failed"
           exit 1

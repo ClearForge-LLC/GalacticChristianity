@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -89,6 +90,17 @@ def test_clean_build_and_determinism(tmp_path: pathlib.Path) -> None:
     # The generated audio-manifest template must itself pass fail-closed manifest validation
     tpl_path = out_a / "recording-kit" / "audio-manifest.template.json"
     site_data = json.loads((out_a / "data" / "site-data.json").read_text(encoding="utf-8"))
+    # Preserve the original major-part hierarchy across editorial revisions.
+    expected_parts = [
+        (range(1, 3), "PART I — THE FOUNDATION"),
+        (range(3, 8), "PART II — WHAT IS OFTEN TAUGHT WRONG"),
+        (range(8, 13), "PART III — WHAT IS OFTEN MISSED"),
+        (range(13, 17), "PART IV — THE LENS, HELD LOOSELY"),
+        (range(17, 19), "PART V — ORIGINS, HONESTLY"),
+        (range(19, 20), "PART VI — MINDS AND HONESTY"),
+    ]
+    expected = [(number, part) for numbers, part in expected_parts for number in numbers]
+    assert [(sec["number"], sec["part"]) for sec in site_data["clearview"]["sections"]] == expected
     valid_ids = {p["id"] for p in site_data["passages"]}
     parsed_tpl, _ = build.load_and_verify_audio_manifest(tpl_path, valid_ids)
     assert len(parsed_tpl["passages"]) == 329
@@ -129,10 +141,10 @@ def test_chapbook_refuses_missing_spoken_text(tmp_path: pathlib.Path) -> None:
 def test_refuses_unlabeled_clearview_section(tmp_path: pathlib.Path) -> None:
     gc, woj = clone_inputs(tmp_path)
     cv = gc / "clearview" / "ClearView_v4_0.md"
-    cv.write_text(
-        cv.read_text(encoding="utf-8").replace("## 3. You do not have a soul. You are one. [E]", "## 3. You do not have a soul. You are one."),
-        encoding="utf-8",
-    )
+    original = cv.read_text(encoding="utf-8")
+    changed, count = re.subn(r"^(## 3\. .+?) \[.*?\]$", r"\1", original, count=1, flags=re.M)
+    assert count == 1 and original != changed, "negative test must actually mutate the heading"
+    cv.write_text(changed, encoding="utf-8")
     with pytest.raises(build.BuildError, match="missing a required \\[E\\]/\\[I\\]/\\[S\\] label"):
         build.build_site(gc, woj, tmp_path / "dist")
 
@@ -140,10 +152,10 @@ def test_refuses_unlabeled_clearview_section(tmp_path: pathlib.Path) -> None:
 def test_refuses_broken_summary_table_link(tmp_path: pathlib.Path) -> None:
     gc, woj = clone_inputs(tmp_path)
     cv = gc / "clearview" / "ClearView_v4_0.md"
-    cv.write_text(
-        cv.read_text(encoding="utf-8").replace("| Christians go to heaven forever | Heaven comes to earth; the destination is a renewed creation | 4 |", "| Christians go to heaven forever | Heaven comes to earth; the destination is a renewed creation | 99 |"),
-        encoding="utf-8",
-    )
+    original = cv.read_text(encoding="utf-8")
+    changed, count = re.subn(r"^(\| Christians go to heaven forever \|[^\n]*?\| )4( \|)$", r"\g<1>99\2", original, count=1, flags=re.M)
+    assert count == 1 and original != changed, "negative test must actually mutate the summary link"
+    cv.write_text(changed, encoding="utf-8")
     with pytest.raises(build.BuildError, match="nonexistent section 99"):
         build.build_site(gc, woj, tmp_path / "dist")
 
@@ -226,3 +238,20 @@ def test_public_corrections_and_versioned_cache(tmp_path):
     assert "Words of Jesus &middot; Primary-Source Chapbook" in (out / "chapbook.html").read_text()
     assert "WordsOfJesus &middot; Primary-Source Chapbook" not in (out / "chapbook.html").read_text()
     assert "_headers" in manifest["outputs"]
+
+def test_chapbook_study_links_and_provenance(tmp_path):
+    out = tmp_path / "dist"
+    manifest = build.build_site(GC_DIR, WOJ_DIR, out)
+    doc = (out / "chapbook.html").read_text()
+    data = json.loads((out / "data/site-data.json").read_text())
+    links = re.findall(r'https://clearview\.clearforge\.dev/#voice/([^"]+)', doc)
+    assert len(links) == len(set(links)) == 329
+    assert set(links) == {p["id"] for p in data["passages"]}
+    assert "Every recorded statement" not in doc
+    assert 'href="https://clearview.clearforge.dev/"' in doc
+    assert 'href="https://clearview.clearforge.dev/#retractions"' in doc
+    assert 'href="https://clearview.clearforge.dev/#paths/king-and-kingdom"' in doc
+    assert 'href="index.html"' not in doc
+    for name, digest in manifest["inputs"].items():
+        if name.startswith("WordsOfJesus/") and not name.endswith("ot_sources.json"):
+            assert digest in doc

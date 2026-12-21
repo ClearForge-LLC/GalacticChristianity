@@ -1040,6 +1040,11 @@ function renderFrontDoor() {
     </section>
 
     ${renderResumeBanner()}
+    <section class="kingdom-entry" aria-labelledby="kingdom-entry-heading">
+      <h2 id="kingdom-entry-heading">Start with Jesus</h2>
+      <p>Who is the King, what is his Kingdom, and what does he invite us into? Read eight passages that connect his proclamation, service, cross and resurrection.</p>
+      <button class="btn-primary" data-open-path="king-and-kingdom">Read The King and His Kingdom</button>
+    </section>
 
     <div class="filter-bar" role="group" aria-label="Filter cards">
       <button class="pill ${state.frontFilter === "all" ? "active" : ""}" data-front-filter="all">All (${teachings.length + sayings.length})</button>
@@ -1228,7 +1233,7 @@ function renderVoice() {
                   ${cvHtml}
                 </div>
                 <span style="font-size:0.78rem;color:var(--ink-faint)">
-                  ${p.has_elision ? "Dialogue elision (&hellip;) &middot; " : ""}#${p.sequence}
+                  ${p.has_elision ? "Primary text ellipsis (&hellip;) &middot; " : ""}${/[.]{3}|…/.test(p.spoken_text) ? "Spoken selection ellipsis (&hellip;) &middot; " : ""}#${p.sequence}
                 </span>
               </div>
             </article>
@@ -1268,7 +1273,7 @@ function renderVoice() {
       <div class="hero-kicker">Words of Jesus &middot; 329 Curated Passages</div>
       <h1>The Voice, Uninterrupted</h1>
       <p>
-        Read or listen to 329 curated passages in canonical order, with some parallel passages consolidated. The emotional arcs are editorial groupings, not a historical chronology. The continuous edition may retain some narration; enrichment status describes the source dataset’s review stage, not independent textual verification. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
+        Read or listen to 329 curated passages in canonical order, with some parallel passages consolidated. The emotional arcs are editorial groupings, not a historical chronology. The continuous edition may retain some narration. Ellipses mark omissions in the source or spoken selection; compare the source layers and the full biblical passage. Enrichment status describes the source dataset’s review stage, not independent textual verification. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
       </p>
     </section>
 
@@ -1303,7 +1308,7 @@ function renderVoice() {
         ${state.bookmarks.size ? `<button class="btn-secondary" id="export-bookmarks" title="Export bookmarks as JSON">Export &#9733;</button>` : ""}
         <button class="btn-secondary" id="import-bookmarks" title="Import bookmarks from JSON">Import &#9733;</button>
         <span id="bookmark-import-status" role="status"></span>
-        <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Chapbook PDF</a>
+        <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Read / print chapbook</a>
         <a href="recording-kit/cue-sheet.html" class="btn-secondary" style="text-decoration:none">Recording Cue Sheet</a>
         <button class="btn-secondary" data-print>Print View</button>
       </div>
@@ -1335,6 +1340,33 @@ function renderVoice() {
 }
 
 // ---- Surface 1b: One Thing (Guided Reading Entry) ----
+// Editorial connections, not additional words attributed to Jesus.
+function kingdomPassageLink(reference) {
+  const p = state.data.passages.find(p => p.reference === reference);
+  return p ? `<button class="btn-secondary" data-jump-passage="${esc(p.id)}">${esc(reference)}</button>` : esc(reference);
+}
+
+function kingdomRouteLink(route, param, label) {
+  return `<button class="btn-secondary" data-route="${esc(route)}" data-route-param="${esc(param)}">${esc(label)}</button>`;
+}
+
+function renderKingdomMap() {
+  const rows = [
+    ["Our Father · hallowed be thy name", "The starting point is the Father, not ourselves.", kingdomRouteLink("clearview", "11", "Prayer and the Spirit")],
+    ["Thy kingdom come · thy will be done", "The King calls us to receive God's reign and do his will.", kingdomPassageLink("Mark 10:42–45") + kingdomRouteLink("clearview", "7", "The King and His Kingdom")],
+    ["Give us this day our daily bread", "Dependence and provision touch our work and attention.", kingdomRouteLink("craft", "craft", "Craft") + kingdomRouteLink("craft", "attention", "Attention")],
+    ["Forgive us · as we forgive", "Mercy received shapes mercy extended; it does not make wrongdoing harmless.", kingdomPassageLink("Matthew 18:23–35") + kingdomRouteLink("craft", "relationship", "Relationships")],
+    ["Lead us not into temptation", "Obedience and formation are responses to grace, not self-sufficiency.", kingdomRouteLink("clearview", "9", "Grace and obedience")],
+    ["Deliver us from evil", "We ask God for rescue; in our own actions we can resist injustice without claiming his final judgment.", kingdomRouteLink("craft", "justice", "Justice") + kingdomRouteLink("front-door", "", "Heard vs Page")],
+  ];
+  return `<section class="kingdom-map" aria-labelledby="kingdom-map-heading">
+    <h2 id="kingdom-map-heading">The Lord’s Prayer as a map</h2>
+    <p><strong>[I] Editorial connections.</strong> Read the prayer itself before following these applications. ${kingdomPassageLink("Matthew 6:9–13")}</p>
+    <dl>${rows.map(([petition, reading, links]) => `<div><dt>${esc(petition)}</dt><dd><p>${esc(reading)}</p><div class="guide-jumps">${links}</div></dd></div>`).join("")}</dl>
+    <p>As a project, honoring truth also requires openness to correction. ${kingdomRouteLink("retractions", "", "Retractions & Corrections")}</p>
+  </section>`;
+}
+
 function renderOneThing() {
   const ot = state.data.one_thing;
   const introHtml = ot.intro
@@ -1366,7 +1398,7 @@ function renderOneThing() {
         <div class="guide-jumps">
           <button class="btn-primary" data-jump-voice-arc="all">Start Continuous Reading (All 329)</button>
           <button class="btn-secondary" data-route="front-door">Check 12 Misquoted Sayings</button>
-          <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Open Print Chapbook</a>
+          <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Read / print chapbook</a>
         </div>
       `;
     }
@@ -1388,7 +1420,7 @@ function renderOneThing() {
   const subSwitcher = `
     <div class="filter-bar" role="group" aria-label="One Thing subsections">
       <button class="pill ${state.oneThingTab === "guide" ? "active" : ""}" data-onething-tab="guide">5-Minute Reading Guide</button>
-      <button class="pill ${state.oneThingTab === "paths" ? "active" : ""}" data-onething-tab="paths">Curated 10-Minute Paths (${(state.data.reading_paths || []).length})</button>
+      <button class="pill ${state.oneThingTab === "paths" ? "active" : ""}" data-onething-tab="paths">Curated Reading Paths (${(state.data.reading_paths || []).length})</button>
     </div>
   `;
 
@@ -1396,10 +1428,10 @@ function renderOneThing() {
     return `
       <section class="hero">
         <div class="hero-kicker">One Thing &middot; Intentional Entry Points</div>
-        <h1>Curated 10-Minute Reading Paths</h1>
+        <h1>Curated Reading Paths</h1>
         <p>
           Handing someone all 329 passages at once can feel overwhelming. Pick a focused path below to share with a friend
-          or read in one sitting &mdash; every passage stays untouched and links straight to its 3-layer Greek &amp; KJV audit.
+          or read in one sitting. Each excerpt uses the curated spoken selection and links to its three source layers for comparison.
         </p>
       </section>
       ${subSwitcher}
@@ -1412,7 +1444,7 @@ function renderOneThing() {
       <div class="hero-kicker">5-Minute Guided Entry &middot; Words of Jesus</div>
       <h1>${esc(ot.title)}: ${esc(ot.subtitle)}</h1>
       <p>
-        A plain-language map of what emerges when the 329 curated passages are read straight through.
+        An editorial reading of the 329 curated passages, not a transcript or a claim about word frequency.
         Use the live buttons inside sections 5, 6, and 9 to jump directly into the primary text.
       </p>
     </section>
@@ -1420,6 +1452,12 @@ function renderOneThing() {
     ${subSwitcher}
 
     <article class="cv-article" style="max-width:860px">
+      <div class="kingdom-entry">
+        <h2>Read the thread for yourself</h2>
+        <p>Eight passages, from the Kingdom's announcement to the risen King's commission.</p>
+        <button class="btn-primary" data-open-path="king-and-kingdom">Read The King and His Kingdom</button>
+      </div>
+      ${renderKingdomMap()}
       <div style="margin-bottom:1.75rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border)">
         ${introHtml}
       </div>
@@ -1580,8 +1618,8 @@ function renderPathsBody() {
         <article class="path-card ${active && active.id === path.id ? "active" : ""}">
           <div>
             <div class="heard-meta">
-              <span>${path.passage_ids.length} passages &middot; ${esc(path.duration)}</span>
-              <span class="badge badge-E">Primary Text</span>
+              <span>${path.passage_ids.length} passages${path.duration === `${path.passage_ids.length} passages` ? "" : ` &middot; ${esc(path.duration)}`}</span>
+              <span class="badge">Curated reading</span>
             </div>
             <h3>${esc(path.title)}</h3>
             <p>${esc(path.subtitle)}</p>
@@ -1627,7 +1665,7 @@ function renderPathsBody() {
     readerHtml = `
       <section class="path-reader" id="active-path-reader">
         <div class="heard-meta" style="margin-bottom:0.35rem">
-          <span>Curated Path &middot; ${pathPassages.length} passages &middot; ${esc(active.duration)}</span>
+          <span>Curated Path &middot; ${pathPassages.length} passages${active.duration === `${pathPassages.length} passages` ? "" : ` &middot; ${esc(active.duration)}`}</span>
           <button class="btn-secondary" data-close-path="1" style="padding:0.2rem 0.6rem;font-size:0.78rem">All Paths</button>
         </div>
         <h2 style="font-family:Georgia,serif;margin:0 0 0.4rem">${esc(active.title)}</h2>
@@ -1690,7 +1728,18 @@ function renderCraft() {
       <button class="pill badge-S ${state.companionTab === "galactic" ? "active" : ""}" data-comp="galactic">Galactic Horizon [S]</button>
     </div>
 
-    <article class="cv-article" style="max-width:860px">${sectionsHtml}</article>
+    <article class="cv-article" style="max-width:860px">
+      <aside class="kingdom-entry" aria-label="Connection to the words of Jesus">
+        <h2>${state.companionTab === "galactic" ? "Speculative horizon [S]" : "Return to the words of Jesus [I]"}</h2>
+        <p>${state.companionTab === "galactic" ? "The cosmic horizon is a possibility, not a promise made by Jesus. Keep it grounded in the Kingdom reading." : "This essay is an application of the Kingdom reading, not a new claim made by Jesus."}</p>
+        <div class="guide-jumps">
+          ${kingdomPassageLink(({craft:"Matthew 7:24–27", relationship:"John 13:34–35", justice:"Mark 10:42–45", attention:"Matthew 6:25–34", galactic:"Matthew 6:9–13"})[state.companionTab] || "Mark 10:42–45")}
+          ${kingdomRouteLink("one-thing", "guide", "Return to One Thing")}
+          ${state.companionTab === "galactic" ? kingdomRouteLink("clearview", "12", "Culture and new creation") : ""}
+        </div>
+      </aside>
+      ${sectionsHtml}
+    </article>
   `;
 }
 
@@ -2201,7 +2250,7 @@ function bindDynamicEvents() {
   app.querySelectorAll("[data-route]").forEach((el) =>
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      setRoute(el.dataset.route);
+      setRoute(el.dataset.route, el.dataset.routeParam);
     })
   );
 
@@ -2309,8 +2358,8 @@ function syncFromHash() {
     state.route = route;
     if (route === "clearview" && param && !Number.isNaN(Number(param))) {
       state.clearviewSection = Number(param) || 1;
-    } else if (route === "one-thing" && param === "paths") {
-      state.oneThingTab = "paths";
+    } else if (route === "one-thing" && (param === "paths" || param === "guide")) {
+      state.oneThingTab = param;
     } else if (route === "craft" && param && ["craft", "relationship", "justice", "attention", "galactic"].includes(param)) {
       state.companionTab = param;
     } else if (route === "voice" && param) {
@@ -2334,7 +2383,7 @@ async function init() {
   document.querySelectorAll("[data-route]").forEach((el) =>
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      setRoute(el.dataset.route);
+      setRoute(el.dataset.route, el.dataset.routeParam);
     })
   );
 

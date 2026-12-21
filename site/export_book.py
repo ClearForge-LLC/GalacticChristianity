@@ -33,9 +33,9 @@ sys.path.insert(0, str(SITE_DIR))
 import build  # noqa: E402
 
 ACTS: list[tuple[str, str, str]] = [
-    ("invitation", "Act I — Invitation", "Early Galilee: the open door, the Sermon, the call to follow."),
-    ("urgency", "Act II — Urgency", "Middle ministry: parables, rising confrontation, the cost of the Kingdom."),
-    ("grief", "Act III — Grief", "Jerusalem, the Last Supper, Gethsemane, and the Cross — the hinge of the corpus."),
+    ("invitation", "Act I — Invitation", "The open door, the Sermon, and the call to follow."),
+    ("urgency", "Act II — Urgency", "Parables, confrontation, and the cost of the Kingdom."),
+    ("grief", "Act III — Grief", "Jerusalem, the Last Supper, Gethsemane, and the cross."),
     ("tenderness", "Act IV — Tenderness", "After the resurrection: quiet authority, peace, and restoration."),
     ("ascended", "Act V — Ascended", "Acts and Revelation: the risen King addressing witnesses and outposts."),
 ]
@@ -92,8 +92,9 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
                 f"""
                 <article class="spread">
                   <aside class="margin">
-                    <div class="ref">{esc(p["reference"])}</div>
-                    <p class="ctx">{esc(p["context"])}</p>
+                    <div class="ref" id="passage-{esc(p["id"])}">{esc(p["reference"])}</div>
+                    <a class="verify-link" href="https://clearview.clearforge.dev/#voice/{esc(p["id"])}">Read in context &amp; compare sources</a>
+                    <p class="ctx"><strong>Reading note:</strong> {esc(p["context"])}</p>
                     {terms_html}
                     {echo_html}
                   </aside>
@@ -118,7 +119,7 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
         )
 
     provenance_rows = "".join(
-        f'<tr><td><code>{esc(k)}</code></td><td><code>{esc(v[:16])}&hellip;</code></td></tr>'
+        f'<tr><td><code>{esc(k)}</code></td><td><code>{esc(v)}</code></td></tr>'
         for k, v in sorted(hashes.items())
     )
 
@@ -151,6 +152,8 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
       padding: 0.75rem 1rem;
       margin-bottom: 2rem;
       background: #f0ebe1;
@@ -159,6 +162,13 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 0.85rem;
     }}
+    .toolbar-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }}
+    a {{ color: #8c4a27; text-underline-offset: .18em; }}
+    a:focus-visible, button:focus-visible {{ outline: 3px solid #8c4a27; outline-offset: 3px; }}
+    .toolbar-links a, .print-btn {{ display: inline-flex; align-items: center; min-height: 44px; }}
+    .verify-link {{ display: inline-block; margin-bottom: .4rem; }}
+    .colophon td {{ overflow-wrap: anywhere; }}
+    .edition-note {{ max-width: 65ch; font-size: .92rem; color: #59554d; }}
     .print-btn {{
       background: #8c4a27;
       color: #fff;
@@ -294,12 +304,18 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
       text-align: left;
     }}
     @media (max-width: 720px) {{
+      .page-wrap {{ padding: 1rem 1rem 2rem; }}
+      .cover {{ padding: 2rem 0 1.75rem; }}
+      .cover h1 {{ font-size: clamp(2rem, 8vw, 2.8rem); }}
       .spread {{ grid-template-columns: 1fr; gap: 0.65rem; }}
+      .print-toolbar {{ align-items: stretch; }}
+      .verify-link {{ display: inline-flex; align-items: center; min-height: 44px; }}
+      .colophon table {{ table-layout: fixed; }}
     }}
     @media print {{
       html, body {{ background: #fff; color: #000; }}
       .page-wrap {{ max-width: 100%; padding: 0; }}
-      .print-toolbar {{ display: none !important; }}
+      .print-toolbar, .verify-link, .screen-only {{ display: none !important; }}
       .spread {{ grid-template-columns: 1.85in minmax(0, 1fr); gap: 0.35in; }}
     }}
   </style>
@@ -308,8 +324,8 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
   <div class="page-wrap">
     <div class="print-toolbar">
       <span><strong>Words of Jesus &mdash; Chapbook Edition</strong> (329 passages &middot; 5 movements)</span>
-      <div>
-        <a href="index.html" style="margin-right:0.9rem;color:#8c4a27">Back to Interactive App</a>
+      <div class="toolbar-links">
+        <a href="https://clearview.clearforge.dev/">Open ClearView study edition</a>
         <button class="print-btn" data-print>Print / Save as PDF</button>
       </div>
     </div>
@@ -318,15 +334,22 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
       <div class="cover-kicker">Words of Jesus &middot; Primary-Source Chapbook</div>
       <h1>The Words of Jesus</h1>
       <p class="cover-lead">
-        Every recorded statement of Jesus Christ in the New Testament &mdash; 329 passages, translated directly from the
-        Textus Receptus Greek into plain modern English, with narrative framing moved to the margin so the voice can be
-        heard straight through.
+        329 curated passages of Jesus' words in a modern English rendering based on the Textus Receptus Greek.
+        Read slowly, attend to the words, and return to their full scriptural context.
       </p>
-      <p style="font-size:0.92rem;color:#59554d;max-width:58ch">
-        <em>How to read this book:</em> Read the right column straight through for the flow and emotional arc.
-        Glance left whenever you want to know who was in the room, what Greek word sits underneath the English, or which
-        Old Testament chord is being struck.
+      <p class="edition-note">
+        <strong>How to read:</strong> The main text presents selected speech; the margin (above the passage on narrow screens)
+        contains editorial context, Greek notes and proposed Old Testament echoes. The five movements are a reading aid,
+        not a historical chronology. Parallel accounts overlap, some passages are condensed, and this edition is not an exhaustive
+        transcript or a replacement for reading the Gospels. Ellipses mark omissions; bracketed glosses are editorial,
+        not words attributed to Jesus.
       </p>
+      <p class="edition-note">
+        Some renderings and manuscript readings are disputed. For example, the Lord's Prayer doxology (Matthew 6:13)
+        and the longer ending of Mark occur in the Textus Receptus but are absent from some early manuscripts.
+        Use the study edition to compare the Greek, KJV and modern rendering and review the notes.
+      </p>
+      <p class="screen-only"><a href="https://clearview.clearforge.dev/#paths/king-and-kingdom">Explore The King and His Kingdom reading path</a></p>
       <ul class="toc">
         {"".join(toc_items)}
       </ul>
@@ -338,10 +361,12 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
       <h3>Colophon &amp; Provenance</h3>
       <p>
         Generated deterministically from <code>WordsOfJesus/data/passages.jsonl</code> and
-        <code>WordsOfJesus/data/enrichments.jsonl</code>. The words are His; everything else here is scaffolding.
+        <code>WordsOfJesus/data/enrichments.jsonl</code>. The selection, translation and explanatory notes are human editorial
+        work, subject to correction. They are not themselves scripture.
+        <a href="https://clearview.clearforge.dev/#retractions">See the public Retractions &amp; Corrections register.</a>
       </p>
       <table>
-        <thead><tr><th>Source File</th><th>SHA-256 (prefix)</th></tr></thead>
+        <thead><tr><th>Source File</th><th>SHA-256</th></tr></thead>
         <tbody>{provenance_rows}</tbody>
       </table>
     </footer>
