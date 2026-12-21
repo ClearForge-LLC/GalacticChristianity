@@ -18,6 +18,11 @@ const PRECACHE_URLS = [
   "./data/site-data.json",
   "./data/audio-manifest.json",
   "./manifest.json",
+  "./chapbook.html",
+  "./clearview-booklet.html",
+  "./recording-kit/cue-sheet.html",
+  "./recording-kit/README.txt",
+  "./recording-kit/audio-manifest.template.json",
 ];
 
 self.addEventListener("install", (event) => {
