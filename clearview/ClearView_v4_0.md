@@ -16,7 +16,7 @@
 
 **Three labels, used on every claim.**
 
-- **[E] Exegetical** — the text says this, read in context and in its original language. Disputable only by a better reading of the text.
+- **[E] Exegetical** — the text says this, read in context and in its original language. Still subject to questions of context, translation, genre and interpretation.
 - **[I] Inferential** — follows from [E] claims plus reasonable premises; a serious reader can accept the text and still reject the inference.
 - **[S] Speculative** — inspired by the text, not stated in it. Offered as a way of wondering, not a claim to believe.
 
@@ -52,13 +52,13 @@
 
 # PART II — WHAT IS OFTEN TAUGHT WRONG
 
-## 3. You do not have a soul. You are one. [E]
+## 3. The living person and bodily resurrection [E/I]
 
 **The popular teaching.** A human being is an immortal soul temporarily housed in a body; at death the soul leaves and goes somewhere; the body is a shell.
 
 **What the text says.** Genesis 2:7: God formed the man from dust, breathed into his nostrils the breath of life, "and the man *became* a living being" — Hebrew *nephesh ḥayyah*. He did not receive a soul; he became one. The same phrase is used of animals (Genesis 1:20, 24). *Nephesh* throughout the Old Testament means the living, breathing self — it can hunger (Deuteronomy 12:20), it can be poured out (1 Samuel 1:15), a dead body can be called a *nephesh* (Numbers 6:6). Take away the breath (*ruach*) and what remains returns to dust (Psalm 104:29; Ecclesiastes 12:7). The Hebrew picture is of a whole person — a unity of dust and breath — not a ghost in a machine.
 
-**Why this matters.** The immortal-soul picture makes bodily resurrection an optional extra. The biblical picture makes it the whole hope. Paul's argument in 1 Corinthians 15 is unintelligible if the dead are already fine in heaven: "if the dead are not raised… those who have fallen asleep in Christ have perished" (15:18). The Christian hope is not the survival of a soul; it is God re-breathing life into the dead, bodily.
+**Why this matters.** An immortal-soul picture can make bodily resurrection feel like an optional extra; holistic dualists explicitly reject that implication. The biblical picture makes it the whole hope. Paul's argument in 1 Corinthians 15 is unintelligible if the dead are already fine in heaven: "if the dead are not raised… those who have fallen asleep in Christ have perished" (15:18). The Christian hope centers on God raising the dead bodily; this does not settle the disputed intermediate state (Section 5).
 
 **Where the popular teaching came from.** The separable immortal soul is a Greek idea — Plato's *Phaedo* argues for it at length — that entered Christian thought through church fathers trained in Greek philosophy. That is not a slur on the fathers; they were answering real questions (what continuity is there between the person who dies and the person who is raised?), and the language they had was Greek. But it is an overlay, and it has quietly replaced the text's own emphasis.
 
@@ -66,11 +66,11 @@
 
 **Steelman.** The strongest defence of a real, separable soul from *within* a high view of scripture is John W. Cooper's *Body, Soul, and Life Everlasting* (1989, rev. 2000). Cooper agrees that the Bible presents humans as functional unities but argues that several texts require the person to persist between death and resurrection — Luke 16:19–31, Luke 23:43, 2 Corinthians 5:1–10, Philippians 1:23, Revelation 6:9–11 — and proposes "holistic dualism": a unity in life, a temporary separation at death, reunion at resurrection. His position is honest, textually serious, and the one this section most needs to answer. Section 5 tries.
 
-## 4. The destination is a renewed earth, not heaven [E]
+## 4. The hope of renewed creation [E/I]
 
 **The popular teaching.** Christians go to heaven when they die, forever.
 
-**What the text says.** Revelation 21:1–3: a new heaven and a new earth; the holy city coming *down*; "the dwelling place of God is with man." The direction of the whole story is God coming here, not us going there. The Bible begins in a garden on earth and ends in a city on earth. Jesus' "many rooms" (John 14:2) is followed immediately by "I will come again and take you to myself" — a promise of return, not relocation. Paul's hope is the redemption of creation itself, which is "groaning" for it (Romans 8:19–23). Peter expects a new earth "in which righteousness dwells" (2 Peter 3:13). Heaven in scripture is God's realm and throne room; it is never described as the permanent home of redeemed humans.
+**What the text says.** Revelation 21:1–3: a new heaven and a new earth; the holy city coming *down*; "the dwelling place of God is with man." The direction of the whole story is God coming here, not us going there. The Bible begins in a garden on earth and ends in a city on earth. Jesus' "many rooms" (John 14:2) is followed immediately by "I will come again and take you to myself" — a promise of return, not relocation. Paul's hope is the redemption of creation itself, which is "groaning" for it (Romans 8:19–23). Peter expects a new earth "in which righteousness dwells" (2 Peter 3:13). The final vision brings heaven and earth together; it does not reduce the hope to disembodied existence or settle the geography of the renewed creation.
 
 **Why this matters.** If the destination is a disembodied heaven, then creation is a waiting room and the body is disposable; if the destination is a renewed earth, then matter matters, work matters, and the physical world is something God intends to redeem rather than discard. This single correction changes how a believer holds their body, their craft, and the planet.
 
@@ -92,9 +92,9 @@
 
 **The popular teaching.** Hell is an eternal torture chamber where the unsaved are consciously tormented forever; it is the default destination and the main thing Jesus warned about.
 
-**What the text says. [E]** The word Jesus uses most that English renders "hell" is *Gehenna* — the Valley of Hinnom outside Jerusalem, a place of burning associated with child sacrifice to Molech (2 Chronicles 28:3; Jeremiah 7:31). Its imagery is of fire that consumes refuse, not fire that preserves in pain. Jesus says the eternal fire was "prepared for the devil and his angels" (Matthew 25:41) — it is not humanity's designed destination. He warns of God who can "destroy both soul and body in Gehenna" (Matthew 10:28) — the verb is *destroy*. Revelation 20:14 calls the lake of fire "the second death," and Revelation 21:4 says death itself will be no more. Paul's word for the fate of the lost is most often *destruction* (2 Thessalonians 1:9; Philippians 3:19). The Greek *aiōnios*, "eternal," describes the *age to come* and its consequences; it does not by itself settle whether the punishment is eternal in duration or eternal in effect.
+**What the text says. [E]** The word Jesus uses most that English renders "hell" is *Gehenna* — the Valley of Hinnom outside Jerusalem, a place of burning associated with child sacrifice to Molech (2 Chronicles 28:3; Jeremiah 7:31). Jeremiah 7:31–33 associates the valley with judgment; the familiar claim of a continually burning rubbish dump is not established by the biblical text. The imagery does not by itself settle the duration of judgment. Jesus says the eternal fire was "prepared for the devil and his angels" (Matthew 25:41) — it is not humanity's designed destination. He warns of God who can "destroy both soul and body in Gehenna" (Matthew 10:28) — the verb is *destroy*. Revelation 20:14 calls the lake of fire "the second death," and Revelation 21:4 says death itself will be no more. Paul's word for the fate of the lost is most often *destruction* (2 Thessalonians 1:9; Philippians 3:19). The Greek *aiōnios*, "eternal," describes the *age to come* and its consequences; it does not by itself settle whether the punishment is eternal in duration or eternal in effect.
 
-**The framework's inference. [I]** Corruption does not get its own eternal kingdom running alongside God's. It is consumed. The second death is the end of everything that refused life — final, total, and the ultimate resolution of the problem of evil: evil does not persist. This is the view called *conditional immortality* or *annihilationism*: immortality is a gift given to the redeemed, not a default property of every soul (which, after Section 3, it cannot be).
+**The framework's inference. [I]** Corruption does not get its own eternal kingdom running alongside God's. It is consumed. The second death is the end of everything that refused life — final, total, and the ultimate resolution of the problem of evil: evil does not persist. This is the view called *conditional immortality* or *annihilationism*: immortality is a gift given to the redeemed, not a default property of every soul (which our reading of Section 3 does not assume).
 
 **Who else holds this.** Edward Fudge, *The Fire That Consumes* (1982; 3rd ed. 2011), is the standard case. John Stott, in *Evangelical Essentials* (1988), said he held it "tentatively" and asked for the question to be reopened. Christopher Date, Gregory Stump, and Joshua Anderson, eds., *Rethinking Hell* (2014), collect the modern argument. Wright is sympathetic without committing.
 
@@ -104,36 +104,23 @@
 
 **Verdict.** Conditionalism fits the framework and, in our reading, fits the balance of the texts. But the traditional view has real textual support and universalism has real theological weight; this document does not pretend otherwise. What it does insist on is that "eternal torture as the default destination" is a *much* stronger claim than the texts require, and that many Christians have never been told there are three serious positions here.
 
-## 7. Jesus talked about one thing [E]
+## 7. The King and His Kingdom [E/I]
 
-*This section is drawn from the Words of Jesus project — 329 passages of everything Jesus is recorded saying, in Greek, KJV, and modern English, read in sequence with the narrative removed.*
+*This section draws on the Words of Jesus curated reading edition. Its 329 passages are not an exhaustive transcript or a reconstructed chronology. The following is an editorial reading to test against the primary texts.*
 
-**What becomes visible.** Strip away the narrative framing and read only what Jesus said, in order, and one subject dominates by an overwhelming margin: **the Kingdom of God.** Not personal salvation as a transaction, not heaven and hell, not morality as a code. The parables explain the Kingdom; the Sermon on the Mount describes its ethics; the healings demonstrate it; the warnings protect it; the commission extends it; even the letters to the churches in Revelation are a King addressing his outposts. Underneath that, the corpus has a shape: an escalating series of authority claims ("the kingdom is at hand" → "the Son of Man has authority to forgive sins" → "I and the Father are one" → "all authority in heaven and on earth has been given to me"), three distinct registers for three audiences (crowds, disciples, religious leaders), and one variable that determines every outcome — the hearer's response. Repentance is met with mercy and refusal with judgment, without exception in either direction.
+**[E]** Jesus announces the Kingdom of God and calls people to repent and believe (Mark 1:14–15). He teaches them to pray for the Father's kingdom and will on earth (Matthew 6:9–13), announces the fulfillment of Isaiah's promise to the poor and oppressed (Luke 4:18–21), and contrasts rulers who dominate with the Son of Man who serves and gives his life (Mark 10:42–45). At the supper he connects his death with covenant, forgiveness and the Father's kingdom (Matthew 26:26–29). In Gethsemane he yields his will to the Father (Luke 22:42); after the resurrection he sends disciples in peace and on the basis of his authority (John 20:21–23; Matthew 28:18–20).
 
-**What is absent.** Jesus builds no organisational structure, outlines no systematic theology, and does not address most of what the church later spent centuries fighting about. He does two things relentlessly: he reveals who he is, and he invites a response. Identity and invitation.
+**[I]** The King and His Kingdom form a unifying thread: God's reign arriving in Jesus, his invitation to receive it, his death and resurrection, and the life of love and service under that reign. This is a thematic synthesis, not a lexical frequency claim. Salvation, eternal life, judgment, love and obedience belong within the story rather than competing with it. The cross and resurrection are central, not simply illustrations of a framework.
 
-**The emotional arc.** Read in sequence, Jesus is not calm. The early Galilean sayings are invitational; the middle ministry is urgent and frustrated ("how long must I bear with you?"); Jerusalem is grief; the post-resurrection sayings are quiet and tender ("feed my sheep"). Gethsemane — "not my will but yours" — is the hinge of the whole dataset; everything either leads to it or flows from it. That arc is invisible when his words are scattered across the narrative, and it tells you something the propositions alone do not: whoever is speaking cares about the outcome in a way that costs him.
+**[E/I]** Jesus' responses differ with audience and setting. The prodigal is welcomed (Luke 15:11–32); the tax collector receives mercy (Luke 18:9–14); Jesus judges hypocrisy (Matthew 23:23–24) and warns of judgment (Matthew 25:31–46). Grace is not an automatic transaction, and suffering does not identify someone as rejected by God (Luke 13:1–5; John 9:1–3). The Gospel accounts have their own order and emphasis; the invitation, urgency, grief and tenderness of the reading edition are editorial categories.
 
-**Some things he is quoted as saying and did not say.**
+**Translation and context.** John 3:16's *houtōs* can express manner or degree; God's gift embodies his love, and the two readings need not be mutually exclusive. Luke 17:21's *entos hymōn* is read as within or among you; the Pharisees are the immediate audience. Matthew 19:24's camel and needle image should not depend on the later, unverified gate story. In each case the surrounding text matters more than a slogan.
 
-- *"Judge not"* (Matthew 7:1–5) is not a ban on moral evaluation. He commands judgment two verses later ("then you will see clearly to take the speck out of your brother's eye"); he forbids *hypocritical* judgment.
-- *"Where two or three are gathered"* (Matthew 18:20) is the conclusion of a passage about church discipline and binding and loosing; it is about the authority of the gathered church, not an attendance minimum for God to show up.
-- *"Be perfect"* (Matthew 5:48): *teleios* means complete, mature, whole — as your Father is complete in his love, including for enemies (the surrounding context). Not sinless perfection.
-- *"God so loved the world"* (John 3:16): *houtōs* means "in this way," not "so much." The verse describes the *manner* of God's love — he gave — not its intensity.
-- *"Camel through the eye of a needle"* (Matthew 19:24): there was no small gate called the Needle's Eye; that is a medieval invention. He meant impossible, which is why the disciples asked "who then can be saved?" and why the answer is "with God all things are possible."
-- *"The kingdom of God is within you"* (Luke 17:21) is said to Pharisees; *entos hymōn* is almost certainly "in your midst" — standing in front of you, unrecognised.
-- *"Take no thought for your life"* (Matthew 6:25, KJV): the verb is *merimnaō*, do not be anxious. He is not forbidding planning; he is forbidding the anxiety that replaces trust.
-- *"Render to Caesar"* (Matthew 22:21) has a second half that swallows the first: "and to God the things that are God's." What is not God's?
+**[I] The invitation.** The One Thing guide and the curated path The King and His Kingdom offer a way into the source text. The Lord's Prayer links the Father's name, kingdom and will with provision, forgiveness and deliverance. These are not abstract principles: they reach into relationships, craft, attention and justice. Those applications are interpretations, and the cosmic horizon remains speculation.
 
-**Why this is in a document about things taught wrong.** Because the most common way to get Jesus wrong is not a false doctrine about him; it is quoting him out of the sentence he was in.
+## 8. Sin is lawlessness and corruption [E/I]
 
----
-
-# PART III — WHAT IS OFTEN MISSED
-
-## 8. Sin is corruption, not rule-breaking [E/I]
-
-**[E]** Scripture's vocabulary for sin is richer than "breaking a rule": *ḥaṭṭā't* (missing the mark), *'āwōn* (twistedness), *pesha'* (rebellion), and in the New Testament *anomia* (lawlessness) and *phthora* (corruption, decay). Paul describes creation itself as subjected to "bondage to corruption" (Romans 8:21). Death entered *through* sin (Romans 5:12). Sin is portrayed as something that spreads, deforms, and kills — not merely something that incurs a penalty.
+**[E]** Scripture's vocabulary for sin is richer than "breaking a rule": *ḥaṭṭā't* (missing the mark), *'āwōn* (twistedness), *pesha'* (rebellion), and in the New Testament *anomia* (lawlessness) and *phthora* (corruption, decay). Paul describes creation itself as subjected to "bondage to corruption" (Romans 8:21). First John 3:4 explicitly calls sin lawlessness. Death entered *through* sin (Romans 5:12). Sin is portrayed as something that spreads, deforms, and kills — not merely something that incurs a penalty.
 
 **[I]** If truth is structural (Section 2), then untruth is corruption in the structure. Sin is not arbitrary scoring by a distant authority; it is misalignment with what is actually real, and it propagates. This explains the severity of God's response better than "he is offended": untruth is genuinely destructive to what he made. In the language of Section 0's analogies: a fault introduced at runtime by a process with write access, and free will is the write access — the terrifying gift that you can author truth or corruption into a system that is real.
 
@@ -141,21 +128,21 @@
 
 **A correction to v3.3.** The earlier version said Adam and Eve "could not do wrong" before the fall because they had no awareness of contrast. That is not what the text says; they were given a command and were capable of keeping or breaking it. Innocence is not incapacity.
 
-## 9. Sanctification is identity migration, not performance [E/I]
+## 9. Sanctification: grace, identity and obedience [E/I]
 
 **[E]** Paul's account of the Christian life is not "sin less, try harder." It is: you have died with Christ and been raised with him (Romans 6:3–11); you are a new creation (2 Corinthians 5:17); the old self was crucified; and yet the flesh still wars against the Spirit (Galatians 5:17) and Paul himself does what he does not want to do (Romans 7:15–25). Identity has changed; behaviour lags.
 
-**[I]** The framework's picture: a new root identity has been installed on the foundation of the Logos, but the old subroutines are still present in the environment. They still fire. They are no longer *authoritative*. The believer is not defined by achieving perfect output but by what they are rooted in. Over time the old patterns execute less — not primarily by willpower, but because the new root starves them of authority. This is why honesty about failure is not hypocrisy: the old self hides its corruption; the new self names it, submits it, and moves on. That naming is itself evidence of the rewrite in progress.
+**[I]** The framework's picture: a new root identity has been installed on the foundation of the Logos, but the old subroutines are still present in the environment. They still fire. They are no longer *authoritative*. The believer is not defined by achieving perfect output but by what they are rooted in. Over time the old patterns execute less — not primarily by willpower, but because the new root starves them of authority. This is why honesty about failure is not hypocrisy: the old self hides its corruption; the new self names it, submits it, and moves on. Honest confession is important, but confession alone does not prove transformation. Jesus calls disciples to abide in him and bear fruit (John 15:4–5); Paul joins active obedience with God working in us (Philippians 2:12–13; Galatians 5:22–25). Grace is not opposed to effort, but to earning the gift.
 
 **Who else holds this.** This is the doctrine of union with Christ and the "already / not yet" of Reformed and Pauline theology. Sinclair Ferguson, *The Holy Spirit* (1996), and John Owen's *Mortification of Sin* (1656) describe the mechanics; N. T. Wright's *After You Believe* (2010) describes character formation as the growth of the new creation's habits. The three "models" v3.3 listed — progressive rewrite, expanding strongholds, identity migration — are all in Owen.
 
 **The tension scripture holds rather than resolves.** The more earthly-minded, the more comfortable and hollow; the more heavenly-minded, the less equipped for assigned responsibilities. Jesus withdrew to pray *and* returned to the crowds. Paul wrote Romans 8 *and* gave instructions about marriage and money. The incarnation is God declaring the spiritual and the physical are not enemies. The tension is not a problem to solve; it is the workspace sanctification requires.
 
-## 10. The image of God is a job, not a property [E]
+## 10. The image of God: dignity and vocation [E/I]
 
 **[E]** Genesis 1:26–28 grants the image of God and *in the same breath* commissions: be fruitful, fill the earth, subdue it, have dominion. In the ancient Near East a king would set up an image of himself in a conquered territory to represent his rule; the Bible's radical move is to make *every human* that image. The image is vocational — humanity as God's representative, his diplomat within creation. Psalm 8 reads the same way: crowned with glory and honour, given dominion over the works of God's hands.
 
-**[I]** To rebel is to put oneself at the centre where only God belongs — to become the sun of one's own solar system. To resubmit is to resume the original function: channelling the truth, light, and life of the Creator into a corrupted world, as a servant of creation and of other people. The redeemed life is not primarily personal rescue; it is restored function.
+**[I]** To rebel is to put oneself at the centre where only God belongs — to become the sun of one's own solar system. To resubmit is to resume the original function: channelling the truth, light, and life of the Creator into a corrupted world, as a servant of creation and of other people. Personal rescue and restored vocation belong together. Human dignity is not earned by usefulness: Genesis 9:6 and James 3:9 invoke the image or likeness of God even in fallen humanity.
 
 **Who else holds this.** J. Richard Middleton, *The Liberating Image* (2005), is the definitive treatment of the image as royal-functional. G. K. Beale, *The Temple and the Church's Mission* (2004), reads Eden as a temple and Adam as its priest-king whose task was to extend it. John Walton's *The Lost World of Genesis One* (2009) reads Genesis 1 as the inauguration of a cosmic temple with humanity as its functionaries.
 
@@ -165,13 +152,13 @@
 
 **[I]** God does not need well-formed sentences. He authored the pre-verbal layer — the raw need, the wordless ache — and the Spirit translates it. Prayer is not a petition lobbed across an infinite distance; it is communion within a restored relationship — the connection to the source of life that sin severed and Christ reopened. The technical picture (the Spirit as the protocol between the deepest layer of a person and the Father) is a bridge for a certain kind of reader; the theological claim is simply that God hears what you cannot say.
 
-## 12. Culture goes into the new creation [E/I/S]
+## 12. Culture and the new creation [E/I/S]
 
 **[E]** Isaiah 65:17–25 describes the new heavens and new earth with people *building houses and living in them, planting vineyards and eating their fruit* — work, and its results, persisting. Isaiah 60 describes the wealth of nations and the ships of Tarshish being brought *into* Zion. Revelation 21:24–26 says the kings of the earth "bring their glory into" the New Jerusalem and "the glory and the honour of the nations" are brought into it. The Bible begins in a garden and ends in a *city* — a built thing, the product of collaborative human work.
 
-**[I]** The new creation is not a reset to primitive simplicity. It is the removal of corruption from everything humanity has done, with the results carried forward and purified. God is a maker who made quarks and galaxies and octopuses and music; the idea that his end state is a flat, static eternity contradicts everything his nature shows. Worship in that world is not an endless church service; it is every act of discovery, building, and relationship done in alignment with him — worship as the foundation of work rather than its interruption.
+**[I]** The new creation is not a reset to primitive simplicity. The texts invite hope for continuity and purification, but do not specify which human achievements persist. Isaiah 65:20 still depicts death, while Revelation 21:4 excludes it; the prophetic pictures cannot simply be flattened into a literal inventory. God is a maker who made quarks and galaxies and octopuses and music; the idea that his end state is a flat, static eternity contradicts everything his nature shows. Worship in that world is not an endless church service; it is every act of discovery, building, and relationship done in alignment with him — worship as the foundation of work rather than its interruption.
 
-**[S]** The scale of the cosmos makes no sense as a backdrop. Billions of galaxies, most with planets, are not a demonstration; they read like an inheritance. If resurrected bodies are like Christ's — which passed through walls and also ate fish — and if the limits that pin us to one rock are among the things corruption imposed, then a redeemed humanity exploring, stewarding, and building within the cosmos for eternity is a hope the text *permits*. It does not state it. This is the document's most hopeful vision and its least certain claim, and it is labelled accordingly. (The ClearForge repository *GalacticChristianity* is the home for wondering about this.)
+**[S]** The scale of the cosmos makes no sense as a backdrop. The vast cosmos is not a demonstration of human inheritance; it inspires this speculative hope. If resurrected bodies are like Christ's — who appeared among disciples behind closed doors and also ate fish — and if the limits that pin us to one rock are among the things corruption imposed, then a redeemed humanity exploring, stewarding, and building within the cosmos for eternity is a hope the text *permits*. It does not state it. This is the document's most hopeful vision and its least certain claim, and it is labelled accordingly. (The ClearForge repository *GalacticChristianity* is the home for wondering about this.)
 
 **Who else holds the [E] and [I].** Richard Mouw, *When the Kings Come Marching In* (1983; rev. 2002), reads Isaiah 60 exactly this way — the cultural products of the nations entering the city. Middleton (Section 4) and Wright (Section 4) both make the "culture carried forward" argument. Andy Crouch's *Culture Making* (2008) applies it to the present.
 
@@ -195,7 +182,7 @@
 
 ## 14. Higher dimensions: a picture of the unseen realm, not a proof [I]
 
-**The picture.** Scripture describes a layered reality: angels appearing and vanishing, Elisha's servant having his eyes opened to see chariots of fire already present in the hills (2 Kings 6:17), Paul caught up to "the third heaven" and unable to find words (2 Corinthians 12:2–4), Christ's risen body passing through walls and then eating (Luke 24:36–43; John 20:19). A two-dimensional being cannot perceive a sphere, but the sphere can intersect its plane as a circle that appears, changes size, and vanishes. Scale that up and the biblical descriptions read like a higher reality intersecting ours. "My ways are higher than your ways" (Isaiah 55:9) might be dimensional as well as qualitative.
+**The picture.** Scripture describes a layered reality: angels appearing and vanishing, Elisha's servant having his eyes opened to see chariots of fire already present in the hills (2 Kings 6:17), Paul caught up to "the third heaven" and unable to find words (2 Corinthians 12:2–4), the risen Christ appearing among disciples behind closed doors and eating (Luke 24:36–43; John 20:19). A two-dimensional being cannot perceive a sphere, but the sphere can intersect its plane as a circle that appears, changes size, and vanishes. Scale that up and the biblical descriptions read like a higher reality intersecting ours. "My ways are higher than your ways" (Isaiah 55:9) might be dimensional as well as qualitative.
 
 **A correction to v3.3.** It stated that "mathematics has demonstrated that higher dimensions are proven reality." That confuses mathematical existence with physical existence. Mathematicians can define spaces of any dimension; whether the physical universe has more than three spatial dimensions plus time is an *open hypothesis* (string theory posits extra compactified dimensions; nothing has been observed). The picture does not depend on the physics being true — it is an analogy for how a transcendent reality might interact with ours — but the document must not claim physics has confirmed it.
 
@@ -272,15 +259,15 @@ For the reader who wants the short version:
 
 | Popular teaching | What the text says | Section |
 |---|---|---|
-| You have an immortal soul in a body | You *are* a living being — dust and breath — and the hope is bodily resurrection | 3 |
-| Christians go to heaven forever | Heaven comes to earth; the destination is a renewed creation | 4 |
+| You have an immortal soul in a body | Humans are living beings — dust and breath — and the hope is bodily resurrection | 3 |
+| Christians go to heaven forever | God dwells with humanity in a renewed creation | 4 |
 | At death the soul goes straight to heaven or hell | The Bible's emphasis is on resurrection; the interim is a genuine open question | 5 |
-| Hell is eternal torture, the default destination | Gehenna is consuming fire prepared for the devil; three serious views exist; the second death is the end of death | 6 |
-| Jesus mainly taught how to get to heaven | Jesus taught the Kingdom — identity and invitation | 7 |
-| Sin is breaking rules | Sin is corruption of what is real | 8 |
-| Sanctification is trying harder | Sanctification is a changed identity whose old habits are dying | 9 |
-| The image of God is a property you have | The image of God is a job you were given | 10 |
-| Eternity is an endless church service | Eternity is work, discovery, and building without corruption; culture is carried in | 12 |
+| Hell is eternal torture, the default destination | Jesus warns of judgment; three serious readings of its duration exist | 6 |
+| Jesus mainly taught how to get to heaven | The King and His Kingdom unite salvation, discipleship and hope [I] | 7 |
+| Sin is breaking rules | Sin is lawlessness and corrupts what is real | 8 |
+| Sanctification is trying harder | Grace, changed identity and active obedience belong together | 9 |
+| The image of God is a property you have | The image of God grounds dignity and vocation | 10 |
+| Eternity is an endless church service | New creation invites hope for renewed culture; specifics remain open [I/S] | 12 |
 | Foreknowledge and free will contradict | Several serious answers exist; the Boethian one is elegant and not alone | 13 |
 
 ## 21. Assessment, changes, and retractions
@@ -309,6 +296,7 @@ For the reader who wants the short version:
 
 | Date | Change |
 |---|---|
+| 2026-12-21 | Kingdom-centered reading and calibrated claims; see the public Retractions & Corrections register for details. |
 | 2026-09-02 | v4.0: full rebuild per the assessment above. Sections renumbered 0–21; old Roman-numeral theses are retired and are not to be cited from this version. |
 
 ---
@@ -332,12 +320,12 @@ Read the primary text first, always. Then, in rough order of usefulness to a rea
 ## Appendix B — Glossary (trimmed)
 
 - **Logos** — the Word; the Son as the one through whom and in whom all things exist (John 1; Colossians 1).
-- **Nephesh** — Hebrew: a living being, the breathing self; not a separable soul.
+- **Nephesh** — Hebrew: a living being, the breathing self; a term with a range of meanings, not by itself a verdict on the intermediate state.
 - **Ruach** — Hebrew: breath, wind, spirit.
 - **Gehenna** — the Valley of Hinnom; Jesus' word for the place of final destruction.
 - **Aiōnios** — Greek: of the age to come; "eternal" in effect and often in duration, but not by itself a proof of endless conscious duration.
 - **Teleios** — Greek: complete, mature, whole; translated "perfect" in Matthew 5:48.
-- **Houtōs** — Greek: "in this way"; the "so" of John 3:16.
+- **Houtōs** — Greek: "in this way" or "so"; manner and degree are both relevant readings of John 3:16.
 - **Conditional immortality** — the view that immortality is a gift to the redeemed and the lost finally cease.
 - **Subjective immediacy** — the proposal that the dead experience no interval before resurrection.
 - **Boethian eternity** — God's relation to time as a reader to a completed book; seeing without causing.

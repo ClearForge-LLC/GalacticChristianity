@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ClearForge-LLC/WordsOfJesus
-          ref: 350057cf1a37576679179f008c2e7ca21dae9192
+          ref: b18d56d2cb4a092fec0050ab7f7118b3a3cebfa7
           path: WordsOfJesus
           persist-credentials: false
       - name: Verify authenticated production ref lookup

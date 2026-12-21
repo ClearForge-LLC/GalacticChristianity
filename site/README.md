@@ -27,6 +27,7 @@ python3 -m http.server 8080 -d dist
 ```
 
 ## Surfaces Built
+- **One Thing:** The King and His Kingdom reading path, an explicitly interpretive guide and Lord’s Prayer map linking primary passages, ClearView and practical essays.
 - **Heard vs. Page:** 12 misquoted sayings of Jesus + 10 popular teachings from ClearView §20 with one-click zoom-out to context, Greek terms, and 3-layer verification.
 - **The Voice, Uninterrupted (329 Passages):**
   - **Continuous Read / Listen Mode:** distraction-free 68ch serif sheet grouped by the five emotional/canonical acts, with a sticky dual-backend audio bar (uses human recordings from `src/audio-manifest.json` automatically when present; falls back to browser speech preview with `0.85×`–`1.25×` speed control).
