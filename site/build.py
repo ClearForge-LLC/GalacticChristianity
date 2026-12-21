@@ -815,6 +815,11 @@ def build_site(
         raise BuildError(f"Missing frontend asset: {idx_src}")
     css_v = output_hashes["styles.css"][:8]
     js_v = output_hashes["app.js"][:8]
+    print_v = output_hashes["print.js"][:8]
+    # The main app handles its own print buttons; only the standalone exports
+    # load print.js. Match their exact request URLs to the worker cache key.
+    def version_print_script(doc: str) -> bytes:
+        return doc.replace('print.js" defer', f'print.js?v={print_v}" defer').encode("utf-8")
     idx_text = idx_src.read_text(encoding="utf-8")
     idx_text = idx_text.replace('href="styles.css"', f'href="styles.css?v={css_v}"')
     idx_text = idx_text.replace('src="app.js"', f'src="app.js?v={js_v}"')
@@ -834,14 +839,14 @@ def build_site(
     import export_clearview_booklet
     import export_recording_kit
 
-    chapbook_bytes = export_book.render_chapbook_html(passages, woj_hashes).encode("utf-8")
+    chapbook_bytes = version_print_script(export_book.render_chapbook_html(passages, woj_hashes))
     (out_dir / "chapbook.html").write_bytes(chapbook_bytes)
     output_hashes["chapbook.html"] = sha256_bytes(chapbook_bytes)
 
     # Emit print-ready ClearView v4.0 booklet into dist/clearview-booklet.html
-    cv_booklet_bytes = export_clearview_booklet.render_clearview_booklet_html(
+    cv_booklet_bytes = version_print_script(export_clearview_booklet.render_clearview_booklet_html(
         clearview, input_hashes, passages
-    ).encode("utf-8")
+    ))
     (out_dir / "clearview-booklet.html").write_bytes(cv_booklet_bytes)
     output_hashes["clearview-booklet.html"] = sha256_bytes(cv_booklet_bytes)
 
@@ -849,7 +854,7 @@ def build_site(
     cue_html, tpl_obj, kit_readme = export_recording_kit.build_recording_kit_payloads(passages, woj_hashes)
     kit_dir = out_dir / "recording-kit"
     kit_dir.mkdir(parents=True, exist_ok=True)
-    cue_bytes = cue_html.encode("utf-8")
+    cue_bytes = version_print_script(cue_html)
     tpl_bytes = (json.dumps(tpl_obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     readme_bytes = kit_readme.encode("utf-8")
     (kit_dir / "cue-sheet.html").write_bytes(cue_bytes)
@@ -868,7 +873,8 @@ def build_site(
     sw_text = (sw_src.read_text(encoding="utf-8")
                .replace("__BUILD_VERSION__", build_ver)
                .replace("__CSS_VERSION__", css_v)
-               .replace("__JS_VERSION__", js_v))
+               .replace("__JS_VERSION__", js_v)
+               .replace("__PRINT_VERSION__", print_v))
     sw_bytes = sw_text.encode("utf-8")
     (out_dir / "sw.js").write_bytes(sw_bytes)
     output_hashes["sw.js"] = sha256_bytes(sw_bytes)

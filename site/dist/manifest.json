@@ -18,8 +18,8 @@
     "_headers": "1389b1e4d8ed4c6fc12d9570a471228d95444d883e67401d9cc2e70176256319",
     "app.js": "1cbcbc5518df6679e8d7fdacca539140a19fc6f3e5e8cfa5242cebcce563f90a",
     "apple-touch-icon.png": "06529f1617c6093ee899ec4f8fc91804fc3fdeb1d45b97b46bc00aa1b3247735",
-    "chapbook.html": "40e3509940b1762ef4a731ddb497c385d4165e1da3feae0f25dd776f34948fd0",
-    "clearview-booklet.html": "971f672f5ca6b9b8eb20d608a080a99919791eabaa5cfa8b841c5e6b5d4fed10",
+    "chapbook.html": "7b622df615b1f6b2046dd19e572bb9c62cd68420b265ff8dd666e13d7ad64433",
+    "clearview-booklet.html": "85edd961505ea8951ce8b536068aec4d171efa51cba3ee286d12f7b93c97a167",
     "data/audio-manifest.json": "553fc4a666a5f3d0579c03da19f089d0bcdad9c1232be821c14abd0dd6d6ed3b",
     "data/site-data.json": "e2e961cf56f882c52731776ebf7019f22754e5cea7b41925f88253ca8be97272",
     "icon-192.png": "0403abf3091d280dd0a87b2d26943680c780e91fce5171f8d91279f7099064dd",
@@ -33,9 +33,9 @@
     "print.js": "da6bd2a6b1e6495986e4352d9da746f6f723294c2b83cf4f78b02313047d4564",
     "recording-kit/README.txt": "84af017e8ed20901f40fa80741c529e865de5619c16008140f98eba0b6390970",
     "recording-kit/audio-manifest.template.json": "45bb6d45f944fd54e25b1fd861d96daf7a1ff47215451ffa1b44af212a7b5356",
-    "recording-kit/cue-sheet.html": "9d4f52d54d47b09fe9009d749da5e33d661f2c1e4afa73cd83a20c7347891888",
+    "recording-kit/cue-sheet.html": "3e1d70646fa8a4bb7bc863cdb110c3c9fb4179dfd5d176a48b0c5e614646541b",
     "styles.css": "0cbef3c65ed117d69572e9b6754537172dd6fda61d71e3bc5247d1bb43b37379",
-    "sw.js": "168566e27c92b1a56572daad5f6c4341a449f27000e0b6e3635f0f4904b527c9"
+    "sw.js": "c5e3dafe820a6940790bc82e9f1e46abd492f79c985a035960297c27025f28cd"
   },
   "schema_version": 1,
   "stats": {

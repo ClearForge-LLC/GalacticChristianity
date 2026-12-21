@@ -66,7 +66,12 @@ await ev('navigator.serviceWorker.ready.then(()=>true)');for(let i=0;i<30&&!awai
 assert.equal(await ev('!!navigator.serviceWorker.controller'),true);
 await c('Network.enable');await c('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
 await c('Page.reload');await sleep(700);for(let i=0;i<100&&!await ev("!!document.querySelector('h1')");i++)await sleep(100);assert.match(await ev("document.querySelector('h1')?.textContent || document.body.innerText.slice(0,200)"),/Every Claim/);
-assert.equal(await ev("fetch('chapbook.html').then(r=>r.ok)"),true);assert.equal(await ev("fetch('clearview-booklet.html').then(r=>r.ok)"),true);console.log('offline reload and both booklets passed');
+// Verify the exact versioned script requested by each offline print export.
+for (const filename of ['chapbook.html','clearview-booklet.html','recording-kit/cue-sheet.html']) {
+  const result=await ev(`(async()=>{const page=await fetch(${JSON.stringify(filename)});if(!page.ok)return false;const doc=new DOMParser().parseFromString(await page.text(),'text/html');const script=doc.querySelector('script[src*="print.js?v="]');if(!script)return false;const src=new URL(script.getAttribute('src'),page.url);const res=await fetch(src);return res.ok&&(await res.text()).includes('window.print')})()`);
+  assert.equal(result,true,'Offline versioned print script: '+filename);
+}
+console.log('offline reload and all three versioned print exports passed');
 await c('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
 await click('nav [data-route=voice]');await ev("document.querySelector('#listen-play-pause').scrollIntoView({block:'center'})");const pos=await ev("(()=>{const r=document.querySelector('#listen-play-pause').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");await c('Input.dispatchMouseEvent',{type:'mousePressed',...pos,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...pos,button:'left',clickCount:1});await sleep(600);console.log('speech voices',await ev('speechSynthesis.getVoices().length'),'status',await ev("document.querySelector('#listen-now').textContent"));
 assert.deepEqual(errors,[]);console.log('keyboard, glossary, bookmark import, print, offline passed');

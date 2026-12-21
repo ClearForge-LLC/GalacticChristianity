@@ -315,7 +315,7 @@ def render_chapbook_html(passages: list[dict[str, Any]], hashes: dict[str, str])
     </div>
 
     <section class="cover">
-      <div class="cover-kicker">WordsOfJesus &middot; Primary-Source Chapbook</div>
+      <div class="cover-kicker">Words of Jesus &middot; Primary-Source Chapbook</div>
       <h1>The Words of Jesus</h1>
       <p class="cover-lead">
         Every recorded statement of Jesus Christ in the New Testament &mdash; 329 passages, translated directly from the

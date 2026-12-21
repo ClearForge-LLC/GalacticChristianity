@@ -215,8 +215,14 @@ def test_public_corrections_and_versioned_cache(tmp_path):
         versioned = filename + "?v=" + manifest["outputs"][filename][:8]
         assert versioned in (out / "index.html").read_text()
         assert versioned in (out / "sw.js").read_text()
+    print_versioned = "print.js?v=" + manifest["outputs"]["print.js"][:8]
+    assert f'"./{print_versioned}"' in (out / "sw.js").read_text()
+    assert '"./print.js"' not in (out / "sw.js").read_text()
     for filename in ("chapbook.html", "clearview-booklet.html", "recording-kit/cue-sheet.html"):
         html = (out / filename).read_text()
         assert "onclick=" not in html
-        assert "print.js" in html
+        prefix = "../" if filename.startswith("recording-kit/") else ""
+        assert f'src="{prefix}{print_versioned}"' in html
+    assert "Words of Jesus &middot; Primary-Source Chapbook" in (out / "chapbook.html").read_text()
+    assert "WordsOfJesus &middot; Primary-Source Chapbook" not in (out / "chapbook.html").read_text()
     assert "_headers" in manifest["outputs"]

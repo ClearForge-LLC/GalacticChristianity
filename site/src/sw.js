@@ -7,7 +7,7 @@ const PRECACHE_URLS = [
   "./index.html",
   "./styles.css?v=__CSS_VERSION__",
   "./app.js?v=__JS_VERSION__",
-  "./print.js",
+  "./print.js?v=__PRINT_VERSION__",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
