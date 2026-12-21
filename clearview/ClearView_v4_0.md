@@ -118,6 +118,10 @@
 
 **[I] The invitation.** The One Thing guide and the curated path The King and His Kingdom offer a way into the source text. The Lord's Prayer links the Father's name, kingdom and will with provision, forgiveness and deliverance. These are not abstract principles: they reach into relationships, craft, attention and justice. Those applications are interpretations, and the cosmic horizon remains speculation.
 
+---
+
+# PART III — WHAT IS OFTEN MISSED
+
 ## 8. Sin is lawlessness and corruption [E/I]
 
 **[E]** Scripture's vocabulary for sin is richer than "breaking a rule": *ḥaṭṭā't* (missing the mark), *'āwōn* (twistedness), *pesha'* (rebellion), and in the New Testament *anomia* (lawlessness) and *phthora* (corruption, decay). Paul describes creation itself as subjected to "bondage to corruption" (Romans 8:21). First John 3:4 explicitly calls sin lawlessness. Death entered *through* sin (Romans 5:12). Sin is portrayed as something that spreads, deforms, and kills — not merely something that incurs a penalty.

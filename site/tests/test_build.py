@@ -90,6 +90,17 @@ def test_clean_build_and_determinism(tmp_path: pathlib.Path) -> None:
     # The generated audio-manifest template must itself pass fail-closed manifest validation
     tpl_path = out_a / "recording-kit" / "audio-manifest.template.json"
     site_data = json.loads((out_a / "data" / "site-data.json").read_text(encoding="utf-8"))
+    # Preserve the original major-part hierarchy across editorial revisions.
+    expected_parts = [
+        (range(1, 3), "PART I — THE FOUNDATION"),
+        (range(3, 8), "PART II — WHAT IS OFTEN TAUGHT WRONG"),
+        (range(8, 13), "PART III — WHAT IS OFTEN MISSED"),
+        (range(13, 17), "PART IV — THE LENS, HELD LOOSELY"),
+        (range(17, 19), "PART V — ORIGINS, HONESTLY"),
+        (range(19, 20), "PART VI — MINDS AND HONESTY"),
+    ]
+    expected = [(number, part) for numbers, part in expected_parts for number in numbers]
+    assert [(sec["number"], sec["part"]) for sec in site_data["clearview"]["sections"]] == expected
     valid_ids = {p["id"] for p in site_data["passages"]}
     parsed_tpl, _ = build.load_and_verify_audio_manifest(tpl_path, valid_ids)
     assert len(parsed_tpl["passages"]) == 329
