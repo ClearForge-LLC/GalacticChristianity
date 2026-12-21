@@ -87,7 +87,8 @@ await c('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThro
 await click('nav [data-route=voice]');await ev("document.querySelector('#listen-play-pause').scrollIntoView({block:'center'})");const pos=await ev("(()=>{const r=document.querySelector('#listen-play-pause').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");await c('Input.dispatchMouseEvent',{type:'mousePressed',...pos,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...pos,button:'left',clickCount:1});await sleep(600);console.log('speech voices',await ev('speechSynthesis.getVoices().length'),'status',await ev("document.querySelector('#listen-now').textContent"));
 // Exercise the exact chapbook artifact used by both public domains.
 await c('Page.navigate',{url:url+'/chapbook.html'});
-for(let i=0;i<100&&!await ev("!!document.querySelector('.cover h1')");i++)await sleep(100);
+for(let i=0;i<100&&!await ev("document.readyState === 'complete' && !!document.querySelector('.colophon')");i++)await sleep(100);
+assert.equal(await ev("document.readyState"),"complete", "Chapbook document did not fully load");
 assert.equal(await ev("document.querySelectorAll('.spread').length"),329);
 assert.equal(await ev("document.querySelectorAll('.verify-link').length"),329);
 for(const [w,h] of [[320,640],[412,915],[768,1024],[1440,900]]){
