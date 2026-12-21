@@ -37,7 +37,18 @@ async function cleanup() {
   }
 }
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
-chrome=spawn(process.env.CHROME_BIN || 'google-chrome',['--headless',...(process.env.CV_TEST_NO_SANDBOX==='1'?['--no-sandbox']:[]),'--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',detached:isolatedGroup});let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await sleep(100)}if(!port)throw Error('Chrome failed to launch');
+chrome=spawn(process.env.CHROME_BIN || 'google-chrome',['--headless',...(process.env.CV_TEST_NO_SANDBOX==='1'?['--no-sandbox']:[]),'--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe'],detached:isolatedGroup});
+let startupError, stderr='';
+chrome.on('error',error=>{startupError=error});
+chrome.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-8192)});
+let port;
+const launchDeadline=Date.now()+30000;
+while(Date.now()<launchDeadline){
+  try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];if(port)break}catch{}
+  if(startupError||chrome.exitCode!==null||chrome.signalCode!==null)break;
+  await sleep(100);
+}
+if(!port)throw Error('Chrome failed to launch: '+(startupError?.message||'exit='+chrome.exitCode+', signal='+chrome.signalCode)+'\n'+stderr);
 const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let n=0;const errors=[];const pending=new Map();ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown'||(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')||(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&m.params.entry.source==='security'))errors.push(m.params);if(m.id&&pending.has(m.id)){const [resolve,reject]=pending.get(m.id);pending.delete(m.id);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result)}});const c=(method,params={})=>new Promise((resolve,reject)=>{const id=++n;pending.set(id,[resolve,reject]);ws.send(JSON.stringify({id,method,params}))});const ev=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};await c('Page.enable');await c('Runtime.enable');await c('Log.enable');await c('Page.navigate',{url});for(let i=0;i<100&&!await ev("!!document.querySelector('h1')");i++)await sleep(100);
 const assert=require('assert/strict');
 for(const [w,h] of [[320,640],[390,844],[412,915],[768,1024],[1024,768],[1440,900],[1920,1080]]){await c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:w<600?3:1,mobile:w<600});await c('Emulation.setTouchEmulationEnabled',{enabled:w<600});for(const route of ['front-door','one-thing','voice','craft','clearview','retractions']){await ev("document.querySelector('nav [data-route="+route+"]')?.click()");await sleep(120);const measurement=await ev("({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,header:Math.round(document.querySelector('.topbar').getBoundingClientRect().height),grid:getComputedStyle(document.querySelector('.cv-layout,.card-grid')||document.body).gridTemplateColumns,off:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0).slice(0,3).map(e=>e.className)})");assert.ok(measurement.overflow<=1,JSON.stringify({w,route,...measurement}));console.log(w,route,JSON.stringify(measurement));}}
