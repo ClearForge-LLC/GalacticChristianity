@@ -1869,10 +1869,20 @@ html { scroll-padding-top: calc(var(--header-height, 7rem) + 0.75rem); }
 }
 .cv-reading-note summary { cursor: pointer; font-weight: 600; }
 @media (hover: hover) and (pointer: fine) {
-  #text-selection-toggle { display: none; }
+  .touch-reading-tools { display: none; }
 }
 
 #text-selection-toggle[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.touch-reading-tools {
+  max-width: 1340px;
+  margin: .35rem auto 0;
+  padding: 0 .85rem;
+  text-align: right;
+}
+@media (hover: hover) and (pointer: fine), print {
+  .touch-reading-tools { display: none; }
 }

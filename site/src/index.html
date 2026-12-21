@@ -46,7 +46,6 @@
           <button id="font-reset" class="stepper-btn stepper-val" title="Reset text size to default" aria-label="Reset text size">100%</button>
           <button id="font-inc" class="stepper-btn" title="Increase text size" aria-label="Increase text size">A+</button>
         </div>
-        <button id="text-selection-toggle" class="icon-btn" aria-pressed="false" aria-label="Allow touch text selection" title="Enable or disable text selection while reading on touch screens">Select text</button>
         <button id="theme-toggle" class="icon-btn" title="Switch between Dark and Light theme" aria-label="Toggle color theme">
           <span id="theme-label" aria-hidden="true">&#9728;</span><span id="theme-text" class="btn-label-text"> Light</span>
         </button>
@@ -65,6 +64,10 @@
 
   <div id="offline-pill" class="offline-pill" role="status" aria-live="polite" hidden>
     Offline &mdash; reading from local cache
+  </div>
+
+  <div class="touch-reading-tools" role="group" aria-label="Touch reading preferences">
+        <button id="text-selection-toggle" class="icon-btn" aria-pressed="false" aria-label="Allow touch text selection" title="Enable or disable text selection while reading on touch screens">Select text</button>
   </div>
 
   <main id="app" class="container" tabindex="-1" role="main">
