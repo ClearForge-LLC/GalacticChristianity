@@ -7,7 +7,7 @@
   --bg-inset: #ebe5d9;
   --ink: #1a1917;
   --ink-muted: #59554d;
-  --ink-faint: #7b756a;
+  --ink-faint: #696358;
   --border: #dfd8ca;
   --border-strong: #c8bfb0;
   --accent: #8c4a27;
@@ -1841,4 +1841,38 @@ html { scroll-padding-top: calc(var(--header-height, 7rem) + 0.75rem); }
     max-width: 100% !important;
     padding: 0 !important;
   }
+}
+
+/* Reading text is selectable on mouse/trackpad devices, and opt-in on touch. */
+@media (hover: hover) and (pointer: fine) {
+  #app :is(p,blockquote,li,td,dd,h1,h2,h3,h4),
+  #app :is(p,blockquote,li,td,dd,h1,h2,h3,h4) :not(button,a,input,select) {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+.allow-touch-selection #app :is(p,blockquote,li,td,dd,h1,h2,h3,h4),
+.allow-touch-selection #app :is(p,blockquote,li,td,dd,h1,h2,h3,h4) :not(button,a,input,select) {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+#app :is(button,a,select), #app :is(button,a,select) * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cv-reading-note {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  margin: 1rem 0;
+}
+.cv-reading-note summary { cursor: pointer; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  #text-selection-toggle { display: none; }
+}
+
+#text-selection-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }

@@ -11,7 +11,7 @@ const index = fs.readFileSync(path.join(dir, "src/index.html"), "utf8");
 assert.match(source, /\binit\(\);\s*$/);
 const elements = new Map();
 class ElementMock {
-  constructor() { this.hidden = true; this.innerHTML = ""; this.classList = { toggle() {} }; }
+  constructor() { this.attributes = []; this.hidden = true; this.innerHTML = ""; this.classList = { toggle() {} }; }
   focus() {}
 }
 const document = {
@@ -71,6 +71,11 @@ assert.doesNotMatch(run("renderFrontDoor()"), /Zoom out all/);
 context.manifest = JSON.parse(fs.readFileSync(path.join(dir, "dist/manifest.json"), "utf8"));
 run("state.manifest = manifest");
 const retractions = run("renderRetractions()");
+assert.match(retractions, /Corrections and editorial history/);
+assert.match(retractions, /Claude, Grok, Gemini, and ChatGPT/);
+assert.equal((retractions.match(/Retraction #/g) || []).length, 9);
+assert.match(run("renderClearView()"), /How to read this document/);
+assert.match(run("renderClearView()"), /Appendix A — Reading list/);
 assert.match(retractions, /Every input hash below corresponds to the audited source artifact listed in the build manifest\./);
 assert.equal(Object.keys(context.manifest.inputs).length > 0, true);
 for (const [artifact, hash] of Object.entries(context.manifest.inputs)) {

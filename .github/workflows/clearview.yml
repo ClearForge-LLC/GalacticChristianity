@@ -26,7 +26,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Check out exact edition
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +58,11 @@ jobs:
           node --check site/src/app.js
           node --check site/src/sw.js
           node site/tests/test_ui.js
+      - name: Run browser regression checks
+        working-directory: GalacticChristianity
+        run: |
+          node -e 'if (typeof WebSocket !== "function") process.exit(1)'
+          CHROME_BIN=google-chrome node site/tests/test_browser.cjs
       - name: Run fail-closed build tests
         working-directory: GalacticChristianity
         run: |
@@ -102,3 +107,22 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           "$RUNNER_TEMP/clearview-wrangler/node_modules/.bin/wrangler" pages deploy site/dist \
             --project-name=clearview --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
+      - name: Confirm live edition and security policy
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+              --dump-header "$RUNNER_TEMP/cv-headers" --output "$RUNNER_TEMP/cv-manifest" \
+              "https://clearview.clearforge.dev/manifest.json?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/cv-manifest" site/dist/manifest.json && \
+              curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+                --output "$RUNNER_TEMP/cv-sw" "https://clearview.clearforge.dev/sw.js?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/cv-sw" site/dist/sw.js && \
+              grep -qi "^content-security-policy:.*script-src 'self'" "$RUNNER_TEMP/cv-headers"; then
+              echo "Live manifest, service worker and CSP verified"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Live edition verification failed"
+          exit 1

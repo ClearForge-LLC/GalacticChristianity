@@ -236,7 +236,7 @@ def build_recording_kit_payloads(
       <div>
         <a href="../index.html#voice" style="margin-right:0.85rem;color:#8c4a27">Back to The Voice</a>
         <a href="audio-manifest.template.json" style="margin-right:0.85rem;color:#8c4a27">Manifest Template (JSON)</a>
-        <button class="btn" onclick="window.print()">Print Script</button>
+        <button class="btn" data-print>Print Script</button>
       </div>
     </div>
 
@@ -257,6 +257,7 @@ def build_recording_kit_payloads(
 
     {"".join(act_sections)}
   </div>
+<script src="../print.js" defer></script>
 </body>
 </html>
 """

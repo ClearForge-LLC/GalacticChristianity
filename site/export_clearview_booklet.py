@@ -111,7 +111,7 @@ def render_clearview_booklet_html(
         blocks_html = "".join(render_block(b) for b in sec["blocks"])
         refs = by_sec_refs.get(num, [])
         refs_html = (
-            f'<div class="linked-refs"><strong>Linked WordsOfJesus passages:</strong> {esc(" · ".join(refs))}</div>'
+            f'<div class="linked-refs"><strong>Linked Words of Jesus passages:</strong> {esc(" · ".join(refs))}</div>'
             if refs
             else ""
         )
@@ -258,8 +258,8 @@ def render_clearview_booklet_html(
       <span><strong>ClearView v4.0 &mdash; Print Booklet</strong> (19 sections &middot; 9 retractions &middot; Appendix B glossary)</span>
       <div>
         <a href="index.html#clearview" style="margin-right:0.9rem;color:#8c4a27">Back to ClearView</a>
-        <a href="chapbook.html" style="margin-right:0.9rem;color:#8c4a27">WordsOfJesus Chapbook</a>
-        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        <a href="chapbook.html" style="margin-right:0.9rem;color:#8c4a27">Words of Jesus Chapbook</a>
+        <button class="btn" data-print>Print / Save as PDF</button>
       </div>
     </div>
 
@@ -310,6 +310,7 @@ def render_clearview_booklet_html(
       </table>
     </section>
   </div>
+<script src="print.js" defer></script>
 </body>
 </html>
 """
