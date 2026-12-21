@@ -40,6 +40,19 @@ jobs:
           ref: b18d56d2cb4a092fec0050ab7f7118b3a3cebfa7
           path: WordsOfJesus
           persist-credentials: false
+      - name: Report release gate configuration
+        env:
+          AUTO_DEPLOY: ${{ vars.CLEARVIEW_AUTO_DEPLOY }}
+          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
+        run: |
+          if [[ "$AUTO_DEPLOY" == true ]]; then
+            echo "Production auto-deploy is armed."
+          else
+            echo "::notice::Production deployment is disabled; set CLEARVIEW_AUTO_DEPLOY=true when ready."
+          fi
+          if [[ -z "$WOJ_PROJECT" ]]; then
+            echo "::notice::Standalone chapbook deployment is not configured; set WOJ_PAGES_PROJECT to the existing Pages project name."
+          fi
       - name: Verify authenticated production ref lookup
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,7 +91,7 @@ jobs:
       github.event_name != 'pull_request' &&
       vars.CLEARVIEW_AUTO_DEPLOY == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     environment: clearview-production
     steps:
       - name: Check out verified commit
@@ -96,6 +109,14 @@ jobs:
           set -euo pipefail
           current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
           test "$current" = "$GITHUB_SHA" || { echo "Refusing to deploy a stale revision"; exit 1; }
+      - name: Validate optional standalone release target
+        env:
+          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$WOJ_PROJECT" ]]; then
+            [[ "$WOJ_PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ && "$WOJ_PROJECT" != clearview ]] || { echo "Invalid standalone Pages project name"; exit 1; }
+          fi
       - name: Deploy only the current production revision
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -125,4 +146,45 @@ jobs:
             sleep 10
           done
           echo "Live edition verification failed"
+          exit 1
+      - name: Publish the identical standalone chapbook
+        if: vars.WOJ_PAGES_PROJECT != ''
+        env:
+          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          test "$current" = "$GITHUB_SHA" || { echo "Refusing to deploy a stale revision"; exit 1; }
+          stage="$(mktemp -d "$RUNNER_TEMP/woj-pages.XXXXXX")"
+          cp site/dist/chapbook.html "$stage/index.html"
+          cp site/dist/print.js site/dist/_headers "$stage/"
+          cmp -s "$stage/index.html" site/dist/chapbook.html
+          "$RUNNER_TEMP/clearview-wrangler/node_modules/.bin/wrangler" pages deploy "$stage" \
+            --project-name="$WOJ_PROJECT" --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
+      - name: Confirm both public chapbooks match the verified release
+        if: vars.WOJ_PAGES_PROJECT != ''
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+              --dump-header "$RUNNER_TEMP/woj-headers" --output "$RUNNER_TEMP/woj-live" \
+              "https://woj.clearforge.dev/?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/woj-live" site/dist/chapbook.html && \
+              curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+                --output "$RUNNER_TEMP/cv-chapbook" "https://clearview.clearforge.dev/chapbook.html?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/cv-chapbook" site/dist/chapbook.html && \
+              curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' \
+                --output "$RUNNER_TEMP/woj-print" "https://woj.clearforge.dev/print.js?verify=$GITHUB_SHA" && \
+              cmp -s "$RUNNER_TEMP/woj-print" site/dist/print.js && \
+              grep -qi "^content-security-policy:.*script-src 'self'" "$RUNNER_TEMP/woj-headers"; then
+              echo "Both public reading editions match the verified chapbook."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Standalone chapbook parity verification failed"
           exit 1

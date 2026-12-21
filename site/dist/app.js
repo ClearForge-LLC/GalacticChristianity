@@ -1308,7 +1308,7 @@ function renderVoice() {
         ${state.bookmarks.size ? `<button class="btn-secondary" id="export-bookmarks" title="Export bookmarks as JSON">Export &#9733;</button>` : ""}
         <button class="btn-secondary" id="import-bookmarks" title="Import bookmarks from JSON">Import &#9733;</button>
         <span id="bookmark-import-status" role="status"></span>
-        <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Chapbook PDF</a>
+        <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Read / print chapbook</a>
         <a href="recording-kit/cue-sheet.html" class="btn-secondary" style="text-decoration:none">Recording Cue Sheet</a>
         <button class="btn-secondary" data-print>Print View</button>
       </div>
@@ -1398,7 +1398,7 @@ function renderOneThing() {
         <div class="guide-jumps">
           <button class="btn-primary" data-jump-voice-arc="all">Start Continuous Reading (All 329)</button>
           <button class="btn-secondary" data-route="front-door">Check 12 Misquoted Sayings</button>
-          <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Open Print Chapbook</a>
+          <a href="chapbook.html" class="btn-secondary" style="text-decoration:none">Read / print chapbook</a>
         </div>
       `;
     }

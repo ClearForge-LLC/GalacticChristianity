@@ -71,3 +71,27 @@ browsing external sites.
 Manual acceptance: on Android Chrome and iPad Safari, verify touch
 navigation (portrait/landscape), system text scaling, browser speech
 audibility and pause/resume/stop, and the native print/share dialogs.
+
+
+## Publishing both reading editions
+
+The interactive site and standalone chapbook are two presentations of the same
+pinned WordsOfJesus data. The generated `site/dist/chapbook.html` is the sole
+chapbook artifact; do not maintain a separate hand-edited copy.
+
+The GitHub Actions workflow verifies the checked-in output and browser/pytest
+suite before publishing. Production publishing is gated by the repository
+Actions variable `CLEARVIEW_AUTO_DEPLOY=true` and the `clearview-production`
+environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
+Configure `WOJ_PAGES_PROJECT` with the **existing** Pages project name serving
+`woj.clearforge.dev` to enable publishing the same verified chapbook as
+`index.html`, alongside its print script and security headers. Confirm the
+project is a dedicated direct-upload Pages project and uses production branch
+`main` before arming. Never put secret values in repository variables or logs.
+
+The workflow publishes ClearView first and checks its manifest, then publishes
+the standalone artifact and compares both public HTML files and the standalone
+print script byte-for-byte. The two Cloudflare deployments are not atomic:
+if either verification fails, the workflow fails; inspect the failed job and
+rerun from the current main after correction. A skipped deploy is not a live
+release. A blank `WOJ_PAGES_PROJECT` leaves the standalone deployment unchanged.

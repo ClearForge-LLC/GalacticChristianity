@@ -85,6 +85,22 @@ for (const filename of ['chapbook.html','clearview-booklet.html','recording-kit/
 console.log('offline reload and all three versioned print exports passed');
 await c('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
 await click('nav [data-route=voice]');await ev("document.querySelector('#listen-play-pause').scrollIntoView({block:'center'})");const pos=await ev("(()=>{const r=document.querySelector('#listen-play-pause').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");await c('Input.dispatchMouseEvent',{type:'mousePressed',...pos,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...pos,button:'left',clickCount:1});await sleep(600);console.log('speech voices',await ev('speechSynthesis.getVoices().length'),'status',await ev("document.querySelector('#listen-now').textContent"));
+// Exercise the exact chapbook artifact used by both public domains.
+await c('Page.navigate',{url:url+'/chapbook.html'});
+for(let i=0;i<100&&!await ev("!!document.querySelector('.cover h1')");i++)await sleep(100);
+assert.equal(await ev("document.querySelectorAll('.spread').length"),329);
+assert.equal(await ev("document.querySelectorAll('.verify-link').length"),329);
+for(const [w,h] of [[320,640],[412,915],[768,1024],[1440,900]]){
+  await c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:w<600?3:1,mobile:w<600});
+  await sleep(150);
+  assert.ok(await ev("document.documentElement.scrollWidth-document.documentElement.clientWidth")<=1,'Chapbook overflow at '+w);
+}
+assert.equal(await ev("document.querySelector('.toolbar-links a').href"),'https://clearview.clearforge.dev/');
+await c('Emulation.setEmulatedMedia',{media:'print'});
+assert.equal(await ev("getComputedStyle(document.querySelector('.print-toolbar')).display"),'none');
+const bookPdf=await c('Page.printToPDF',{printBackground:true,preferCSSPageSize:true});
+assert.ok(Buffer.from(bookPdf.data,'base64').subarray(0,4).toString()==='%PDF');
+console.log('Chapbook responsive layout, link count and PDF checked');
 assert.deepEqual(errors,[]);console.log('keyboard, glossary, bookmark import, print, offline passed');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   try { await cleanup(); }
