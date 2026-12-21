@@ -1233,7 +1233,7 @@ function renderVoice() {
                   ${cvHtml}
                 </div>
                 <span style="font-size:0.78rem;color:var(--ink-faint)">
-                  ${p.has_elision ? "Dialogue elision (&hellip;) &middot; " : ""}#${p.sequence}
+                  ${p.has_elision ? "Primary text ellipsis (&hellip;) &middot; " : ""}${/[.]{3}|…/.test(p.spoken_text) ? "Spoken selection ellipsis (&hellip;) &middot; " : ""}#${p.sequence}
                 </span>
               </div>
             </article>
@@ -1273,7 +1273,7 @@ function renderVoice() {
       <div class="hero-kicker">Words of Jesus &middot; 329 Curated Passages</div>
       <h1>The Voice, Uninterrupted</h1>
       <p>
-        Read or listen to 329 curated passages in canonical order, with some parallel passages consolidated. The emotional arcs are editorial groupings, not a historical chronology. The continuous edition may retain some narration; enrichment status describes the source dataset’s review stage, not independent textual verification. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
+        Read or listen to 329 curated passages in canonical order, with some parallel passages consolidated. The emotional arcs are editorial groupings, not a historical chronology. The continuous edition may retain some narration. Ellipses mark omissions in the source or spoken selection; compare the source layers and the full biblical passage. Enrichment status describes the source dataset’s review stage, not independent textual verification. Choose Study Cards for context and cross-links, or select a reference for the three-layer source audit.
       </p>
     </section>
 
@@ -1420,7 +1420,7 @@ function renderOneThing() {
   const subSwitcher = `
     <div class="filter-bar" role="group" aria-label="One Thing subsections">
       <button class="pill ${state.oneThingTab === "guide" ? "active" : ""}" data-onething-tab="guide">5-Minute Reading Guide</button>
-      <button class="pill ${state.oneThingTab === "paths" ? "active" : ""}" data-onething-tab="paths">Curated 10-Minute Paths (${(state.data.reading_paths || []).length})</button>
+      <button class="pill ${state.oneThingTab === "paths" ? "active" : ""}" data-onething-tab="paths">Curated Reading Paths (${(state.data.reading_paths || []).length})</button>
     </div>
   `;
 
@@ -1428,10 +1428,10 @@ function renderOneThing() {
     return `
       <section class="hero">
         <div class="hero-kicker">One Thing &middot; Intentional Entry Points</div>
-        <h1>Curated 10-Minute Reading Paths</h1>
+        <h1>Curated Reading Paths</h1>
         <p>
           Handing someone all 329 passages at once can feel overwhelming. Pick a focused path below to share with a friend
-          or read in one sitting &mdash; every passage stays untouched and links straight to its 3-layer Greek &amp; KJV audit.
+          or read in one sitting. Each excerpt uses the curated spoken selection and links to its three source layers for comparison.
         </p>
       </section>
       ${subSwitcher}
@@ -1618,8 +1618,8 @@ function renderPathsBody() {
         <article class="path-card ${active && active.id === path.id ? "active" : ""}">
           <div>
             <div class="heard-meta">
-              <span>${path.passage_ids.length} passages &middot; ${esc(path.duration)}</span>
-              <span class="badge badge-E">Primary Text</span>
+              <span>${path.passage_ids.length} passages${path.duration === `${path.passage_ids.length} passages` ? "" : ` &middot; ${esc(path.duration)}`}</span>
+              <span class="badge">Curated reading</span>
             </div>
             <h3>${esc(path.title)}</h3>
             <p>${esc(path.subtitle)}</p>
@@ -1665,7 +1665,7 @@ function renderPathsBody() {
     readerHtml = `
       <section class="path-reader" id="active-path-reader">
         <div class="heard-meta" style="margin-bottom:0.35rem">
-          <span>Curated Path &middot; ${pathPassages.length} passages &middot; ${esc(active.duration)}</span>
+          <span>Curated Path &middot; ${pathPassages.length} passages${active.duration === `${pathPassages.length} passages` ? "" : ` &middot; ${esc(active.duration)}`}</span>
           <button class="btn-secondary" data-close-path="1" style="padding:0.2rem 0.6rem;font-size:0.78rem">All Paths</button>
         </div>
         <h2 style="font-family:Georgia,serif;margin:0 0 0.4rem">${esc(active.title)}</h2>

@@ -12,30 +12,30 @@
     "WordsOfJesus/data/ot_sources.json": "455521fe6eb385608560dfc47c0abd090b08c8a76c1ad54fdaa24f08610e413c",
     "WordsOfJesus/data/passages.jsonl": "a8fe09707e7098066f9e44b82dee6b299cd68508628463f6aefd0dfc941c35cd",
     "WordsOfJesus/docs/notes/misunderstandings-and-hidden-themes.md": "47abe5323dbdcb2bbd3e622cd03686226d6673c3c6292fc53ac307686ac474ac",
-    "WordsOfJesus/docs/one-thing.md": "91b168d39c14c6e046ba61080a5556ce5a0b036937771b11c0a0d77420aafe34"
+    "WordsOfJesus/docs/one-thing.md": "9cd3740bdf5b8e19346da23d6f0f29f54d58ef68f391e65b49bc191cd95369aa"
   },
   "outputs": {
     "_headers": "1389b1e4d8ed4c6fc12d9570a471228d95444d883e67401d9cc2e70176256319",
-    "app.js": "60956b90e50f82ea7d62963e4ccfde99e25f9cd03b86765a0f64f719785c399f",
+    "app.js": "05c99463319fd34521fb017b850d6245df305d561fba400b177fe05eb191a55e",
     "apple-touch-icon.png": "06529f1617c6093ee899ec4f8fc91804fc3fdeb1d45b97b46bc00aa1b3247735",
-    "chapbook.html": "0b57a979d18e5424f73728967bf5657516ebfdba2f54c73bde0025cd84c67cb2",
-    "clearview-booklet.html": "d37eda775af441b68b58291ebea6c5d9c997d3bf1b36f8be33081b942a452d95",
+    "chapbook.html": "185b083731f7aee11a92ae07ed03909a3822f23130581a8530b5e3bf81429935",
+    "clearview-booklet.html": "e1ed3855374466640360833f1d1f5748784d84b850a647130bb40ef112cc2f21",
     "data/audio-manifest.json": "553fc4a666a5f3d0579c03da19f089d0bcdad9c1232be821c14abd0dd6d6ed3b",
-    "data/site-data.json": "b938cb82f7d501ea1bd054c2c466568f343976887b9fe4efebf18bf5ce20af02",
+    "data/site-data.json": "dcd23df400632a7331a173a1a151a5932b3fb82e7a8728bbcc172639396987ae",
     "icon-192.png": "0403abf3091d280dd0a87b2d26943680c780e91fce5171f8d91279f7099064dd",
     "icon-512.png": "890a6d3166c368283f4bc100a50296dded0720876b49379b2c07f0d8fd43df85",
     "icon-maskable-512.png": "e5817c2a85e085f9e6cc19d02b99897f23608a8a10a5e68b1e7ae2f615ad0e01",
     "icon.svg": "3eb98ed1f8181fb66c3898a16985e68904b3c2463f4e9471946b06632bf26c5b",
-    "index.html": "e36815f758c9679b0220e1e766e71d533070c9aea8733e3ce5979d54ac15c617",
+    "index.html": "fac0aafe33f0f8865c8a62b9a18353714886955601a9311e1716737f45e7f461",
     "manifest.webmanifest": "a3e0bcf687f427a6c0893f4bdb381677a0cc572c30221a36afe22b464feb2f59",
     "og-card.png": "ce1daad1639f1678f86c500673e3b4e85de58a50c981b25c2797cf9da82fe280",
     "og-card.svg": "823b29b7e6d3dd7ecdfe8731db095c1d63bdd11624765f8e678c6baa56d9c998",
     "print.js": "da6bd2a6b1e6495986e4352d9da746f6f723294c2b83cf4f78b02313047d4564",
-    "recording-kit/README.txt": "bc2c5344c3fbb6ee184cc181116d6713fb3fd9804ce8f470f4e2248598e4db33",
+    "recording-kit/README.txt": "784330119e7c2e409669bdbf4040edc437f9875e9b94e4383acd948a3b06e458",
     "recording-kit/audio-manifest.template.json": "9792717a440f6216bf8710722388b1568871efa8a7435097396c30d8ffdaf3c1",
     "recording-kit/cue-sheet.html": "daf5cb743d5a38109903a1ca04964d7b307b8e735be5d733ea4bc0cf45cd82a9",
     "styles.css": "f8c10c2d4b5b86a9a79c33591f00d7868a81e92607592bd082a7cd8aa2fc0c10",
-    "sw.js": "fff75a255836a5dcb8e5d42c28170e5e43e33f8d7881faa654762ac3006026e0"
+    "sw.js": "81f3d24233ad7dd450802d41583a38f615bcfa9453565f70504dae0c424c1ea1"
   },
   "schema_version": 1,
   "stats": {

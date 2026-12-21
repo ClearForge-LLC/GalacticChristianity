@@ -101,4 +101,15 @@ for (const tab of ["craft", "relationship", "justice", "attention", "galactic"])
   assert.match(essay, /data-jump-passage=/);
 }
 assert.match(retractions, /The King and His Kingdom/);
+// The primary flag and the separately curated spoken ellipses are distinct.
+run('state.voice.mode = "cards"; state.voice.query = "Matthew 26:26"');
+const supperCard = run("renderVoice()");
+assert.match(supperCard, /Spoken selection ellipsis/);
+assert.doesNotMatch(supperCard, /Primary text ellipsis/);
+run('state.voice.query = ""; state.oneThingTab = "paths"; state.activePathId = "king-and-kingdom"');
+const kingdomReader = run("renderOneThing()");
+assert.equal((kingdomReader.match(/class="path-step"/g) || []).length, 8);
+assert.match(kingdomReader, /Curated reading/);
+assert.doesNotMatch(kingdomReader, /8 passages &middot; 8 passages/);
+assert.doesNotMatch(kingdomReader, /every passage stays untouched/);
 console.log("ClearView UI rendering checks passed (navigation, 22 cards, 329 passages, filter defaults/overrides, source audit, SEO metadata, branding).");

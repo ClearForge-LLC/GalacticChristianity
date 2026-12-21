@@ -19,4 +19,4 @@ Source SHA-256 hashes:
   - WordsOfJesus/data/enrichments.jsonl: b97e8616a15e945bcb680e7350436bd60a097c00119405289b52da83d724a5ff
   - WordsOfJesus/data/passages.jsonl: a8fe09707e7098066f9e44b82dee6b299cd68508628463f6aefd0dfc941c35cd
   - WordsOfJesus/docs/notes/misunderstandings-and-hidden-themes.md: 47abe5323dbdcb2bbd3e622cd03686226d6673c3c6292fc53ac307686ac474ac
-  - WordsOfJesus/docs/one-thing.md: 91b168d39c14c6e046ba61080a5556ce5a0b036937771b11c0a0d77420aafe34
+  - WordsOfJesus/docs/one-thing.md: 9cd3740bdf5b8e19346da23d6f0f29f54d58ef68f391e65b49bc191cd95369aa

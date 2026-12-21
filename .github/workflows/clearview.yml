@@ -37,21 +37,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ClearForge-LLC/WordsOfJesus
-          ref: b18d56d2cb4a092fec0050ab7f7118b3a3cebfa7
+          ref: a858eb2e5ba0f06fe9e212b31a172129ab03bb0d
           path: WordsOfJesus
           persist-credentials: false
       - name: Report release gate configuration
         env:
           AUTO_DEPLOY: ${{ vars.CLEARVIEW_AUTO_DEPLOY }}
-          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
         run: |
           if [[ "$AUTO_DEPLOY" == true ]]; then
             echo "Production auto-deploy is armed."
           else
             echo "::notice::Production deployment is disabled; set CLEARVIEW_AUTO_DEPLOY=true when ready."
-          fi
-          if [[ -z "$WOJ_PROJECT" ]]; then
-            echo "::notice::Standalone chapbook deployment is not configured; set WOJ_PAGES_PROJECT to the existing Pages project name."
           fi
       - name: Verify authenticated production ref lookup
         env:
@@ -81,7 +77,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/clearview-tests"
           "$RUNNER_TEMP/clearview-tests/bin/pip" install pytest==8.3.5
-          "$RUNNER_TEMP/clearview-tests/bin/python" -m pytest -q site/tests/test_build.py site/tests/test_verify_dist.py
+          "$RUNNER_TEMP/clearview-tests/bin/python" -m pytest -q site/tests/test_build.py site/tests/test_verify_dist.py site/tests/test_pages_targets.py
 
   deploy:
     needs: verify
@@ -102,6 +98,11 @@ jobs:
         run: python3 -O site/verify_dist.py
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/clearview-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Validate both production Pages targets before uploading
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 site/check_pages_targets.py
       - name: Refuse stale production revisions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -109,14 +110,6 @@ jobs:
           set -euo pipefail
           current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
           test "$current" = "$GITHUB_SHA" || { echo "Refusing to deploy a stale revision"; exit 1; }
-      - name: Validate optional standalone release target
-        env:
-          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
-        run: |
-          set -euo pipefail
-          if [[ -n "$WOJ_PROJECT" ]]; then
-            [[ "$WOJ_PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ && "$WOJ_PROJECT" != clearview ]] || { echo "Invalid standalone Pages project name"; exit 1; }
-          fi
       - name: Deploy only the current production revision
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -148,9 +141,7 @@ jobs:
           echo "Live edition verification failed"
           exit 1
       - name: Publish the identical standalone chapbook
-        if: vars.WOJ_PAGES_PROJECT != ''
         env:
-          WOJ_PROJECT: ${{ vars.WOJ_PAGES_PROJECT }}
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -164,9 +155,8 @@ jobs:
           cp site/dist/print.js site/dist/_headers "$stage/"
           cmp -s "$stage/index.html" site/dist/chapbook.html
           "$RUNNER_TEMP/clearview-wrangler/node_modules/.bin/wrangler" pages deploy "$stage" \
-            --project-name="$WOJ_PROJECT" --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
+            --project-name=wordsofjesus --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
       - name: Confirm both public chapbooks match the verified release
-        if: vars.WOJ_PAGES_PROJECT != ''
         run: |
           set -euo pipefail
           for attempt in {1..12}; do

@@ -56,6 +56,26 @@ const click=async selector=>{await ev("(()=>{const el=document.querySelector("+J
 const key=async (key, modifiers=0)=>{await c('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{}),windowsVirtualKeyCode:key==='Tab'?9:key==='Escape'?27:key==='Enter'?13:0,modifiers});await c('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,modifiers});await sleep(100)};
 await c('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});await c('Emulation.setTouchEmulationEnabled',{enabled:true});
 await click('nav [data-route=front-door]');
+// Exercise the new central entry, a source comparison and reciprocal links on mobile.
+await click('.kingdom-entry [data-open-path=king-and-kingdom]');
+assert.equal(await ev('location.hash'),'#paths/king-and-kingdom');
+assert.equal(await ev("document.querySelectorAll('.path-step').length"),8);
+await click('.path-step [data-verify]');
+assert.equal(await ev("document.querySelector('#drawer-ref').textContent"),'Mark 1:15');
+assert.equal(await ev("document.querySelector('#verify-drawer').hidden"),false);
+await key('Escape');
+await click('[data-onething-tab=guide]');
+assert.equal(await ev("document.querySelectorAll('.kingdom-map dt').length"),6);
+await click('.kingdom-map [data-route=clearview][data-route-param="7"]');
+assert.equal(await ev('location.hash'),'#clearview/7');
+assert.ok(await ev("document.querySelector('#cv-sec-7').textContent.includes('The King and His Kingdom')"));
+await click('nav [data-route=craft]');
+await click('[data-comp=attention]');
+await click('.kingdom-entry [data-route=one-thing]');
+assert.equal(await ev('location.hash'),'#one-thing/guide');
+assert.ok(await ev("!!document.querySelector('.kingdom-map')"));
+console.log('Kingdom path, verify drawer, prayer map and companion return tested');
+await click('nav [data-route=front-door]');
 assert.equal(await ev("getComputedStyle(document.querySelector('#app p')).userSelect"),'none');
 await click('#text-selection-toggle');assert.equal(await ev("getComputedStyle(document.querySelector('#app p')).userSelect"),'text');
 await click('#text-selection-toggle');assert.equal(await ev("getComputedStyle(document.querySelector('#app p')).userSelect"),'none');
@@ -102,6 +122,14 @@ assert.equal(await ev("getComputedStyle(document.querySelector('.print-toolbar')
 const bookPdf=await c('Page.printToPDF',{printBackground:true,preferCSSPageSize:true});
 assert.ok(Buffer.from(bookPdf.data,'base64').subarray(0,4).toString()==='%PDF');
 console.log('Chapbook responsive layout, link count and PDF checked');
+const study = await ev("({hash:new URL(document.querySelector('.verify-link').href).hash,ref:document.querySelector('.spread .ref').textContent})");
+assert.match(study.hash,/^#voice\/[0-9a-f-]{36}$/);
+await c('Emulation.setEmulatedMedia',{media:'screen'});
+await c('Page.navigate',{url:url+'/'+study.hash});
+for(let i=0;i<100&&!await ev("document.querySelector('#drawer-ref')?.textContent && !document.querySelector('#verify-drawer')?.hidden");i++)await sleep(100);
+assert.equal(await ev("document.querySelector('#drawer-ref').textContent"),study.ref);
+assert.equal(await ev("document.querySelector('#verify-drawer').hidden"),false);
+console.log('Chapbook UUID study link resolves to the matching source drawer');
 assert.deepEqual(errors,[]);console.log('keyboard, glossary, bookmark import, print, offline passed');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
   try { await cleanup(); }
