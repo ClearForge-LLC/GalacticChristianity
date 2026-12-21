@@ -3,8 +3,41 @@ const root=path.resolve(__dirname,'../dist'), profile=fs.mkdtempSync(path.join(o
 const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'), f=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname)); if(!f.startsWith(root+'/')||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end()}for(const line of fs.readFileSync(path.join(root,'_headers'),'utf8').split('\n')){const m=line.match(/^  ([^:]+): (.+)$/);if(m)res.setHeader(m[1],m[2]);}res.setHeader('Content-Type',mime[path.extname(f)]||'text/plain');fs.createReadStream(f).pipe(res)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let chrome, ws;
+// On Unix, launch Chrome as the leader of an isolated process group. Its
+// renderer and profile-writer children can outlive the browser's own exit.
+const isolatedGroup = process.platform !== 'win32';
+function signalBrowser(signal) {
+  if (!chrome?.pid) return false;
+  if (!isolatedGroup && (chrome.exitCode !== null || chrome.signalCode !== null)) return false;
+  try {
+    process.kill(isolatedGroup ? -chrome.pid : chrome.pid, signal);
+    return true;
+  } catch (error) {
+    if (error.code === 'ESRCH') return false;
+    throw error;
+  }
+}
+async function cleanup() {
+  try {
+    ws?.close();
+    if (signalBrowser('SIGTERM')) {
+      const deadline = Date.now() + 2500;
+      while (Date.now() < deadline && signalBrowser(0)) await sleep(100);
+      // Escalate only within the process group created by this test.
+      if (signalBrowser(0)) signalBrowser('SIGKILL');
+      const exitDeadline = Date.now() + 2500;
+      while (chrome.exitCode === null && chrome.signalCode === null && Date.now() < exitDeadline) await sleep(100);
+    }
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    // Chrome may still have short-lived filesystem activity at shutdown.
+    // Retry transient ENOTEMPTY/EBUSY errors; report persistent failures.
+    await fs.promises.rm(profile,{recursive:true,force:true,maxRetries:12,retryDelay:150});
+  }
+}
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
-chrome=spawn(process.env.CHROME_BIN || 'google-chrome',['--headless',...(process.env.CV_TEST_NO_SANDBOX==='1'?['--no-sandbox']:[]),'--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await sleep(100)}if(!port)throw Error('Chrome failed to launch');
+chrome=spawn(process.env.CHROME_BIN || 'google-chrome',['--headless',...(process.env.CV_TEST_NO_SANDBOX==='1'?['--no-sandbox']:[]),'--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',detached:isolatedGroup});let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await sleep(100)}if(!port)throw Error('Chrome failed to launch');
 const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let n=0;const errors=[];const pending=new Map();ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown'||(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')||(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&m.params.entry.source==='security'))errors.push(m.params);if(m.id&&pending.has(m.id)){const [resolve,reject]=pending.get(m.id);pending.delete(m.id);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result)}});const c=(method,params={})=>new Promise((resolve,reject)=>{const id=++n;pending.set(id,[resolve,reject]);ws.send(JSON.stringify({id,method,params}))});const ev=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};await c('Page.enable');await c('Runtime.enable');await c('Log.enable');await c('Page.navigate',{url});for(let i=0;i<100&&!await ev("!!document.querySelector('h1')");i++)await sleep(100);
 const assert=require('assert/strict');
 for(const [w,h] of [[320,640],[390,844],[412,915],[768,1024],[1024,768],[1440,900],[1920,1080]]){await c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:w<600?3:1,mobile:w<600});await c('Emulation.setTouchEmulationEnabled',{enabled:w<600});for(const route of ['front-door','one-thing','voice','craft','clearview','retractions']){await ev("document.querySelector('nav [data-route="+route+"]')?.click()");await sleep(120);const measurement=await ev("({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,header:Math.round(document.querySelector('.topbar').getBoundingClientRect().height),grid:getComputedStyle(document.querySelector('.cv-layout,.card-grid')||document.body).gridTemplateColumns,off:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0).slice(0,3).map(e=>e.className)})");assert.ok(measurement.overflow<=1,JSON.stringify({w,route,...measurement}));console.log(w,route,JSON.stringify(measurement));}}
@@ -37,4 +70,7 @@ assert.equal(await ev("fetch('chapbook.html').then(r=>r.ok)"),true);assert.equal
 await c('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
 await click('nav [data-route=voice]');await ev("document.querySelector('#listen-play-pause').scrollIntoView({block:'center'})");const pos=await ev("(()=>{const r=document.querySelector('#listen-play-pause').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");await c('Input.dispatchMouseEvent',{type:'mousePressed',...pos,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...pos,button:'left',clickCount:1});await sleep(600);console.log('speech voices',await ev('speechSynthesis.getVoices().length'),'status',await ev("document.querySelector('#listen-now').textContent"));
 assert.deepEqual(errors,[]);console.log('keyboard, glossary, bookmark import, print, offline passed');
-})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{ws?.close();if(chrome&&chrome.exitCode===null){chrome.kill();await Promise.race([new Promise(r=>chrome.once('exit',r)),sleep(2500)]);}server.close();fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});process.exit(process.exitCode||0)});
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
+  try { await cleanup(); }
+  catch (error) { console.error('Browser teardown failed:',error); process.exitCode=1; }
+});
